@@ -2,31 +2,35 @@
 > It represents a self-directed engineering initiative where every architecture decision, implementation, validation scenario, and technical document was independently researched, designed, implemented, and verified.
 > The project reflects my transition toward Platform Engineering through hands-on system design, infrastructure automation, GitOps, observability, and operational validation.*”
 
+<br>
+
+## *🚀　Key Achievements*
+> _Implemented in **PG-Core ( v1.0.0 )**_
+
+- #### *Infrastructure Automation*
+  > #### *Built reproducible infrastructure automation using Terraform, Ansible, and Highly Available K3s Cluster Architecture.*
+
+- #### *GitOps Delivery*
+  > #### *Implemented GitLab CI + ArgoCD with layered GitOps architecture and deployment governance.*
+
+- #### *Reliability Engineering*
+  > #### *Established quantitative validation methodology covering workload recovery, node failures, control plane resiliency, and GitOps recovery.*
+
+- #### *Observability*
+  > #### *Built an end-to-end LGTM observability platform with metrics, logs, traces, and operational diagnostics.*
+
+- #### *Security & Zero-Trust Architecture*
+  > #### *Implemented dynamic database credential lifecycle using HashiCorp Vault Database Secrets Engine.*
+
+
+<br><br>
+
 <p align="center">
   <img src="./assets/svg/Architecture-Diagram-v4.2.svg" style="background-color: #ffffff; padding: 1px; border-radius: 4px;" />
 </p>
 
 <br><br>
 
-## *🚀　Key Achievements*
-> _Implemented in **PG-Core ( v1.0.0 )**_
-
-- ### *Infrastructure Automation*
-  * #### *Built reproducible infrastructure automation using Terraform, Ansible, and Highly Available K3s Cluster Architecture.*
-
-- ### *GitOps Delivery*
-  * #### *Implemented GitLab CI + ArgoCD with layered GitOps architecture and deployment governance.*
-
-- ### *Reliability Engineering*
-  * #### *Established quantitative validation methodology covering workload recovery, node failures, control plane resiliency, and GitOps recovery.*
-
-- ### *Observability*
-  * #### *Built an end-to-end LGTM observability platform with metrics, logs, traces, and operational diagnostics.*
-
-- ### *Security & Zero-Trust Architecture*
-  * #### *Implemented dynamic database credential lifecycle using HashiCorp Vault Database Secrets Engine.*
-
-<br><br>
 
 ## *📊　Selected Engineering Evidence*
 > _Classification reflects architectural responsibility within the platform ecosystem._
@@ -61,9 +65,9 @@
 
 | _Repository_ | _Purpose_ |
 |:--|:--|
-| _**[PG - Infrastructure](https://github.com/Junwu0615/PG-Infrastructure)**_ | _Infrastructure as Code & Platform Automation_  |
-| _**[PG - APP-Core](https://github.com/Junwu0615/PG-APP-Core)**_ |  _Application Services & Workload Simulation_ |
-| _**[PG - Shared-Lib](https://github.com/Junwu0615/PG-Shared-Lib)**_ |  _Shared Components & Framework Utilities_ |
+| _**[PG - Infrastructure](https://github.com/Junwu0615/PG-Infrastructure)**_ | _Infrastructure as Code_  |
+| _**[PG - APP-Core](https://github.com/Junwu0615/PG-APP-Core)**_ |  _Workload Simulation_ |
+| _**[PG - Shared-Lib](https://github.com/Junwu0615/PG-Shared-Lib)**_ |  _Shared Components_ |
 | _**[PG - Edge-Container](https://github.com/Junwu0615/PG-Edge-Container)**_ |  _Edge Runtime Deployment_ |
 | _**[PG - Airflow-DAGs](https://github.com/Junwu0615/PG-Airflow-DAGs)**_ |  _Data Orchestration Workflows_ |
 | _**[PG - Analytics](https://github.com/Junwu0615/PG-Analytics)**_ | _Repository Analytics : Hot Update_ |
