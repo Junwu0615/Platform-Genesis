@@ -5,22 +5,20 @@
 <br>
 
 ## *🚀　Key Achievements*
-> _Implemented in **PG-Core ( v1.0.0 )**_
-
 - #### *Infrastructure Automation*
-  > #### *Built reproducible infrastructure automation using Terraform, Ansible, and Highly Available K3s Cluster Architecture.*
+  > *Built reproducible infrastructure automation using Terraform, Ansible, and Highly Available K3s Cluster Architecture.*
 
 - #### *GitOps Delivery*
-  > #### *Implemented GitLab CI + ArgoCD with layered GitOps architecture and deployment governance.*
+  > *Implemented GitLab CI + ArgoCD with layered GitOps architecture and deployment governance.*
 
 - #### *Reliability Engineering*
-  > #### *Established quantitative validation methodology covering workload recovery, node failures, control plane resiliency, and GitOps recovery.*
+  > *Established quantitative validation methodology covering workload recovery, node failures, control plane resiliency, and GitOps recovery.*
 
 - #### *Observability*
-  > #### *Built an end-to-end LGTM observability platform with metrics, logs, traces, and operational diagnostics.*
+  > *Built an end-to-end LGTM observability platform with metrics, logs, traces, and operational diagnostics.*
 
 - #### *Security & Zero-Trust Architecture*
-  > #### *Implemented dynamic database credential lifecycle using HashiCorp Vault Database Secrets Engine.*
+  > *Implemented dynamic database credential lifecycle using HashiCorp Vault Database Secrets Engine.*
 
 
 <br><br>
@@ -51,7 +49,7 @@
 
 | _Module_ | _Status_ | _Domain Platform_ | _Core Technologies_ |
 |:--|:--|:--|:--|
-| _**[PG - Core](https://github.com/Junwu0615/PG-Core)**_ | _[v1.0.0 : Release on 2026-07-24](https://github.com/Junwu0615/PG-Core/discussions/1)_ | _Cloud Native_ | `Kubernetes` `GitOps`<br>`Observability`<br>`Infrastructure as Code`<br>`Secrets Management` |
+| _**[PG - Core](https://github.com/Junwu0615/PG-Core)**_ | _[v1.0.0 : Release 📌<br>on 2026-07-24](https://github.com/Junwu0615/PG-Core/discussions/1)_ | _Cloud Native_ | `Kubernetes` `GitOps`<br>`Observability`<br>`Infrastructure as Code`<br>`Secrets Management` |
 | _**[PG - Synapse](https://github.com/Junwu0615/PG-Synapse)**_ | _v2.0.0 : Future Work_ | _Data_ | `Airflow` `Kafka` `CDC`<br>`Iceberg` `Lakehouse` |
 | _**[PG - Cortex](https://github.com/Junwu0615/PG-Cortex)**_ | _v3.0.0 : Future Work_ | _AI_ | `MLflow` `Kubeflow` `Ray`<br>`LLMOps` `Model Serving` |
 | _**[PG - Sentinel](https://github.com/Junwu0615/PG-Sentinel)**_ | _v4.0.0 : Future Work_ | _Intelligent Operations_ | `AIOps` `Chaos Engineering`<br>`Reliability`<br>`Auto Remediation` |
