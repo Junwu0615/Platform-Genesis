@@ -37,12 +37,12 @@
 
 | _Engineering Capability_ | _Type_ | _Documentation_ |
 |:--|:--|:--|
-| _Platform Delivery_ | 🔴 _Platform Core_ | _**[PED-07](./docs/Deployment-Delivery-Baseline.md) -  Delivery Baseline**_ |
-| _Platform Reliability_ | 🔴 _Platform Core_ | _**[PED-08](./docs/K8s-Resiliency-Availability-Validation.md) -  Resiliency Audit**_ |
-| _Platform Observability_ | 🟡 _Platform Service_ | _**[PED-09](./docs/Observability-Platform-Validation.md) -  Metrics & Traces**_ |
-| _Platform Security_ | 🟡 _Platform Service_ | _**[PED-10](./docs/Vault-Secret-Management-Distribution.md) -  Dynamic JIT & Audit**_ |
-| _Platform Operations_ | 🟢 _Platform Integration_ | _**[PED-11](./docs/End-to-End-DevOps-Operating-Model.md) -  Operating Model**_ |
-| _Platform Governance_ | 🔴 _Platform Core_ | _**[PED-12](./docs/GitOps-Deployment-Governance-Validation.md) -  Drift Control**_ |
+| _Platform Delivery_ | 🔴 _Platform Core_ | _**[PED-07](./docs/Deployment-Delivery-Baseline.md) • Delivery Baseline**_ |
+| _Platform Reliability_ | 🔴 _Platform Core_ | _**[PED-08](./docs/K8s-Resiliency-Availability-Validation.md) • Resiliency Audit**_ |
+| _Platform Observability_ | 🟡 _Platform Service_ | _**[PED-09](./docs/Observability-Platform-Validation.md) • Metrics & Traces**_ |
+| _Platform Security_ | 🟡 _Platform Service_ | _**[PED-10](./docs/Vault-Secret-Management-Distribution.md) • Dynamic JIT & Audit**_ |
+| _Platform Operations_ | 🟢 _Platform Integration_ | _**[PED-11](./docs/End-to-End-DevOps-Operating-Model.md) • Operating Model**_ |
+| _Platform Governance_ | 🔴 _Platform Core_ | _**[PED-12](./docs/GitOps-Deployment-Governance-Validation.md) • Drift Control**_ |
 
 <br><br>
 
@@ -70,7 +70,7 @@
 | _**[PG - Shared-Lib](https://github.com/Junwu0615/PG-Shared-Lib)**_ |  _Shared Components_ |
 | _**[PG - Edge-Container](https://github.com/Junwu0615/PG-Edge-Container)**_ |  _Edge Runtime Deployment_ |
 | _**[PG - Airflow-DAGs](https://github.com/Junwu0615/PG-Airflow-DAGs)**_ |  _Data Orchestration Workflows_ |
-| _**[PG - Analytics](https://github.com/Junwu0615/PG-Analytics)**_ | _Repository Analytics : Hot Update_ |
+| _**[PG - Analytics](https://github.com/Junwu0615/PG-Analytics)**_ | _Repository Analytics_ |
 
 <br><br>
 
