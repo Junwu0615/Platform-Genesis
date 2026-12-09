@@ -8,7 +8,7 @@
 情境與驗證目標
  • FastAPI 管理端點注入應用層延遲，模擬 HTTP 200 下的慢請求。
  • Grafana Alerting 每 10 秒以 Loki LogQL 查詢 30 秒視窗中的 latency_alert，透過通知路徑送至 Telegram。
- • 以 Metrics 觀察趨勢，透過日誌 Trace ID 查詢 Tempo，辨識 fault_injection_delay。當次執行 SHA 未確認。
+ • 以 Metrics 觀察趨勢，透過日誌 Trace ID 查詢 Tempo，辨識 fault_injection_delay。
  • 操作者解除注入後，觀察指標變化與 Resolved 通知。
 ```
 
@@ -24,7 +24,6 @@ sequenceDiagram
     participant F as FastAPI ( App )
     participant S as SQLite ( DB )
     participant P as Prometheus
-    participant AM as AlertManager
     participant G as Grafana
     participant L as Loki
     participant TP as Tempo
@@ -52,7 +51,7 @@ sequenceDiagram
     U->>F: GET /admin/remove-inject
     G->>L: 再次評估告警規則
     G->>TG: 路由 Resolved 通知
-    TG-->>U: 確認系統全鏈路恢復正常
+    TG-->>U: 收到 [ Resolved ] 通知
 ```
 
 <br><br>
@@ -188,11 +187,14 @@ sequenceDiagram
  • 診斷行為：透過火焰圖 ( Flame Graph ) 與 Span 階層結構視覺化，分析單次呼叫的生命週期。
  
  • 所附 Tempo trace 為 2.08 秒，fault_injection_delay 約 2 秒；
-   INSERT、SELECT 分別為 236.08 µs、117.39 µs。另張請求表的 Trace ID 不同。此案例驗證應用層延遲定位。
+   INSERT、SELECT 分別為 236.08 µs、117.39 µs。此案例定位到應用層注入的等待時間。
 ```
 
 ![PNG](../assets/png/alerting-phase3_00.png)
 ![PNG](../assets/png/alerting-phase3_01.png)
+
+> Technical Review Note（09-02、09-03）請求表與 Tempo 截圖的 Trace ID 不同。
+> 當次執行 SHA 未收錄，歷史 2.01 秒／99.8% 的配對需同一 Trace ID 的原始 span 資料。
 
 
 </ul>

@@ -3,7 +3,7 @@
 <br>
 
 ### *★　Objective*
-> This reference operating model connects component-level demonstrations with proposed governance stages. The supporting reports validate individual scenarios. End-to-end promotion, approval enforcement and auditability remain unevaluated.
+> This reference operating model maps software delivery, platform operations and incident response. The supporting reports document the individual scenarios exercised in the homelab. Promotion, approval enforcement and auditability are design stages outside the validation scope.
 
 <br><br>
 

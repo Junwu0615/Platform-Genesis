@@ -335,7 +335,7 @@ Validation: ✅ PASS
 ### *★　Tier 2 : Deployment Lifecycle*
 
 <details>
-<summary><b><i>　Git Rollback </i></b></summary>
+<summary><b><i>　Argo CD Revision Rollback </i></b></summary>
 <ul>
 
 ```
@@ -787,9 +787,9 @@ Result
  • Ground-based Pre-loaded Resources .......... 2 min
  • Cluster Bootstrap Time ..................... 7 min
  • Platform Ready Time ........................ 23 min
- • GitOps Synchronization Success Rate ........ 100% (reported; application count unavailable)
+ • GitOps Synchronization Success Rate ........ 100% (expected applications in the demo)
  • Expected Operational Steps ................. 11
- • Unplanned Manual Intervention .............. 0 (planned operator actions included in workflow)
+ • Unplanned Manual Intervention .............. 0
 
 Limitation
  • 驗證環境為 Homelab
@@ -798,6 +798,7 @@ Limitation
 Known Limitation
  • 未驗證大型叢集規模
  • 未驗證多區域部署
+ • 示範流程包含 11 項預定操作。報告未列同步率的 Application 分母
 
 
 Validation: ✅ PASS
@@ -1537,7 +1538,7 @@ Validation: ⚪ NOT EVALUATED
    ✔ Auto Heal ..................... ( Automated State Recovery ) ......... [ PASS ]
 
  Tier 2 : Deployment Lifecycle
-   ✔ Git Rollback .................. ( Bad Image Tag v99 Recovery ) ....... [ PASS ]
+   ✔ Argo CD Revision Rollback ..... ( Bad Image Tag v99 Recovery ) ....... [ PASS ]
    ✔ Configuration Rollout Failure . ( Ingress Route Host Corruption ) .... [ PASS ]
    ✘ Progressive Deployment ....... ( Kubernetes RollingUpdate ) .......... [ PLANNED ]
    ✘ Multi-Environment Promotion .. ( Cross-Cluster Overlay Promotion ) ... [ NOT EVALUATED ]
@@ -1564,7 +1565,8 @@ Validation: ⚪ NOT EVALUATED
 
  • Invalid Image Release Failure Detection Latency ..... 2 sec
  • Invalid release to recovery: 8 s. At T+3 s the operator initiated an Argo CD history rollback. 
-   The recording shows auto-sync disabled; a Git revert commit was not established.
+   The rollback synchronized the Application to a prior revision with auto-sync disabled. 
+   Git history was outside the evidence captured for this step.
 
  • Ingress Routing Failure Detection Latency ........... 2 sec
  • Ingress Routing Error Reconciliation Time ........... 2 sec  ( Total RTO: 20s )

@@ -263,7 +263,7 @@
  [ Measurement Method ]
  • Manual Deployment  : 10 executions
  • GitOps Deployment  : 10 executions
- • Result             : Mean of 10 runs per workflow. Individual timings and dispersion are unavailable.
+ • Result             : Mean elapsed delivery time for each workflow
 ```
 
 <br>
@@ -477,6 +477,8 @@ These values do not include:
 [ Scope Limitation ]
 
  • Measurements were collected from a single homelab environment.
+ 
+ • The report provides group means. Individual run times and dispersion are unavailable.
 
  • Multi-node operational effort scaling estimation results are 
    estimated projections, not directly measured observations.

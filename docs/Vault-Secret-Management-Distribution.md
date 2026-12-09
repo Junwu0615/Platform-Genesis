@@ -22,7 +22,7 @@
  • Dynamic Credentialing ( 動態憑證 ) :
    驗證 Vault 能依據請求即時產生不同帳號密碼，而非共用同一組靜態密鑰。
  • Lifecycle Management ( 生命週期管理 ) :
-   輪詢觀察指定角色出現及消失；未測續租、顯式撤銷、組織合規或長期孤兒比例。
+   輪詢 pg_roles，驗證受測角色會在發行後出現，並在租約到期後的輪詢中消失。
 ```
 
 <br>
@@ -50,8 +50,8 @@ sequenceDiagram
     S2->>DB: 查詢系統表<br/>( SELECT * FROM pg_roles WHERE rolname LIKE v-token-% )
     DB-->>S2: 即時捕捉 ：回傳目前存在的動態帳號紀錄
     Note over V, DB: TTL 逾時 / 租約到期
-    V->>DB: 觸發自動回收機制 ：執行 DROP USER 徹底清除該帳號
-    DB-->>S2: 捕捉刪除記錄 ：帳號已自 pg_roles 徹底消失 ( 0 殘留 )
+    V->>DB: 租約到期後啟動角色回收
+    DB-->>S2: 後續 pg_roles 輪詢找不到受測角色
 ```
 
 <br><br>
@@ -141,5 +141,7 @@ sequenceDiagram
 | *2.　Connect* | *使用動態帳密存取 PostgreSQL* | *順利建立連線並完成資料操作* | *✅ PASS* |
 | *3.　Audit* | *Script B 輪詢 pg_roles 檢視* | *確實捕捉到動態帳號的即時新增* | *✅ PASS* |
 | *4.　Revoke* | *斷線後持續輪詢至租約到期* | *觀察到受測角色消失* | *✅ PASS* |
+
+> 驗證範圍限受測角色的請求、登入查詢與輪詢觀察。續租、顯式撤銷、組織合規及長期孤兒帳號比例未驗證。
 
 <br><br><br>

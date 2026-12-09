@@ -234,7 +234,8 @@ Result
  • Container Restart Time ....... 13 sec
  • ⭐ Total Recovery Time ....... 15 sec
  • Technical Review Note (08-03): Historical PASS retained. 
-   The published 15 s does not establish compliance with the original <15 s target.
+   The published result is 15 s against a strict <15 s target. 
+   At the published precision, 15 s does not meet the strict <15 s target.
  • Data Loss ..................... 0 ( Observed: Validated via Kafka Offset )
  
 Observation
@@ -657,7 +658,8 @@ Result
  • ⭐ HTTP Success Rate ........... 100% ( 103/103 requests )
  • Outage Duration ................ 0 sec (no failed sampled requests)
  • Technical Review Note (08-04): Historical PASS retained. 
-   The ingress probe pooled HTTP 200 and 302. Its 103/103 count cannot confirm the original HTTP 200-only criterion.
+   The 103/103 total combines HTTP 200 and 302. Without separate counts, 
+   the original HTTP 200-only criterion cannot be verified.
  
 Observation
  • 透過 K9s 觀察 ENDPOINTS 欄位 隨著 pod 移除後 流量平滑移轉 創建後動態新增
@@ -987,7 +989,6 @@ Validation: ⛔ NOT APPLICABLE
 3 節點的內建 etcd 叢集
  • Quorum = ⌊ N / 2 ⌋ + 1
     → N = 3 ; ⌊ 3 / 2 ⌋ + 1 = 2 ( 向下取整 )
- • 3 台 Master 裡, 至少必須有 2 台同時活著, etcd 叢集才能正常讀寫
  • 三投票成員可容忍一個失效，前提是其餘兩個成員可互通並提交寫入。
  
 Objective 
@@ -1058,7 +1059,6 @@ Validation: ✅ PASS
 3 節點的 etcd 叢集 + Keepalived
  • Quorum = ⌊ N / 2 ⌋ + 1
     → N = 3 ; ⌊ 3 / 2 ⌋ + 1 = 2 ( 向下取整 )
- • 3 台 Master 裡, 至少必須有 2 台同時活著, etcd 共識叢集才能正常讀寫
  • 三投票成員的多數決需要兩個可互通的成員。
  • [ 架構升級 ] 本節正式於前端全面部署 Keepalived 虛擬 IP ( VIP: 10.88.0.99 ), 徹底抹平外部存取單點故障 ( SPOF )
 
@@ -1090,7 +1090,7 @@ Pass Criteria
  • 舊 Leader 倒下後, 租約在微幅超時內必須自動被另一台合規的 Master 承接, HOLDER 欄位順利更名且叢集調度不中斷
  
 Result
- • ⭐ Scheduler Lease holder change .... 約 5 秒（原報告觀察值）
+ • ⭐ Scheduler Lease holder change .... 約 5 秒（由節點失效至 watch 顯示 holder 更替）
  
 Observation
  • Watch 顯示 kube-scheduler holder 更替。Keepalived 的 VRRP MASTER 選擇 VIP 承載節點；API 輪詢觀察入口可達性。
@@ -1169,7 +1169,7 @@ Validation: ✅ PASS
      └─ 決策架構優化： Singleton 應用應關閉 HPA, 改採 K8s 內建 Self-healing
 
  Tier 6 : Control Plane HA
-   ✔ Single Master Failure ( etcd Quorum=2 Adherence ) .................. [ PASS ]
+   ✔ Single Master Failure ( Non-entry server loss ) .................. [ PASS ]
    ✔ Leader Re-election    ( Keepalived VIP + Component Lease Lock ) .... [ PASS ]
 
 --------------------------------------------------------------------------------
@@ -1192,7 +1192,7 @@ Validation: ✅ PASS
  • HPA Scale-Out Trigger Latency ..................... 100 sec
  
  • Observed Control Plane VRRP VIP Failover Latency .. < 1 sec ( Millisecond level )
- • Reported kube-scheduler Lease holder change approx .. 5 sec
+ • kube-scheduler Lease holder handoff ......... approx. 5 sec
 
 --------------------------------------------------------------------------------
 [ Key Findings ]

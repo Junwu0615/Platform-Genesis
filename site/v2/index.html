@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A self-directed Kubernetes and GitOps reference platform. Explore how delivery, recovery and operations were validated in a homelab.">
   <meta name="theme-color" content="#102338">
-  <title>Platform Genesis · Engineering Evidence</title>
+  <title>Platform-Genesis · Engineering Evidence</title>
   <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="zh-TW" href="./zh-TW/">
   <link rel="icon" type="image/png" sizes="256x256" href="./assets/junwu0615.png">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Platform Genesis">
-  <meta property="og:title" content="Platform Genesis · Engineering Evidence">
+  <meta property="og:site_name" content="Platform-Genesis">
+  <meta property="og:title" content="Platform-Genesis · Engineering Evidence">
   <meta property="og:description" content="A self-directed Kubernetes and GitOps reference platform. Explore how delivery, recovery and operations were validated in a homelab.">
   <meta property="og:url" content="https://junwu0615.github.io/Platform-Genesis/v2/">
   <meta property="og:locale" content="en_US">
@@ -165,17 +165,17 @@
               <dl>
                 <div><dt>Problem</dt><dd>Workload crashes, node failures and control-plane interruptions affect different recovery paths.</dd></div>
                 <div><dt>Engineering decision and implementation</dt><dd>Exercise workload recovery, node drain and loss, traffic failover, persistent workloads, autoscaling and control-plane continuity in a K3s homelab.</dd></div>
-                <div class="case-result"><dt>Reported result</dt><dd>The report marked 14 of 15 scenarios PASS. The strict OOM timing and HTTP 200-only criteria remain unconfirmed. Pod crash recovery took 5 s, planned drain 7 s and node failure recovery 73 s. The endpoint failover trial recorded 103/103 successful requests.</dd></div>
+                <div class="case-result"><dt>Reported result</dt><dd>Pod recovery after deletion took 5 s. Recovery took 7 s after a planned drain and 73 s after node failure. The kube-scheduler Lease changed holders in about 5 s. All 103 Endpoint Failover probes returned HTTP 200 or 302.</dd></div>
                 <div><dt>Validation scope</dt><dd>One cluster with three control-plane nodes and four workers. The traffic trial used a two-replica registry and counted HTTP 200 or 302 as success.</dd></div>
-                <div><dt>Limitations and open items</dt><dd>HPA scale-in was reported as not applicable for the tested singleton and Recreate setup. The update scenario used Recreate. The recording shows three etcd server roles. Backup and restore, capacity and upgrades were outside scope.</dd></div>
+                <div><dt>Limitations and open items</dt><dd>Backup and restore, capacity and upgrades were outside scope.</dd></div>
               </dl>
               <div class="source-links">
                 <h4>Evidence reader</h4>
                 <details class="evidence-note" id="ped-08-tier-6-leader-re-election" data-evidence-note>
                   <summary>Tier 6 · Leader Re-election</summary>
                   <div class="note-body">
-                    <p>In the three-control-plane homelab, the test powered off a node that held both the Keepalived VIP and the kube-scheduler Lease. The Lease watch recorded a holder change in about 5 s (reported). The report separately lists sub-second VRRP VIP failover and no interruption or I/O timeout in the sampled kubectl loop.</p>
-                    <p>VRRP MASTER is the elected network role, and VIP ownership is the address held by that node. The scheduler Lease elects an active Kubernetes component independently. The report does not time a datastore leader election or separately measure kube-controller-manager handoff. The recorded cluster used embedded etcd.</p>
+                    <p>The test powered off the server carrying the Keepalived VIP and holding the kube-scheduler Lease. The watch showed the scheduler Lease change holders in about 5 s.</p>
+                    <p>The three control-plane nodes used embedded etcd. VRRP elects the VIP owner. The scheduler and controller manager each use a component Lease, while etcd elects its leader through Raft. The test timed the scheduler Lease handoff.</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1057-L1106">GitHub source lines L1057-L1106 ↗</a>
                     </div>
@@ -202,7 +202,7 @@
                 <details class="evidence-note" id="ped-08-matrix" data-evidence-note>
                   <summary>Scenario matrix and limits</summary>
                   <div class="note-body">
-                    <p>The report marks 14 of 15 scenarios as passed. HPA scale-in is not applicable to the tested singleton/Recreate setup. Backup, broader recovery and upgrade testing remain outside scope.</p>
+                    <p>The historical matrix lists 14 PASS and 1 NOT APPLICABLE (HPA scale-in). At the published precision, the 15 s OOM recovery result does not meet the strict target of less than 15 s. The Endpoint Failover script pooled HTTP 200 and 302, so its total cannot verify the original HTTP 200-only criterion.</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1134-L1237">GitHub source lines L1134-L1237 ↗</a>
                     </div>
@@ -224,7 +224,7 @@
               <dl>
                 <div><dt>Problem</dt><dd>The service still returned HTTP 200 while request latency rose.</dd></div>
                 <div><dt>Engineering decision and implementation</dt><dd>Inject a delay into a FastAPI test workload. Grafana Alerting evaluates Loki logs with LogQL and routes notifications to Telegram. Use the log trace ID to inspect Tempo.</dd></div>
-                <div class="case-result"><dt>Reported result</dt><dd>Reported P95/P99 rose from 5–20 ms to 2,000 ms or higher. One trace lasted 2.08 s, including an approximately 2 s fault_injection_delay span. Detection, identification and recovery were timed at 40 s, 5 s and 40 s, respectively.</dd></div>
+                <div class="case-result"><dt>Reported result</dt><dd>The captured Tempo trace lasted 2.08 s, with about 2 s in the fault_injection_delay span. Sampled slow requests still returned HTTP 200.</dd></div>
                 <div><dt>Validation scope</dt><dd>Controlled simulated-delay demonstration. Recovery was timed after the operator removed the fault. The report includes screenshots of the alert, trace and convergence.</dd></div>
                 <div><dt>Limitations and open items</dt><dd>The timings describe the reported demonstration. Repeat count and distributions are unavailable. The historical workload revision and physical storage behavior remain unverified.</dd></div>
               </dl>
@@ -233,7 +233,7 @@
                 <details class="evidence-note" id="ped-09-alert-trace-recovery" data-evidence-note>
                   <summary>Alert, trace and recovery</summary>
                   <div class="note-body">
-                    <p>A simulated FastAPI delay left HTTP status at 200. One reported Tempo trace lasted 2.08 s and the fault_injection_delay span lasted about 2 s.</p>
+                    <p>In the 2.08 s Tempo trace, fault_injection_delay took about 2 s. The same trace shows INSERT at 236.08 µs and SELECT at 117.39 µs.</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L157-L251">GitHub source lines L157-L251 ↗</a>
                     </div>
@@ -242,7 +242,7 @@
                 <details class="evidence-note" id="ped-09-phase-timings" data-evidence-note>
                   <summary>Phase timings</summary>
                   <div class="note-body">
-                    <p>Detection, identification and recovery took 40 s, 5 s and 40 s in the demonstration. The report provides no repeated-run distribution.</p>
+                    <p>In the demo, injection to notification took 40 s, alert receipt to trace identification took 5 s, and manual removal to dashboard convergence took 40 s. The three intervals add up to 85 s.</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L257-L266">GitHub source lines L257-L266 ↗</a>
                     </div>
@@ -385,10 +385,9 @@
     </section>
     <section class="architecture" id="architecture" aria-labelledby="architecture-title">
       <div class="shell">
-        <div class="section-intro"><h2 id="architecture-title">Platform architecture</h2><p>The existing architecture diagram traces delivery, infrastructure and platform services across the Platform Genesis reference implementation.</p></div>
+        <div class="section-intro"><h2 id="architecture-title">Platform architecture</h2><p>The architecture diagram traces delivery, infrastructure and platform services across the Platform-Genesis reference implementation.</p></div>
         <a class="diagram-link" href="./assets/Architecture-Diagram-v4.2.svg">
           <img src="./assets/Architecture-Diagram-v4.2.svg" loading="lazy" decoding="async" alt="Platform Genesis architecture diagram, revision 4.2">
-          <span>Open full-size diagram ↗</span>
         </a>
       </div>
     </section>
@@ -397,8 +396,9 @@
     <div class="shell footer-inner">
       <span>Platform Genesis · PC (Junwu0615)</span>
       <nav aria-label="Showcase versions">
-        <span aria-current="page">Showcase v2</span>
-        <a href="../v1/">Showcase v1</a>
+        <span aria-current="page">Showcase</span>
+        <span aria-current="page">v2</span>
+        <a href="../v1/">v1</a>
       </nav>
     </div>
   </footer>

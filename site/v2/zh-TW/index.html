@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="以 Kubernetes 與 GitOps 為核心的自主實作。從 homelab 的實驗紀錄，檢視交付、復原與維運如何驗證。">
   <meta name="theme-color" content="#102338">
-  <title>Platform Genesis · 工程證據</title>
+  <title>Platform-Genesis · 工程證據</title>
   <link rel="alternate" hreflang="en" href="../">
   <link rel="alternate" hreflang="zh-TW" href="./">
   <link rel="icon" type="image/png" sizes="256x256" href="../assets/junwu0615.png">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Platform Genesis">
-  <meta property="og:title" content="Platform Genesis · 工程證據">
+  <meta property="og:site_name" content="Platform-Genesis">
+  <meta property="og:title" content="Platform-Genesis · 工程證據">
   <meta property="og:description" content="以 Kubernetes 與 GitOps 為核心的自主實作。從 homelab 的實驗紀錄，檢視交付、復原與維運如何驗證。">
   <meta property="og:url" content="https://junwu0615.github.io/Platform-Genesis/v2/zh-TW/">
   <meta property="og:locale" content="zh_TW">
@@ -165,17 +165,17 @@
               <dl>
                 <div><dt>問題</dt><dd>工作負載崩潰、節點故障與控制平面中斷，涉及不同復原路徑。</dd></div>
                 <div><dt>工程決策與實作</dt><dd>在 K3s homelab 分別測試工作負載復原、節點 drain 與故障、流量接手、持久化工作負載、自動擴縮及控制平面持續性。</dd></div>
-                <div class="case-result"><dt>報告結果</dt><dd>原報告標記 14/15 項通過；OOM 嚴格時間門檻及全數 HTTP 200 仍待確認。Pod 崩潰復原 5 秒、計畫性 drain 7 秒、節點故障復原 73 秒。Endpoint Failover 試驗記錄 103/103 個成功請求。</dd></div>
+                <div class="case-result"><dt>報告結果</dt><dd>刪除 Pod 後重建復原耗時 5 秒，計畫性 drain 後復原耗時 7 秒，節點故障後復原耗時 73 秒。kube-scheduler Lease 約 5 秒完成接管。Endpoint Failover 的 103 次探測全數回傳 HTTP 200 或 302。</dd></div>
                 <div><dt>驗證範圍</dt><dd>單一叢集包含三個控制平面節點及四個 worker。流量試驗使用雙副本 registry，以 HTTP 200 或 302 判定成功。</dd></div>
-                <div><dt>限制與待驗證項目</dt><dd>所測 singleton 搭配 Recreate 的 HPA Scale-In 列為不適用。更新情境採用 Recreate。影像顯示三台 server 具 etcd 角色。備份還原、容量與升級未涵蓋。</dd></div>
+                <div><dt>限制與待驗證項目</dt><dd>本次未驗證備份還原、容量規劃或升級。</dd></div>
               </dl>
               <div class="source-links">
                 <h4>證據閱讀</h4>
                 <details class="evidence-note" id="ped-08-tier-6-leader-re-election" data-evidence-note>
                   <summary>Tier 6 · Leader Re-election</summary>
                   <div class="note-body">
-                    <p>測試在三控制平面節點的 homelab 進行，斷電節點同時持有 Keepalived VIP 與 kube-scheduler Lease。Lease watch 記錄 HOLDER 移轉，原報告估計約 5 秒。報告另記載 VRRP VIP 次秒切換，以及當次 kubectl 輪詢未觀察到中斷或 I/O timeout。</p>
-                    <p>VRRP MASTER 是選出的網路角色，VIP ownership 是當下由哪個節點承載該位址。Scheduler Lease 是獨立的 Kubernetes 元件選舉。報告未計時 datastore leader 選舉，也未獨立量測 kube-controller-manager 接管時間。當次叢集使用 embedded etcd。</p>
+                    <p>測試關閉同時承載 Keepalived VIP 並持有 kube-scheduler Lease 的節點。Lease watch 顯示 holder 約 5 秒後更替。</p>
+                    <p>三台控制平面節點使用 embedded etcd。VRRP 選出承載 VIP 的節點，scheduler 與 controller-manager 各自使用元件 Lease，etcd 則以 Raft 選出 leader。本次約 5 秒的計時對象是 scheduler Lease。</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1057-L1106">GitHub 原始行號 L1057-L1106 ↗</a>
                     </div>
@@ -202,7 +202,7 @@
                 <details class="evidence-note" id="ped-08-matrix" data-evidence-note>
                   <summary>情境矩陣與限制</summary>
                   <div class="note-body">
-                    <p>報告記錄 15 個情境有 14 個通過。HPA Scale-In 在所測 singleton／Recreate 組合列為不適用。備份、廣義災難復原及升級測試超出範圍。</p>
+                    <p>歷史矩陣記錄 14 項 PASS、1 項 NOT APPLICABLE（HPA Scale-In）。OOM 公布結果為 15 秒，原門檻為嚴格小於 15 秒。依公布精度，此結果未達門檻。Endpoint Failover 腳本合計 HTTP 200 與 302，未分列各狀態碼，因此無法核對原訂全數 HTTP 200 的門檻。</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1134-L1237">GitHub 原始行號 L1134-L1237 ↗</a>
                     </div>
@@ -224,7 +224,7 @@
               <dl>
                 <div><dt>問題</dt><dd>服務仍回傳 HTTP 200，但請求延遲已明顯增加。</dd></div>
                 <div><dt>工程決策與實作</dt><dd>在 FastAPI 測試工作負載模擬延遲。Grafana Alerting 以 LogQL 評估 Loki 日誌並通知 Telegram，工程師以日誌 Trace ID 到 Tempo 定位。</dd></div>
-                <div class="case-result"><dt>報告結果</dt><dd>報告記錄 P95/P99 由 5–20 ms 升至 2,000 ms 以上。單筆 trace 為 2.08 秒，其中 fault_injection_delay 約 2 秒。偵測、定位與恢復各記錄 40 秒、5 秒與 40 秒。</dd></div>
+                <div class="case-result"><dt>報告結果</dt><dd>Tempo 擷取的 trace 長 2.08 秒，其中 fault_injection_delay 約 2 秒。取樣的慢請求仍回傳 HTTP 200。</dd></div>
                 <div><dt>驗證範圍</dt><dd>受控的模擬延遲示範。恢復時間從操作員移除注入後起算。報告附告警、trace 與指標收斂截圖。</dd></div>
                 <div><dt>限制與待驗證項目</dt><dd>時間僅適用於報告中的示範。缺乏重複次數與分布。歷史工作負載提交與實體儲存行為仍待驗證。</dd></div>
               </dl>
@@ -233,7 +233,7 @@
                 <details class="evidence-note" id="ped-09-alert-trace-recovery" data-evidence-note>
                   <summary>告警、trace 與復原</summary>
                   <div class="note-body">
-                    <p>FastAPI 模擬延遲時 HTTP 仍回傳 200。報告中的單筆 Tempo trace 長 2.08 秒，fault_injection_delay 約 2 秒。</p>
+                    <p>同一筆 2.08 秒 Tempo trace 中，fault_injection_delay 約 2 秒，INSERT 與 SELECT 分別耗時 236.08 µs 和 117.39 µs。</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L157-L251">GitHub 原始行號 L157-L251 ↗</a>
                     </div>
@@ -242,7 +242,7 @@
                 <details class="evidence-note" id="ped-09-phase-timings" data-evidence-note>
                   <summary>分段計時</summary>
                   <div class="note-body">
-                    <p>示範中的偵測、定位與恢復分別為 40 秒、5 秒、40 秒。報告未提供多次試驗的時間分布。</p>
+                    <p>示範中，注入至發出通知耗時 40 秒，收到告警至定位 trace 耗時 5 秒，人工解除至儀表板指標收斂耗時 40 秒。三段合計 85 秒。</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L257-L266">GitHub 原始行號 L257-L266 ↗</a>
                     </div>
@@ -385,10 +385,9 @@
     </section>
     <section class="architecture" id="architecture" aria-labelledby="architecture-title">
       <div class="shell">
-        <div class="section-intro"><h2 id="architecture-title">平台架構</h2><p>沿用原始架構圖，檢視 Platform Genesis 參考實作的交付、基礎設施與平台服務。</p></div>
+        <div class="section-intro"><h2 id="architecture-title">平台架構</h2><p>架構圖檢視 Platform-Genesis 參考實作的交付、基礎設施與平台服務。</p></div>
         <a class="diagram-link" href="../assets/Architecture-Diagram-v4.2.svg">
           <img src="../assets/Architecture-Diagram-v4.2.svg" loading="lazy" decoding="async" alt="Platform Genesis 架構圖 v4.2">
-          <span>開啟原始尺寸架構圖 ↗</span>
         </a>
       </div>
     </section>
@@ -397,8 +396,9 @@
     <div class="shell footer-inner">
       <span>Platform Genesis · PC (Junwu0615)</span>
       <nav aria-label="展示版本">
-        <span aria-current="page">Showcase v2</span>
-        <a href="../../v1/">Showcase v1</a>
+        <span aria-current="page">Showcase</span>
+        <span aria-current="page">v2</span>
+        <a href="../../v1/">v1</a>
       </nav>
     </div>
   </footer>
