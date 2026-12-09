@@ -100,18 +100,15 @@ Tier 1 : Workload Resiliency
  • ✅ Recreate Update
  • ✅ Rollback
 
-
 Tier 2 : Node Resiliency
  • ✅ Node Drain Recovery
     • Represents planned node maintenance.
  • ✅ Node Failure Recovery
     • Represents node-level disaster recovery.
 
-
 Tier 3 : Traffic Failover
  • ✅ Endpoint Failover at the Service layer
  • ✅ Ingress Failover at the traffic gateway
-
 
 Tier 4 : Stateful Recovery
  • ✅ PVC Persistence
@@ -119,13 +116,11 @@ Tier 4 : Stateful Recovery
     • As in the preceding recovery cases, Kubernetes restarts without 
       manual intervention are generally described as self-healing.
 
-
 Tier 5 : Autoscaling
  • ✅ HPA Scale-Out
     • Increasing the number of Pods is horizontal scale-out.
  • ⛔ HPA Scale-In
     • Decreasing the number of Pods is horizontal scale-in.
-
 
 Tier 6 : Control Plane HA
  • ✅ Single Master Failure
