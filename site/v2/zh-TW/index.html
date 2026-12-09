@@ -73,23 +73,23 @@
     <section class="highlights" id="summary" aria-labelledby="summary-title">
       <div class="shell summary-heading"><h2 id="summary-title">精選項目概述</h2></div>
       <div class="shell highlight-grid">
-        <a href="#ped-08" class="highlight">
+        <a href="#ped-07" class="highlight">
+          <div class="highlight-top"><span class="code">PED-07</span><span aria-hidden="true">↗</span></div>
+          <div class="metric">−53.3<small>%</small></div>
+          <strong>部署時間縮減</strong>
+          <span class="context">225 → 105 秒</span>
+        </a>
+        <a href="#ped-08-tier-6-leader-re-election" class="highlight">
           <div class="highlight-top"><span class="code">PED-08</span><span aria-hidden="true">↗</span></div>
-          <div class="metric">103/103</div>
-          <strong>成功請求</strong>
-          <span class="context">雙副本端點移轉試驗</span>
+          <div class="metric">≤5<small>秒</small></div>
+          <strong>控制平面 Leader 重選</strong>
+          <span class="context">kube-scheduler Lease 接管</span>
         </a>
         <a href="#ped-09" class="highlight">
           <div class="highlight-top"><span class="code">PED-09</span><span aria-hidden="true">↗</span></div>
           <div class="metric">2.01<small>秒</small></div>
           <strong>單筆擷取的 trace</strong>
           <span class="context">FastAPI 模擬延遲</span>
-        </a>
-        <a href="#ped-12" class="highlight">
-          <div class="highlight-top"><span class="code">PED-12</span><span aria-hidden="true">↗</span></div>
-          <div class="metric">44<small>秒</small></div>
-          <strong>副本數漂移恢復</strong>
-          <span class="context">從偵測到收斂完成</span>
         </a>
       </div>
     </section>
