@@ -2,6 +2,8 @@
 
 交接日期 2026-12-09（Asia/Taipei）。Showcase v2 已完成人工驗收，Release 暫緩。下一階段是 Engineering Documentation Review 與 Technical Interview Presentation。
 
+> 下一個 Session 請從本文末尾的「最終交接」與 Context Recovery Prompt 開始。以下先保留 Showcase v2 原始交接。
+
 ## 儲存庫錨點
 
 | 節點 | 提交或分支 | 用途 |
@@ -56,3 +58,46 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory "$preview"
 ```
 
 後續沿用既有工程文件的 append-only 保全及 v1 位元組凍結。審核資訊使用繁體中文，保留技術專有名詞與原文證據。Release 目前暫緩，任何 Commit、Push、Merge、部署或 Pages 設定異動均保留獨立核准。
+
+## 最終交接 · Controlled Revision & Narrative Refinement
+
+本節接續上方歷史交接，供下一個 Session 恢復現況。使用者已完成人工驗收。
+
+| 錨點 | Git 版本與用途 |
+|---|---|
+| 功能分支 | `feat/engineering-evidence-showcase` |
+| 技術校準前基線 | `a58b0c32219a048a546e262d5c1d2d9a5e5c8dff` |
+| 受控修訂提交 | `6bda6f6b9d19bbb80b08439b2efc88c1bf9aec06`，保存 A–G、28 項 Finding、人工決定及第一輪修訂 |
+| Localization 共同內容基線 | `dfc1f664a42c78c54bcebe3de6ab5bf0d549903b`，人工驗收的六份 PED 及 v2 英繁展示 |
+| 原始歷史證據 SHA | `f8c07986c4f0f68aa5258c767cac4cb8f3647e8c`，用於歷史 PED 行號、原始附件與 v1 凍結比對 |
+
+收尾前工作樹乾淨。查核後保留原始稽核紀錄，另於 [Engineering Documentation Review](./engineering-documentation-review.md) 追加最終驗收決定。v1 的 HTML、架構圖、播放清單與兩首 MP3 均與歷史原件逐位元一致。v2 靜態核對涵蓋六個案例、16 個同名 Evidence Reader 錨點、22 個相同歷史來源連結，以及下列兩版共有的量化口徑與驗收說明。公開部署與瀏覽器視覺矩陣沿用各自既有驗收紀錄。
+
+### 最終核准的量化口徑與原始證據
+
+下列文件連結固定於歷史證據 SHA。修訂後的工程敘事與翻譯共同基線使用上表的 `dfc1f66`。
+
+| PED | 核准口徑 | 原始證據位置 |
+|---|---|---|
+| 07 | 六節點 homelab、單副本、各 10 次。平均交付 225 → 105 秒，減少 53.3%。10 → 3 是另外的操作步驟盤點。多節點效益為推估。 | [交付量測](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L216-L312) · [操作步驟](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L367-L384) |
+| 08 | Pod 刪除後復原 5 秒、planned drain 7 秒、node failure 73 秒。scheduler Lease 接管約 5 秒。registry 試驗 103/103 次探測為 200 或 302。原矩陣 14 PASS、1 NOT APPLICABLE。 | [原始統計](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1134-L1203) · [Lease 觀察](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1057-L1106) |
+| 09 | 同筆 Tempo trace 2.08 秒，注入 span 約 2 秒。偵測、定位、人工解除後收斂分別為 40／5／40 秒，85 秒為分段加總。歷史 2.01 秒／99.8% 的配對待原始 spans 補證。 | [原始 Tempo 截圖](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/assets/png/alerting-phase3_01.png) · [分段計時](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L257-L266) |
+| 10 | 四項 MVP PASS。Vault 預設／最大 TTL 為 2／5 分鐘。斷線後角色仍可見，其後於租約期限附近的輪詢消失。 | [配置及驗收](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Vault-Secret-Management-Distribution.md?plain=1#L63-L147) |
+| 11 | Reference Operating Model 無獨立量測。Promotion、Approval、Auditability 的驗證範圍依 PED-12。 | [支援報告與結論](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L304-L347) |
+| 12 | 全新環境資源預備 2 分鐘、叢集 bootstrap 7 分鐘、整體至平台就緒約 23 分鐘（示範 23:02）。報告記載同步 100%，未列 Application 分母。11 預定操作、0 非預期介入。Replica drift 2 + 42 = 44 秒。Ingress 20 秒，286/659 失敗。既有叢集配置恢復 T+14 秒 Healthy、T+15 秒完成。8/13 PASS，其餘為 1 PLANNED、3 NOT EVALUATED、1 SKIP。 | [Bootstrap](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L719-L803) · [最終統計與限制](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L1508-L1627) |
+
+**PED-08 最終驗收說明。** OOM Recovery 公布 15 秒，原門檻嚴格小於 15 秒。依公布精度未達門檻。Endpoint Failover 的 103/103 合併 HTTP 200 與 302，因未分列而無法核對原訂全數 HTTP 200。兩個歷史 PASS 與原始門檻均保留。對照 [PED-08 技術註記](https://github.com/Junwu0615/Platform-Genesis/blob/dfc1f664a42c78c54bcebe3de6ab5bf0d549903b/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L225-L237) 與 [Endpoint 原始條件和結果](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L644-L672)。
+
+### 更新後的 Roadmap
+
+1. **Controlled Revision & Narrative Refinement** 已人工驗收並保存。
+2. **Engineering Documentation Localization** 為下一階段。
+   - **Phase A · Traditional Chinese Localization**。以共同基線建立 `docs/zh-TW/` 下 PED-07 至 PED-12 的完整繁中版，沿用檔名及工程文件結構。原始六份文件逐位元保留。同步檢查相對連結在新目錄深度仍可定位原始附件。完成後由使用者獨立驗收與提交。
+   - **Phase B · English Standardization**。Phase A 驗收及提交後，將 `docs/` 下六份 PED 的中文敘述完整翻成專業英文，沿用既有檔名與路徑。保留事實、技術結論、驗收標準與驗證範圍。完成後由使用者獨立驗收與提交。
+   - **Bilingual Consistency Validation**。逐篇核對結構、Tier 與 Scenario、術語、數值、單位、分母、計時起訖、原始驗收狀態、限制、證據連結及交叉引用。以共同基線裁決翻譯差異。
+3. **Technical Interview Presentation** 接續 Localization 與雙語驗收。
+4. **Final Validation & Release** 為最後階段，另行人工驗收。
+
+### 下一個 Session 的 Context Recovery Prompt
+
+> 本次為 Platform Genesis Engineering Documentation Localization，請從儲存庫恢復上下文。先核對 Repository、Branch、HEAD、Working Tree 及近期人工提交，再讀 `docs/showcase/session-handover.md` 的「最終交接」、`docs/showcase/engineering-documentation-review.md` 的 Human Decision 與最終人工驗收，以及原始 Evidence Audit。六份 PED 的共同內容基線為 `dfc1f664a42c78c54bcebe3de6ab5bf0d549903b`，原始歷史證據固定於 `f8c07986c4f0f68aa5258c767cac4cb8f3647e8c`。先依 Phase A 規格處理 PED-07 至 PED-12，保留 `docs/` 原檔，並核對新路徑的原始證據連結。保留結構、技術原意、數值、門檻、歷史狀態與限制。特別保留 PED-08 OOM 依公布精度未達門檻的判定、HTTP 200-only 無法核對的理由及兩個歷史 PASS。Phase A 停於人工驗收及提交關卡。其後依 Phase B 規格處理英文標準化，再執行雙語一致性驗證。沿用已核准的技術結論與裁決，留存翻譯疑義供審閱。簡報排在 Localization 後。各階段的提交、推送、合併及部署由人工授權。

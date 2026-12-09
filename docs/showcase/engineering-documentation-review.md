@@ -210,3 +210,14 @@
 | DB-01 | 校正非同步提交的持久性代價；TPS 增益須有成對測量。 |
 
 下一階段簡報以 C 節量化矩陣與 E 節風險登錄為基礎。主案例採 23 分鐘 bootstrap，輔以 scheduler Lease 或同筆 Tempo trace；各自交代測量起訖、人工操作、可辨識的歷史證據及限制。原始 SHA 連結繼續作為歷史定位。人工提交後方可新增指向修訂版的永久連結。
+
+## 最終人工驗收 · Controlled Revision & Narrative Refinement
+
+使用者已驗收受控修訂與敘事精修，並分別手動提交至 `6bda6f6b9d19bbb80b08439b2efc88c1bf9aec06` 與 `dfc1f664a42c78c54bcebe3de6ab5bf0d549903b`。上方 A–G 與 Human Decision 表保留 28 項 Finding 的原始分析及裁決。最終修正文案以後一提交的六份 PED、DB-01 與 Showcase v2 英繁頁面為準。原始證據仍固定於 `f8c07986c4f0f68aa5258c767cac4cb8f3647e8c`。
+
+| Finding | 最終核准表述 |
+|---|---|
+| 08-03 · OOM Recovery | 公布結果 15 秒。原門檻嚴格小於 15 秒。依公布精度未達門檻，保留歷史 PASS。 |
+| 08-04 · Endpoint Failover | 103/103 是 HTTP 200 與 302 的合計。腳本未分列狀態碼，無法核對原訂全數 HTTP 200。保留歷史 PASS。 |
+
+兩案的最終判定已納入 PED-08 Technical Review Notes 與 v2 英繁 Evidence Reader。最終量化口徑、證據位置及 Localization 路線以 [Session Handover 的最終交接](./session-handover.md) 為準。Technical Interview Presentation 排在 Localization 與雙語一致性驗收之後。
