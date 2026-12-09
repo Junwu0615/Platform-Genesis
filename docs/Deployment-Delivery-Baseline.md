@@ -263,7 +263,7 @@
  [ Measurement Method ]
  • Manual Deployment  : 10 executions
  • GitOps Deployment  : 10 executions
- • Result             : Average value reported
+ • Result             : Mean of 10 runs per workflow. Individual timings and dispersion are unavailable.
 ```
 
 <br>
@@ -394,12 +394,12 @@ These values do not include:
 <ul>
 
 | Item | SSH | CI/CD | GitOps |
-|--:|:--:|:--:|:--:|
+|--:|:--|:--|:--|
 | Build | Manual | Automated | Automated |
 | Deployment | Manual | GitLab CI | Argo CD |
 | Rollback | Manual | Pipeline-Driven | Git-Based<br>Reconciliation |
 | Drift Detection | N | N | Y |
-| Audit Trail | Partial | Partial | Complete |
+| Audit evidence | Host logs | Pipeline history | Git revisions and sync history;<br>coverage depends on identity and retention |
 | Desired-State Recovery | Manual | Manual | Automated |
 
 <br>
@@ -433,11 +433,11 @@ These values do not include:
 |--:|:--|
 | Measured Deployment<br>Time Reduction | 53.3%<br>( 225 sec → 105 sec ) |
 | Estimated Multi-Node<br>Operational Scaling Benefit | Derived from single-deployment measurements<br>and linear operational effort assumptions |
-| Post-Adoption<br>Operational Comparison | 70%<br>( 10 steps → 3 steps ) |
+| Operator task inventory | 70% (10 marked tasks → 3).<br>Includes build and push tasks excluded from elapsed delivery time. |
 | Deployment<br>Access Centralization | 移除個人 KubeConfig / 直接 Cluster 存取權限<br>/ 部署操作統一經由 Argo CD RBAC 控管<br><br>• GitLab 尚有權限 ( Registry / Repo / Pipeline ) |
 | Rollback<br>Process Simplification | Manual rollback procedures replaced<br>by Git-based version reversion workflow |
-| Deployment<br>Governance Improvement | Git became the authoritative deployment source<br>and approval boundary |
-| Multi-node Deployment<br>Efficiency Improvement | Linear → Near-constant |
+| Change governance | Git records desired revisions. Formal approvals were not evaluated. |
+| Multi-node projection | Assumes serial manual effort and one GitOps submission.<br>Rollout duration at scale was not measured. |
 
 ```
 ==================================================================================

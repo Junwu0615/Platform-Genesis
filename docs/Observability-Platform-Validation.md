@@ -1,31 +1,15 @@
-## *⭐ Observability Platform Validation : SQLite I/O Hysteresis ⭐*
+## *⭐ Observability Platform Validation : Injected Request Latency ⭐*
 
 <br>
 
 ### *A.　Scenario & Objective*
 
 ```
-情境模擬 ( Scenario Description )
- • 模擬真實生產環境中的次佳狀況 ( Degraded State )
-   當應用程式依賴的底層儲存 ( SQLite PVC ) 或 I/O 發生非預期阻塞時，
-   可觀測性平台如何協助維運與開發團隊，在黃金時間內完成
-   從【 自動化告警偵測 】到【 分散式鏈路根因定位 】的完整閉環。
-
-故障注入機制 ( Fault Injection Mechanism )
- • 技術堆疊: Python ( FastAPI ) + LGTM 堆疊 ( Prometheus, Loki, Tempo, Grafana )
- • 影響對象: FastAPI 應用程式所掛載之資料庫實體與資料處理執行緒
- • 注入手段: 透過管理端點引入同步執行緒鎖定或 I/O 延遲抖動 ( Latency Jitter )，
-   模擬慢速磁碟 ( Slow Disk / I/O Bottleneck ) 行為。
-
-預期驗證目標 ( Expected Outcomes & Verification )
- • Detection ( 異常偵測 ) : Prometheus 結合 LogQL 成功
-   捕捉效能退化特徵，觸發高延遲告警。
- • Correlation ( 訊號關聯 ) : 利用 Trace Context Propagation 技術，
-   無縫串聯 Metrics、Logs 與 Traces。
- • Root Cause ( 根因剖析 ) : 透過 Tempo 火焰圖 ( Flame Graph ) 精確定位
-   延遲發生於 SQLite 讀寫或業務執行緒阻斷點，排除應用程式架構本身的瓶頸。
- • Recovery ( 自動復原 ) : 透過管理 API 解除故障注入，驗證監控指標
-   與告警狀態的自動收斂 ( Convergence ) 能力。
+情境與驗證目標
+ • FastAPI 管理端點注入應用層延遲，模擬 HTTP 200 下的慢請求。
+ • Grafana Alerting 每 10 秒以 Loki LogQL 查詢 30 秒視窗中的 latency_alert，透過通知路徑送至 Telegram。
+ • 以 Metrics 觀察趨勢，透過日誌 Trace ID 查詢 Tempo，辨識 fault_injection_delay。當次執行 SHA 未確認。
+ • 操作者解除注入後，觀察指標變化與 Resolved 通知。
 ```
 
 <br>
@@ -51,26 +35,23 @@ sequenceDiagram
     F->>S: 建立資料庫連線並透過 load-test 維持背景流量基準
 
     Note over P, TG: Phase 2 : 故障注入與自動化偵測
-    U->>F: POST /admin/inject-fault ( 注入 2s 執行緒阻斷 / 延遲抖動 )
-    F->>S: 執行 SQL 操作遭遇 I/O 阻塞
-    P->>P: 評估告警規則 ( 捕捉 P99 Spike 與 latency_alert )
-    P->>AM: 觸發 Firing 狀態告警
-    AM->>TG: 推送告警訊息 ( 包含 Labels 與 Annotations )
+    U->>F: 注入 2 秒延遲
+    G->>L: 評估 LogQL 規則
+    G->>TG: 路由 Firing 通知
     TG-->>U: 工程師被動接收 [ Firing ] 警報通知
 
     Note over U, TP: Phase 3 : 訊號關聯與根因定位
     U->>G: 開啟 Dashboard ( 觀察到延遲熱圖與 P95/P99 異常 )
     G->>L: 檢視結構化日誌 ( 發現雖回傳 HTTP 200，但內部觸發 latency_alert )
-    L-->>G: 提取 TraceID 進行 Context Propagation
+    L-->>G: 讀取日誌 Trace ID
     G->>TP: 單鍵跳轉至 Tempo ( 載入分散式追蹤 )
     TP-->>G: 渲染 Flame Graph ( 火焰圖 )
-    Note right of G: MTTI 耗時 5 秒精確定位<br>延遲發生於 SQLite 阻塞點 ( 函數級別 )
+    Note right of G: 定位 fault_injection_delay span
 
     Note over U, P: Phase 4 : 修復與指標收斂
-    U->>F: GET /admin/remove-inject ( 移除故障注入 / 解除鎖定 )
-    F->>S: I/O 恢復常態 ( 釋放執行緒與連線池 )
-    P->>P: 指標全面回歸基準線 ( Metrics Convergence )
-    AM->>TG: 推送 [ Resolved ] 警報解除訊號
+    U->>F: GET /admin/remove-inject
+    G->>L: 再次評估告警規則
+    G->>TG: 路由 Resolved 通知
     TG-->>U: 確認系統全鏈路恢復正常
 ```
 
@@ -162,13 +143,11 @@ sequenceDiagram
 <ul>
 
 ```
- • 運作行為：模擬高負載或下游服務阻塞導致的 E2E 請求超時，觸發 
-   Prometheus 告警規則 ( PromQL/LogQL alert rules )。
- 
- • 故障注入實施：混沌工程故障注入 ( 控制變因：強制核心邏輯執行緒阻斷 2 秒 )
+ • Grafana 透過 Loki LogQL 偵測慢請求日誌。
+ • 管理端點設定注入延遲 2 秒。
    curl -X POST "http://127.0.0.1:8000/admin/inject-fault?duration_seconds=2"
    
- • 預期結果：AlertManager 狀態機從 [ Normal ] ➔ [ Pending ] ➔ [ Firing ] 成功捕獲高延遲事件。
+ • 觀察 Grafana 規則進入 Firing 並收到 Telegram 通知。
 ```
 
 ![PNG](../assets/png/alerting-phase2_00.png)
@@ -208,11 +187,8 @@ sequenceDiagram
 ```
  • 診斷行為：透過火焰圖 ( Flame Graph ) 與 Span 階層結構視覺化，分析單次呼叫的生命週期。
  
- • 診斷發現：單筆請求的端到端 ( E2E ) 耗時精確定位為 2.01s。其中，核心商務邏輯內部的特定執行緒
-  （已被 OpenTelemetry Instrument 標註之延遲函式）佔據了 99.8% 的時間耗費。
- 
- • 診斷結論：證實若在程式碼內部合理埋點 ( Instrumentation )，分散式追蹤能將排查顆粒度細化
-   至函數級別 ( Function-level )，徹底消除開發與維運團隊間的猜測溝通成本。
+ • 所附 Tempo trace 為 2.08 秒，fault_injection_delay 約 2 秒；
+   INSERT、SELECT 分別為 236.08 µs、117.39 µs。另張請求表的 Trace ID 不同。此案例驗證應用層延遲定位。
 ```
 
 ![PNG](../assets/png/alerting-phase3_00.png)
@@ -232,18 +208,10 @@ sequenceDiagram
 <ul>
 
 ```
- • 修復行為：呼叫故障移除 API，切斷阻斷程式碼，系統即時釋放被卡住的執行緒與連線池。
- 
- • 狀態注入：故障回復指令 ( 移除執行緒阻斷機制 )
+ • 操作者呼叫管理 API 解除故障注入。
    curl -X GET "http://127.0.0.1:8000/admin/remove-inject"
    
- • 指標觀測：即時延遲熱圖密度顯著發生位移（由高延遲區間的淺色，
-   快速回歸至低延遲區間的深色密集區），代表系統吞吐量已完全恢復。
-   
- • 驗證結果：
-   - 核心指標（延遲、飽和度、錯誤率）全面收斂至正常基準線。
-   - AlertManager 偵測到連續評估週期內無異常數據，觸發狀態變更，
-     Telegram 告警通道成功接收到 [ Resolved ] 警報解除訊號。
+ • 觀察熱圖分布變化並收到 Resolved 通知。吞吐量恢復需同窗 requests/s 驗證。
 ```
 
 ![PNG](../assets/png/alerting-phase4_00.png)
@@ -260,9 +228,9 @@ sequenceDiagram
 
 | **Phase** | **Metric** | **Definition** | **Time<br>Measurement** |
 |:--|:--:|:--|--:|
-| *P2. Detection* | *MTTD* | *Mean Time To Detect<br>( 從故障注入到 AlertManager 發出通知 )* | *40 sec* |
-| *P3. Analysis* | *MTTI* | *Mean Time To Identify<br>( 從收到告警到在 Tempo 定位火焰圖根因 )* | *5 sec* |
-| *P4. Recovery* | *MTTR* | *Mean Time To Recover<br>( 從執行修復指令到 Grafana 指標完全恢復 )* | *40 sec* |
-| *Total* | *TTR* | *Total Time to Resolution<br>( 全鏈路終止異常時間總計 )* | *85 sec* |
+| *Detection* | *單次區間* | *注入至發出通知* | *40 sec* |
+| *Diagnosis* | *單次區間* | *收到告警至 Tempo 定位* | *5 sec* |
+| *Recovery* | *單次區間* | *人工解除至指標恢復* | *40 sec* |
+| *Total* | *分段加總* | *三段報告值之和* | *85 sec* |
 
 <br><br><br>

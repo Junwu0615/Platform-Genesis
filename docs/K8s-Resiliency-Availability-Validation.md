@@ -96,7 +96,7 @@ Tier 1 : Workload Resiliency
  • ✅ 存活狀態自我恢復 : Liveness Recovery
     • 當 Pod 的程式碼內部發生死鎖 ( Deadlock )、無限迴圈或內部核心執行緒 ( Thread ) 崩潰, 
       但容器 <外殼> 還活著時, 能被 Kubernetes 自動偵測並在 <最短時間內原地重啟>
- • ✅ 滾動更新 : Rolling Update
+ • ✅ 重建更新 : Recreate
  • ✅ 回滾 : Rollback
 
 
@@ -233,6 +233,8 @@ Result
  • K8s OOM Detection Latency ..... 1 sec
  • Container Restart Time ....... 13 sec
  • ⭐ Total Recovery Time ....... 15 sec
+ • Technical Review Note (08-03): Historical PASS retained. 
+   The published 15 s does not establish compliance with the original <15 s target.
  • Data Loss ..................... 0 ( Observed: Validated via Kafka Offset )
  
 Observation
@@ -335,7 +337,7 @@ Validation: ✅ PASS
 </details>
 
 <details>
-<summary><b><i>　Rolling Update </i></b></summary>
+<summary><b><i>　Recreate Update </i></b></summary>
 <ul>
 
 ```
@@ -653,12 +655,13 @@ Pass Criteria
 Result
  • Endpoint Pruning Latency ....... 4 sec
  • ⭐ HTTP Success Rate ........... 100% ( 103/103 requests )
- • Outage Duration ................ 0 sec
+ • Outage Duration ................ 0 sec (no failed sampled requests)
+ • Technical Review Note (08-04): Historical PASS retained. 
+   The ingress probe pooled HTTP 200 and 302. Its 103/103 count cannot confirm the original HTTP 200-only criterion.
  
 Observation
  • 透過 K9s 觀察 ENDPOINTS 欄位 隨著 pod 移除後 流量平滑移轉 創建後動態新增
- • 雖然 EndpointSlice 變更有約 4 秒的微幅延遲才完全在 API Server 生效, 
-   但因為本質為雙複本部署, 流量在第 1 秒就已被健康節點完全平滑承接, 外網展現 0 延遲中斷
+ • 經 Ingress 的取樣未觀察到失敗；串行 curl 的間距包含請求耗時
  • 檢視自定義統計腳本實際狀態
  
  
@@ -833,15 +836,15 @@ Pass Criteria
  • 進入新 Pod 後, 原本寫入 PVC 的測試資料完好如初
  
 Result
- • Pod Identity Consistency .... 一致
+ • Pod Identity Consistency ..... 一致
  • Volume Re-attach Latency ..... 0 sec ( 單機 Local-Path 原地重用, 無分離掛載延遲 )
- • Total Self-healing Time ..... 20 sec
- • ⭐ Data Integrity ........... 無損
+ • Total Self-healing Time ...... 20 sec
+ • ⭐ Data check ................ 原節點重建同 ordinal 後可讀回指定 marker；未驗證資料庫交易或跨節點恢復
  
 Observation
  • K9s: 觀察 Pod 列表, 原本的 postgresql-homelab-test-0 變成 Terminating, 
         隨後長出名字一模一樣的 postgresql-homelab-test-0 進入 Init 或 Running
- • 查看 PVC 狀態： 確認該 PVC 在短暫釋放後, 立刻被重新綁定 ( Bound ) 到新的同名 Pod 上
+ • 新 Pod 重用既有 PVC 與其綁定的 PV
  • 臨時建立的 recovery_token.txt 將容器銷毀後 再次確認也依然存在
  • Environment Specific Result: 本測試局限於 local-path 單機磁碟, 更複雜環境未能實現
 
@@ -954,14 +957,8 @@ Result
 
 Validation: ⛔ NOT APPLICABLE
 
-• 失敗原因：
-  由於應用的 Deployment 採用 strategy: Recreate, 在 GitOps 同步門檻值的瞬間, 
-  觸發了 Deployment 的 <先殺後建> 生命週期, 這導致冗餘 Pod 是因 <版本更新> 而被物理強制剔除, 
-  而非經由 HPA 監測 CPU 指標後觸發的平滑縮容
-  
-• 結論：
-  1. HPA 的防震盪窗口 ( Cooldown Period ) 在 Recreate 策略下會失效
-  2. 本應用作為單一實例 ( Singleton ), 未來維運應關閉 HPA, 改靠 K8s 內建的 Self-healing ( Tier 1/2 ) 保障可用性即可
+• 門檻與 GitOps 配置同步變更，無法區分 HPA、Deployment 更新或副本設定的影響。
+  未量得 HPA stabilization window。Singleton 的擴展須先確認工作負載可安全並行。
 ```
 
 <details>
@@ -987,14 +984,14 @@ Validation: ⛔ NOT APPLICABLE
 <ul>
 
 ```
-3 節點的內建 dqlite 叢集
+3 節點的內建 etcd 叢集
  • Quorum = ⌊ N / 2 ⌋ + 1
     → N = 3 ; ⌊ 3 / 2 ⌋ + 1 = 2 ( 向下取整 )
- • 3 台 Master 裡, 至少必須有 2 台同時活著, dqlite 叢集才能正常讀寫
- • 3 - 2 = 容錯上限 1 台；不論關掉 0、1、2 號機, 只要全場還有 2 台活著, 大腦狀態儲存絕對是健康的
+ • 3 台 Master 裡, 至少必須有 2 台同時活著, etcd 叢集才能正常讀寫
+ • 三投票成員可容忍一個失效，前提是其餘兩個成員可互通並提交寫入。
  
 Objective 
- • 驗證當控制平面 ( Control Plane ) 失去單一主節點 ( Master ) 時, 依靠內建 dqlite 的 Raft 共識機制, 
+ • 驗證當控制平面 ( Control Plane ) 失去單一主節點 ( Master ) 時, 依靠內建 etcd 的 Raft 共識機制,
    剩餘的 Master 節點能否在無人工介入下自動維持過半數信任 ( Quorum ), 確保叢集 API Server 持續可用, 
    且全叢集已存活之資料平面的 Pod 容器正常運作、不受斷線干擾
  
@@ -1024,8 +1021,7 @@ Result
  
 Observation
  • 執行指令後, K9s 內 k3s-master-1 於約 40 秒後變為 NotReady, 
-   在此期間, 外部 kubectl 循環偵測指令完全沒中斷、無任何 i/o timeout 報錯, 證實其餘 2 台 Master 成功維持共識控制權
- • 底層 dqlite 共識機制 ( Quorum=2 ) 完全成立, 但此時突顯出物理盲點：
+   當次非入口節點失效時，kubectl 取樣成功。此探測未量測 datastore 寫入或 Raft 選舉。
    因本機連線目前單點綁定於 0 號機, 若未來改關閉 0 號機將引發客戶端外部路由斷線 ( SPOF )
    • 解決方案：下一階段 ( 選舉測試 ) 將導入 Keepalived VIP 技術, 徹底抹平外部存取單點故障
 
@@ -1059,11 +1055,11 @@ Validation: ✅ PASS
 <ul>
 
 ```
-3 節點的 dqlite 叢集 + Keepalived
+3 節點的 etcd 叢集 + Keepalived
  • Quorum = ⌊ N / 2 ⌋ + 1
     → N = 3 ; ⌊ 3 / 2 ⌋ + 1 = 2 ( 向下取整 )
- • 3 台 Master 裡, 至少必須有 2 台同時活著, dqlite 共識叢集才能正常讀寫
- • 3 - 2 = 容錯上限 1 台；不論關掉 0、1、2 號機, 只要全場維持 2 台存活, 控制面狀態儲存絕對健康
+ • 3 台 Master 裡, 至少必須有 2 台同時活著, etcd 共識叢集才能正常讀寫
+ • 三投票成員的多數決需要兩個可互通的成員。
  • [ 架構升級 ] 本節正式於前端全面部署 Keepalived 虛擬 IP ( VIP: 10.88.0.99 ), 徹底抹平外部存取單點故障 ( SPOF )
 
 Objective 
@@ -1088,19 +1084,17 @@ Action
  • 觀察租約視窗, 記錄 HOLDER 欄位移轉給其餘健康 Master 節點的時間差與平滑度
  
 Metric
- • Lease Failover Latency ( 舊 Leader 倒下到新 Leader 搶鎖成功的時間差, K8s 預設上限 15 秒內 )
+ • Lease Failover Latency（節點失效至觀察到 scheduler holder 變更，原報告估時）
  
 Pass Criteria
  • 舊 Leader 倒下後, 租約在微幅超時內必須自動被另一台合規的 Master 承接, HOLDER 欄位順利更名且叢集調度不中斷
  
 Result
- • ⭐ Lease Failover Latency .......... 5 sec ( 遠低於預設超時臨界點 )
+ • ⭐ Scheduler Lease holder change .... 約 5 秒（原報告觀察值）
  
 Observation
- • 當手動關閉現任 Leader 的伺服器實體後, 透過 get lease -w 觀察到 Lease 於 5 秒內被快速重繪, 
-   HOLDER 自動由舊節點變更為活著的健康 Master 節點
- • 同步驗證外部連線, 因 Keepalived VIP 於毫秒級完成網路層飄移, 即便物理拔除 0 號機, 
-   外網監聽指令完全未發生任何中斷與 i/o timeout, 完美落實入口與核心元件的雙層高可用
+ • Watch 顯示 kube-scheduler holder 更替。Keepalived 的 VRRP MASTER 選擇 VIP 承載節點；API 輪詢觀察入口可達性。
+   controller-manager Lease 與 etcd Raft leader 各自獨立，本案未計時。
 
 
 Validation: ✅ PASS
@@ -1138,14 +1132,13 @@ Validation: ✅ PASS
 ==================================================================================
 
 [ Cluster Topology ]
- • 3 Control Plane Nodes ( k3s-master-0, 1, 2 ) | Embedded dqlite HA Mode
+ • 3 control-plane nodes, K3s v1.35.5+k3s1, roles control-plane,etcd (embedded etcd)
  • 4 Worker Nodes        ( k3s-agent-1, 2, 3, 4 )
  • L3 Network Gateway    ( Keepalived VRRP HA VIP: 10.88.0.99 )
  
 [ Result ]
  • 14 / 15 validation scenarios passed
- • 1 scenario identified architectural incompatibility
-   ( HPA Scale-In vs Recreate Deployment Strategy )
+ • HPA Scale-In: NOT APPLICABLE; trigger attribution was unresolved.
 
 --------------------------------------------------------------------------------
 [ Validation Result Matrix ]
@@ -1155,7 +1148,7 @@ Validation: ✅ PASS
    ✔ Pod Crash Recovery ................................................. [ PASS ]
    ✔ OOMKill Recovery  ( Exit Code 137 / No Data Loss Observed ) ........ [ PASS ]
    ✔ Liveness Recovery ( Probe Unhealthy / Local Heartbeat ) ............ [ PASS ]
-   ✔ Rolling Update    ( Recreate Deployment Strategy ) ................. [ PASS ]
+   ✔ Recreate Update   ( Recreate Deployment Strategy ) ................. [ PASS ]
    ✔ Rollback          ( ArgoCD / GitOps Declared ) ..................... [ PASS ]
 
  Tier 2 : Node Resiliency
@@ -1172,11 +1165,11 @@ Validation: ✅ PASS
 
  Tier 5 : Autoscaling
    ✔ HPA Scale-Out ( Target CPU 1% Trigger ) ............................ [ PASS ]
-   ✘ HPA Scale-In  ( Infra Collision with Recreate Strategy ) .... ...... [ NOT APPLICABLE ]
+   ✘ HPA Scale-In  ( Scale-in trigger unresolved ) .... ................. [ NOT APPLICABLE ]
      └─ 決策架構優化： Singleton 應用應關閉 HPA, 改採 K8s 內建 Self-healing
 
  Tier 6 : Control Plane HA
-   ✔ Single Master Failure ( dqlite Quorum=2 Adherence ) ................ [ PASS ]
+   ✔ Single Master Failure ( etcd Quorum=2 Adherence ) .................. [ PASS ]
    ✔ Leader Re-election    ( Keepalived VIP + Component Lease Lock ) .... [ PASS ]
 
 --------------------------------------------------------------------------------
@@ -1186,7 +1179,7 @@ Validation: ✅ PASS
  • Pod Crash Recovery Time ............................. 5 sec
  • OOMKill Self-Healing Time .......................... 15 sec
  • Liveness Probe Self-Healing Time ................... 12 sec
- • Rolling Update (Recreate Strategy) .................. 5 sec ( PVC Detach/Attach: 1s )
+ • Deployment Update (Recreate Strategy) ............... 5 sec ( PVC Detach/Attach: 1s )
  • Rollback Completion Time ............................ 8 sec
  
  • Node Planned Drain Recovery Time .................... 7 sec
@@ -1199,7 +1192,7 @@ Validation: ✅ PASS
  • HPA Scale-Out Trigger Latency ..................... 100 sec
  
  • Observed Control Plane VRRP VIP Failover Latency .. < 1 sec ( Millisecond level )
- • K8s Component Lease Failover Latency ................ 5 sec ( Default: < 15s )
+ • Reported kube-scheduler Lease holder change approx .. 5 sec
 
 --------------------------------------------------------------------------------
 [ Key Findings ]

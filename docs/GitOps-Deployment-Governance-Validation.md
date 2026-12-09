@@ -345,7 +345,7 @@ Failure Scenario
  • 由於發布工件無效，服務升級失敗
 
 Objective
- • 驗證 GitOps 部署流程於錯誤版本發佈後，是否能透過 Git Commit Rollback 快速恢復至上一個穩定版本
+ • 驗證 GitOps 部署流程於錯誤版本發佈後，是否能透過 Argo CD Revision Rollback 快速恢復至上一個穩定版本
  • 驗證 ArgoCD Reconciliation 機制是否能正確同步回滾結果
  • 驗證回滾過程是否維持服務一致性與資料完整性
  
@@ -493,7 +493,7 @@ Evidence
 Observation
  • 錯誤配置生效後，Pod 雖維持運行，但外部入口中斷，高頻測試點立即捕捉到 HTTP 異常碼
  • 再次提交修正案後，ArgoCD 於秒級內完成覆蓋，路由自動收斂恢復
- • 實測證實變更期間存在暫時性可用性中斷，但系統具備高度宣告式自癒能力
+ • 操作者提交正確 desired state 後，控制器套用修正。此案例驗證配置調和。
 
 ⚠️ Risk Assessment
  • Availability Risk ......... High ( Direct ingress traffic disruption )
@@ -787,9 +787,9 @@ Result
  • Ground-based Pre-loaded Resources .......... 2 min
  • Cluster Bootstrap Time ..................... 7 min
  • Platform Ready Time ........................ 23 min
- • GitOps Synchronization Success Rate ........ 100%
+ • GitOps Synchronization Success Rate ........ 100% (reported; application count unavailable)
  • Expected Operational Steps ................. 11
- • Unplanned Manual Intervention .............. 0
+ • Unplanned Manual Intervention .............. 0 (planned operator actions included in workflow)
 
 Limitation
  • 驗證環境為 Homelab
@@ -1112,10 +1112,10 @@ Observation
  • Data Integrity Risk ................ Not Applicable
 
 Result
- • Repository Layer Separation ........ ✅
- • Environment Isolation Capability ... ✅
- • Configuration Reusability .......... ✅
- • Structural Consistency ............. ✅
+ • Repository Layer Separation .............. ✅
+ • Environment-specific values separation ... ✅ (runtime tenant isolation untested)
+ • Configuration Reusability ................ ✅
+ • Structural Consistency ................... ✅
 
 Limitation
  • 本驗證屬架構設計審查
@@ -1539,8 +1539,8 @@ Validation: ⚪ NOT EVALUATED
  Tier 2 : Deployment Lifecycle
    ✔ Git Rollback .................. ( Bad Image Tag v99 Recovery ) ....... [ PASS ]
    ✔ Configuration Rollout Failure . ( Ingress Route Host Corruption ) .... [ PASS ]
-   ✘ Progressive Deployment ....... ( Metric-Driven Canary/Rollouts ) .... [ PLANNED ]
-   ✘ Multi-Environment Promotion .. ( Cross-Cluster Overlay Promotion ) .. [ NOT EVALUATED ]
+   ✘ Progressive Deployment ....... ( Kubernetes RollingUpdate ) .......... [ PLANNED ]
+   ✘ Multi-Environment Promotion .. ( Cross-Cluster Overlay Promotion ) ... [ NOT EVALUATED ]
 
  Tier 3 : Platform Recovery
    ✔ Cluster Bootstrap ............. ( K3s + ArgoCD Root-App Bootstrap ) .. [ PASS ]
@@ -1551,9 +1551,9 @@ Validation: ⚪ NOT EVALUATED
    ✔ Repository Architecture ....... ( Domain/AppSet Separation Review ) .. [ PASS ]
 
  Tier 5 : Operational Governance
-   ✘ Auditability ................. ( Audit Trail Verification ) ......... [ NOT EVALUATED ]
-   ✘ Change Approval Workflow ..... ( Approval Governance Review ) ....... [ NOT EVALUATED ]
-   ✘️ Configuration Rollback ....... ( Duplicated with Tier 2 Rollout ) ... [ SKIP ]
+   ✘ Auditability ................. ( Audit Trail Verification ) .......... [ NOT EVALUATED ]
+   ✘ Change Approval Workflow ..... ( Approval Governance Review ) ........ [ NOT EVALUATED ]
+   ✘️ Configuration Rollback ....... ( Duplicated with Tier 2 Rollout ) .... [ SKIP ]
 
 --------------------------------------------------------------------------------
 [ Performance & Resiliency Metrics ]
@@ -1563,7 +1563,8 @@ Validation: ⚪ NOT EVALUATED
  • Local Replica Modification Auto-Heal Time .......... 42 sec  ( Total RTO: 44s )
 
  • Invalid Image Release Failure Detection Latency ..... 2 sec
- • Git Commit Rollback Completion Time ................. 8 sec  ( Recovery at T+8s )
+ • Invalid release to recovery: 8 s. At T+3 s the operator initiated an Argo CD history rollback. 
+   The recording shows auto-sync disabled; a Git revert commit was not established.
 
  • Ingress Routing Failure Detection Latency ........... 2 sec
  • Ingress Routing Error Reconciliation Time ........... 2 sec  ( Total RTO: 20s )
@@ -1576,7 +1577,8 @@ Validation: ⚪ NOT EVALUATED
 
  • Destructive Namespace Deletion Detection Latency .... 2 sec
  • Automated Resource Re-Creation Latency .............. 6 sec  ( Recreated at T+8s )
- • Total Namespace Disaster Recovery Time (RTO) ........ 14 sec ( Healthy at T+14s )
+ • Existing-cluster configuration recovery: Healthy at T+14 s; 
+   scenario complete at T+15 s. Stateful data recovery was outside scope.
 
  • Cross-Environment Configuration Contamination Rate .. 0%
  • Configuration Isolation Verification ................ 100%
@@ -1592,7 +1594,7 @@ Validation: ⚪ NOT EVALUATED
  • Out-of-band cluster modifications introduced outside the GitOps workflow
    were consistently detected and reconciled by ArgoCD.
 
- • Git-based rollback procedures successfully restored service operation
+ • Revision rollback restored service operation
    following deployment of an invalid container image version.
 
  • Configuration failures introduced through controlled Git changes were

@@ -31,7 +31,7 @@ command: >
   -c shared_buffers=10GB -- 提升快取與工作記憶體 / 減少實體 IO 讀取 / TPS: +20% ~ 50%
   -c work_mem=128MB -- 同上
   -c maintenance_work_mem=512MB
-  -c synchronous_commit=off -- 暴力提升寫入吞吐量 (實驗專用) / 消除 WAL 寫入延遲 / TPS: +100% ~ 300%
+  -c synchronous_commit=off -- 實驗設定。提交可在 WAL 刷入持久儲存前回覆成功；當機時近期已回覆的交易可能遺失。TPS 增益須由相同條件下的成對測量確認。
   -c checkpoint_completion_target=0.9 -- 同上
   -c max_connections=100
 

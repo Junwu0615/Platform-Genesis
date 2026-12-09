@@ -81,13 +81,13 @@
         </a>
         <a href="#ped-08-tier-6-leader-re-election" class="highlight">
           <div class="highlight-top"><span class="code">PED-08</span><span aria-hidden="true">↗</span></div>
-          <div class="metric">≤5<small>s</small></div>
+          <div class="metric">≈5<small>s</small></div>
           <strong>Control Plane Leader Re-election</strong>
           <span class="context">kube-scheduler Lease takeover</span>
         </a>
         <a href="#ped-09" class="highlight">
           <div class="highlight-top"><span class="code">PED-09</span><span aria-hidden="true">↗</span></div>
-          <div class="metric">2.01<small>s</small></div>
+          <div class="metric">2.08<small>s</small></div>
           <strong>One captured trace</strong>
           <span class="context">Simulated FastAPI delay</span>
         </a>
@@ -161,21 +161,21 @@
               <span class="type">Recorded measurement</span>
             </div>
             <div class="case-body">
-              <p class="case-feature"><span class="code">★</span> <a href="#ped-08-tier-6-leader-re-election">Tier 6 · Leader Re-election · 5 s scheduler Lease handoff</a></p>
+              <p class="case-feature"><span class="code">★</span> <a href="#ped-08-tier-6-leader-re-election">Tier 6 · Leader Re-election · ~5 s scheduler Lease handoff</a></p>
               <dl>
                 <div><dt>Problem</dt><dd>Workload crashes, node failures and control-plane interruptions affect different recovery paths.</dd></div>
                 <div><dt>Engineering decision and implementation</dt><dd>Exercise workload recovery, node drain and loss, traffic failover, persistent workloads, autoscaling and control-plane continuity in a K3s homelab.</dd></div>
-                <div class="case-result"><dt>Reported result</dt><dd>14 of 15 scenarios passed. Pod crash recovery took 5 s, planned drain 7 s and node failure recovery 73 s. The endpoint failover trial recorded 103/103 successful requests.</dd></div>
+                <div class="case-result"><dt>Reported result</dt><dd>The report marked 14 of 15 scenarios PASS. The strict OOM timing and HTTP 200-only criteria remain unconfirmed. Pod crash recovery took 5 s, planned drain 7 s and node failure recovery 73 s. The endpoint failover trial recorded 103/103 successful requests.</dd></div>
                 <div><dt>Validation scope</dt><dd>One cluster with three control-plane nodes and four workers. The traffic trial used a two-replica registry and counted HTTP 200 or 302 as success.</dd></div>
-                <div><dt>Limitations and open items</dt><dd>HPA scale-in was reported as not applicable for the tested singleton and Recreate setup. The update scenario used Recreate. The historical datastore still needs corroboration. Backup and restore, capacity and upgrades were outside scope.</dd></div>
+                <div><dt>Limitations and open items</dt><dd>HPA scale-in was reported as not applicable for the tested singleton and Recreate setup. The update scenario used Recreate. The recording shows three etcd server roles. Backup and restore, capacity and upgrades were outside scope.</dd></div>
               </dl>
               <div class="source-links">
                 <h4>Evidence reader</h4>
                 <details class="evidence-note" id="ped-08-tier-6-leader-re-election" data-evidence-note>
                   <summary>Tier 6 · Leader Re-election</summary>
                   <div class="note-body">
-                    <p>In the three-control-plane homelab, the test powered off a node that held both the Keepalived VIP and the kube-scheduler Lease. The Lease watch recorded a holder change in 5 s. The report separately lists sub-second VRRP VIP failover and no interruption or I/O timeout in the sampled kubectl loop.</p>
-                    <p>VRRP MASTER is the elected network role, and VIP ownership is the address held by that node. The scheduler Lease elects an active Kubernetes component independently. The report does not time a datastore leader election or separately measure kube-controller-manager handoff. The historical datastore remains unverified.</p>
+                    <p>In the three-control-plane homelab, the test powered off a node that held both the Keepalived VIP and the kube-scheduler Lease. The Lease watch recorded a holder change in about 5 s (reported). The report separately lists sub-second VRRP VIP failover and no interruption or I/O timeout in the sampled kubectl loop.</p>
+                    <p>VRRP MASTER is the elected network role, and VIP ownership is the address held by that node. The scheduler Lease elects an active Kubernetes component independently. The report does not time a datastore leader election or separately measure kube-controller-manager handoff. The recorded cluster used embedded etcd.</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1057-L1106">GitHub source lines L1057-L1106 ↗</a>
                     </div>
@@ -220,11 +220,11 @@
               <span class="type">Recorded measurement</span>
             </div>
             <div class="case-body">
-              <p class="case-feature"><span class="code">★</span> <a href="#ped-09-alert-trace-recovery">2.01 s in one captured trace</a></p>
+              <p class="case-feature"><span class="code">★</span> <a href="#ped-09-alert-trace-recovery">2.08 s in one captured trace</a></p>
               <dl>
                 <div><dt>Problem</dt><dd>The service still returned HTTP 200 while request latency rose.</dd></div>
-                <div><dt>Engineering decision and implementation</dt><dd>Inject a delay into a FastAPI test workload. Follow a Prometheus and Alertmanager signal through Grafana and Loki logs to a Tempo trace.</dd></div>
-                <div class="case-result"><dt>Reported result</dt><dd>Reported P95/P99 rose from 5–20 ms to 2,000 ms or higher. One trace lasted 2.01 s, with 99.8% attributed to the delay span. Detection, identification and recovery were timed at 40 s, 5 s and 40 s, respectively.</dd></div>
+                <div><dt>Engineering decision and implementation</dt><dd>Inject a delay into a FastAPI test workload. Grafana Alerting evaluates Loki logs with LogQL and routes notifications to Telegram. Use the log trace ID to inspect Tempo.</dd></div>
+                <div class="case-result"><dt>Reported result</dt><dd>Reported P95/P99 rose from 5–20 ms to 2,000 ms or higher. One trace lasted 2.08 s, including an approximately 2 s fault_injection_delay span. Detection, identification and recovery were timed at 40 s, 5 s and 40 s, respectively.</dd></div>
                 <div><dt>Validation scope</dt><dd>Controlled simulated-delay demonstration. Recovery was timed after the operator removed the fault. The report includes screenshots of the alert, trace and convergence.</dd></div>
                 <div><dt>Limitations and open items</dt><dd>The timings describe the reported demonstration. Repeat count and distributions are unavailable. The historical workload revision and physical storage behavior remain unverified.</dd></div>
               </dl>
@@ -233,7 +233,7 @@
                 <details class="evidence-note" id="ped-09-alert-trace-recovery" data-evidence-note>
                   <summary>Alert, trace and recovery</summary>
                   <div class="note-body">
-                    <p>A simulated FastAPI delay left HTTP status at 200. One reported Tempo trace lasted 2.01 s and the delay span accounted for 99.8% of the trace.</p>
+                    <p>A simulated FastAPI delay left HTTP status at 200. One reported Tempo trace lasted 2.08 s and the fault_injection_delay span lasted about 2 s.</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L157-L251">GitHub source lines L157-L251 ↗</a>
                     </div>

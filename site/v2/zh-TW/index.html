@@ -81,13 +81,13 @@
         </a>
         <a href="#ped-08-tier-6-leader-re-election" class="highlight">
           <div class="highlight-top"><span class="code">PED-08</span><span aria-hidden="true">↗</span></div>
-          <div class="metric">≤5<small>秒</small></div>
+          <div class="metric">≈5<small>秒</small></div>
           <strong>控制平面 Leader 重選</strong>
           <span class="context">kube-scheduler Lease 接管</span>
         </a>
         <a href="#ped-09" class="highlight">
           <div class="highlight-top"><span class="code">PED-09</span><span aria-hidden="true">↗</span></div>
-          <div class="metric">2.01<small>秒</small></div>
+          <div class="metric">2.08<small>秒</small></div>
           <strong>單筆擷取的 trace</strong>
           <span class="context">FastAPI 模擬延遲</span>
         </a>
@@ -161,21 +161,21 @@
               <span class="type">實測記錄</span>
             </div>
             <div class="case-body">
-              <p class="case-feature"><span class="code">★</span> <a href="#ped-08-tier-6-leader-re-election">Tier 6 · Leader Re-election · kube-scheduler Lease 接管 5 秒</a></p>
+              <p class="case-feature"><span class="code">★</span> <a href="#ped-08-tier-6-leader-re-election">Tier 6 · Leader Re-election · kube-scheduler Lease 接管約 5 秒</a></p>
               <dl>
                 <div><dt>問題</dt><dd>工作負載崩潰、節點故障與控制平面中斷，涉及不同復原路徑。</dd></div>
                 <div><dt>工程決策與實作</dt><dd>在 K3s homelab 分別測試工作負載復原、節點 drain 與故障、流量接手、持久化工作負載、自動擴縮及控制平面持續性。</dd></div>
-                <div class="case-result"><dt>報告結果</dt><dd>15 個情境中有 14 個通過。Pod 崩潰復原 5 秒、計畫性 drain 7 秒、節點故障復原 73 秒。Endpoint Failover 試驗記錄 103/103 個成功請求。</dd></div>
+                <div class="case-result"><dt>報告結果</dt><dd>原報告標記 14/15 項通過；OOM 嚴格時間門檻及全數 HTTP 200 仍待確認。Pod 崩潰復原 5 秒、計畫性 drain 7 秒、節點故障復原 73 秒。Endpoint Failover 試驗記錄 103/103 個成功請求。</dd></div>
                 <div><dt>驗證範圍</dt><dd>單一叢集包含三個控制平面節點及四個 worker。流量試驗使用雙副本 registry，以 HTTP 200 或 302 判定成功。</dd></div>
-                <div><dt>限制與待驗證項目</dt><dd>所測 singleton 搭配 Recreate 的 HPA Scale-In 列為不適用。更新情境採用 Recreate。歷史 datastore 待補證。備份還原、容量與升級未涵蓋。</dd></div>
+                <div><dt>限制與待驗證項目</dt><dd>所測 singleton 搭配 Recreate 的 HPA Scale-In 列為不適用。更新情境採用 Recreate。影像顯示三台 server 具 etcd 角色。備份還原、容量與升級未涵蓋。</dd></div>
               </dl>
               <div class="source-links">
                 <h4>證據閱讀</h4>
                 <details class="evidence-note" id="ped-08-tier-6-leader-re-election" data-evidence-note>
                   <summary>Tier 6 · Leader Re-election</summary>
                   <div class="note-body">
-                    <p>測試在三控制平面節點的 homelab 進行，斷電節點同時持有 Keepalived VIP 與 kube-scheduler Lease。Lease watch 記錄 HOLDER 在 5 秒內移轉。報告另記載 VRRP VIP 次秒切換，以及當次 kubectl 輪詢未觀察到中斷或 I/O timeout。</p>
-                    <p>VRRP MASTER 是選出的網路角色，VIP ownership 是當下由哪個節點承載該位址。Scheduler Lease 是獨立的 Kubernetes 元件選舉。報告未計時 datastore leader 選舉，也未獨立量測 kube-controller-manager 接管時間。歷史 datastore 仍待補證。</p>
+                    <p>測試在三控制平面節點的 homelab 進行，斷電節點同時持有 Keepalived VIP 與 kube-scheduler Lease。Lease watch 記錄 HOLDER 移轉，原報告估計約 5 秒。報告另記載 VRRP VIP 次秒切換，以及當次 kubectl 輪詢未觀察到中斷或 I/O timeout。</p>
+                    <p>VRRP MASTER 是選出的網路角色，VIP ownership 是當下由哪個節點承載該位址。Scheduler Lease 是獨立的 Kubernetes 元件選舉。報告未計時 datastore leader 選舉，也未獨立量測 kube-controller-manager 接管時間。當次叢集使用 embedded etcd。</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1057-L1106">GitHub 原始行號 L1057-L1106 ↗</a>
                     </div>
@@ -220,11 +220,11 @@
               <span class="type">實測記錄</span>
             </div>
             <div class="case-body">
-              <p class="case-feature"><span class="code">★</span> <a href="#ped-09-alert-trace-recovery">單筆擷取的 trace 為 2.01 秒</a></p>
+              <p class="case-feature"><span class="code">★</span> <a href="#ped-09-alert-trace-recovery">單筆擷取的 trace 為 2.08 秒</a></p>
               <dl>
                 <div><dt>問題</dt><dd>服務仍回傳 HTTP 200，但請求延遲已明顯增加。</dd></div>
-                <div><dt>工程決策與實作</dt><dd>在 FastAPI 測試工作負載模擬延遲。從 Prometheus 與 Alertmanager 訊號，經 Grafana 與 Loki 日誌定位至 Tempo trace。</dd></div>
-                <div class="case-result"><dt>報告結果</dt><dd>報告記錄 P95/P99 由 5–20 ms 升至 2,000 ms 以上。單筆 trace 為 2.01 秒，其中 99.8% 在延遲 span。偵測、定位與恢復各記錄 40 秒、5 秒與 40 秒。</dd></div>
+                <div><dt>工程決策與實作</dt><dd>在 FastAPI 測試工作負載模擬延遲。Grafana Alerting 以 LogQL 評估 Loki 日誌並通知 Telegram，工程師以日誌 Trace ID 到 Tempo 定位。</dd></div>
+                <div class="case-result"><dt>報告結果</dt><dd>報告記錄 P95/P99 由 5–20 ms 升至 2,000 ms 以上。單筆 trace 為 2.08 秒，其中 fault_injection_delay 約 2 秒。偵測、定位與恢復各記錄 40 秒、5 秒與 40 秒。</dd></div>
                 <div><dt>驗證範圍</dt><dd>受控的模擬延遲示範。恢復時間從操作員移除注入後起算。報告附告警、trace 與指標收斂截圖。</dd></div>
                 <div><dt>限制與待驗證項目</dt><dd>時間僅適用於報告中的示範。缺乏重複次數與分布。歷史工作負載提交與實體儲存行為仍待驗證。</dd></div>
               </dl>
@@ -233,7 +233,7 @@
                 <details class="evidence-note" id="ped-09-alert-trace-recovery" data-evidence-note>
                   <summary>告警、trace 與復原</summary>
                   <div class="note-body">
-                    <p>FastAPI 模擬延遲時 HTTP 仍回傳 200。報告中的單筆 Tempo trace 長 2.01 秒，延遲 span 佔 99.8%。</p>
+                    <p>FastAPI 模擬延遲時 HTTP 仍回傳 200。報告中的單筆 Tempo trace 長 2.08 秒，fault_injection_delay 約 2 秒。</p>
                     <div class="note-links">
                       <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L157-L251">GitHub 原始行號 L157-L251 ↗</a>
                     </div>
