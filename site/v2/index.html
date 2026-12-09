@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A self-directed Kubernetes and GitOps reference platform. Explore how delivery, recovery and operations were validated in a homelab.">
+  <meta name="theme-color" content="#102338">
+  <title>Platform-Genesis · Engineering Evidence</title>
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-TW" href="./zh-TW/">
+  <link rel="icon" type="image/png" sizes="256x256" href="./assets/junwu0615.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Platform-Genesis">
+  <meta property="og:title" content="Platform-Genesis · Engineering Evidence">
+  <meta property="og:description" content="A self-directed Kubernetes and GitOps reference platform. Explore how delivery, recovery and operations were validated in a homelab.">
+  <meta property="og:url" content="https://junwu0615.github.io/Platform-Genesis/v2/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:image" content="https://junwu0615.github.io/Platform-Genesis/v2/assets/junwu0615.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="256">
+  <meta property="og:image:height" content="256">
+  <meta property="og:image:alt" content="GitHub avatar of Junwu0615">
+  <link rel="stylesheet" href="./assets/showcase.css">
+  <script src="./assets/language.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Platform Genesis</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#evidence">Evidence</a>
+        <a href="#architecture">Architecture</a>
+        <a href="https://github.com/Junwu0615/Platform-Genesis">GitHub ↗</a>
+      </nav>
+      <nav class="languages" aria-label="Language">
+        <a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="./zh-TW/" lang="zh-TW" hreflang="zh-TW" aria-label="繁體中文">ZH</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-title">Platform engineering, measured.</h1>
+          <p>A self-directed Kubernetes and GitOps reference platform. Explore how delivery, recovery and operations were validated in a homelab.</p>
+          <div class="actions">
+            <a class="button primary" href="#evidence">Explore evidence <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#architecture">View architecture</a>
+          </div>
+        </div>
+        <figure class="featured" aria-labelledby="featured-title">
+          <div class="featured-header">
+            <figcaption id="featured-title">Cluster Bootstrap</figcaption>
+            <span class="code">PED-12 · Tier 3</span>
+          </div>
+          <p class="featured-value">~23 <span>min</span></p>
+          <p class="featured-caption">From a clean homelab environment to platform ready</p>
+          <ol class="featured-flow" aria-label="Bootstrap sequence">
+            <li>IaC</li>
+            <li>K3s</li>
+            <li>Argo CD</li>
+            <li>Root App sync</li>
+          </ol>
+          <p class="featured-note">Services reached their expected state through GitOps. The reported run had no unplanned manual interventions.</p>
+          <a class="featured-link" href="#ped-12-tier-3-cluster-bootstrap">View bootstrap evidence <span aria-hidden="true">↘</span></a>
+        </figure>
+      </div>
+    </section>
+    <section class="highlights" id="summary" aria-labelledby="summary-title">
+      <div class="shell summary-heading"><h2 id="summary-title">Featured projects</h2></div>
+      <div class="shell highlight-grid">
+        <a href="#ped-07" class="highlight">
+          <div class="highlight-top"><span class="code">PED-07</span><span aria-hidden="true">↗</span></div>
+          <div class="metric">−53.3<small>%</small></div>
+          <strong>Deployment time reduction</strong>
+          <span class="context">225 → 105 seconds</span>
+        </a>
+        <a href="#ped-08-tier-6-leader-re-election" class="highlight">
+          <div class="highlight-top"><span class="code">PED-08</span><span aria-hidden="true">↗</span></div>
+          <div class="metric">≈5<small>s</small></div>
+          <strong>Control Plane Leader Re-election</strong>
+          <span class="context">kube-scheduler Lease takeover</span>
+        </a>
+        <a href="#ped-09" class="highlight">
+          <div class="highlight-top"><span class="code">PED-09</span><span aria-hidden="true">↗</span></div>
+          <div class="metric">2.08<small>s</small></div>
+          <strong>One captured trace</strong>
+          <span class="context">Simulated FastAPI delay</span>
+        </a>
+      </div>
+    </section>
+    <section class="shell evidence" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-intro"><h2 id="evidence-title">Engineering case studies</h2><p>Each case links its result to the test conditions and the original PED report. ★ marks showcase priority.</p></div>
+      <div class="evidence-layout">
+        <nav class="case-nav" aria-label="Engineering case studies">
+          <a href="#ped-07"><span class="code">PED-07</span><span>Delivery</span></a>
+          <a href="#ped-08"><span class="code">PED-08</span><span>Reliability</span></a>
+          <a href="#ped-09"><span class="code">PED-09</span><span>Observability</span></a>
+          <a href="#ped-10"><span class="code">PED-10</span><span>Security</span></a>
+          <a href="#ped-11"><span class="code">PED-11</span><span>Operations</span></a>
+          <a href="#ped-12"><span class="code">PED-12</span><span>Governance</span></a>
+        </nav>
+        <div class="case-list">
+          <article class="case" id="ped-07" data-evidence="PED-07">
+            <div class="case-title">
+              <p class="code">PED-07 <span>Delivery</span></p>
+              <h3>Shortening the deployment cycle</h3>
+              <span class="type">Recorded measurement</span>
+            </div>
+            <div class="case-body">
+              <p class="case-feature"><span class="code">★</span> <a href="#ped-07-delivery-timing">225 s → 105 s average deployment delivery</a></p>
+              <dl>
+                <div><dt>Problem</dt><dd>Manual deployments required host access, file transfer and configuration changes.</dd></div>
+                <div><dt>Engineering decision and implementation</dt><dd>Separate build from delivery. Git records desired state and Argo CD reconciles the cluster.</dd></div>
+                <div class="case-result"><dt>Reported result</dt><dd>Average delivery time fell from 225 s to 105 s (53.3%). The workflow inventory recorded 10 → 3 operator steps.</dd></div>
+                <div><dt>Validation scope</dt><dd>One six-node homelab, a single replica and a 296 MB image. 10 runs per workflow, timed from change ready to application ready. Compilation, image build and push, and CI queue time were excluded.</dd></div>
+                <div><dt>Limitations and open items</dt><dd>The report gives averages. Multi-node effort is a projection based on linear assumptions. Disaster recovery falls outside this trial.</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>Evidence reader</h4>
+                <details class="evidence-note" id="ped-07-delivery-timing" data-evidence-note>
+                  <summary>Deployment timing</summary>
+                  <div class="note-body">
+                    <p>The report averages 10 runs per workflow, from deployment-ready to application-ready. Compilation, image build and push, and CI queue time are outside the clock.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Deployment-Delivery-Baseline.md?plain=1#L195-L279"><strong>Approved documentation L195-L279</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L216-L312">Historical source L216-L312 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <details class="evidence-note" id="ped-07-effort-projection" data-evidence-note>
+                  <summary>Projections and workflow steps</summary>
+                  <div class="note-body">
+                    <p>The 10 → 3 operator steps came from the workflow inventory. The multi-node table projects effort from the single-deployment measurements.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Deployment-Delivery-Baseline.md?plain=1#L288-L351"><strong>Approved documentation L288-L351</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L320-L384">Historical source L320-L384 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <details class="evidence-note" id="ped-07-results" data-evidence-note>
+                  <summary>Results and limitations</summary>
+                  <div class="note-body">
+                    <p>Manual delivery averaged 225 s and GitOps delivery averaged 105 s in this homelab. The report separately lists capabilities outside this validation, including disaster recovery.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Deployment-Delivery-Baseline.md?plain=1#L398-L452"><strong>Approved documentation L398-L452</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L431-L504">Historical source L431-L504 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Deployment-Delivery-Baseline.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md">Historical source (original PED) ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" id="ped-08" data-evidence="PED-08">
+            <div class="case-title">
+              <p class="code">PED-08 <span>Reliability</span></p>
+              <h3>Testing Kubernetes recovery</h3>
+              <span class="type">Recorded measurement</span>
+            </div>
+            <div class="case-body">
+              <p class="case-feature"><span class="code">★</span> <a href="#ped-08-tier-6-leader-re-election">Tier 6 · Leader Re-election · ~5 s scheduler Lease handoff</a></p>
+              <dl>
+                <div><dt>Problem</dt><dd>Workload crashes, node failures and control-plane interruptions affect different recovery paths.</dd></div>
+                <div><dt>Engineering decision and implementation</dt><dd>Exercise workload recovery, node drain and loss, traffic failover, persistent workloads, autoscaling and control-plane continuity in a K3s homelab.</dd></div>
+                <div class="case-result"><dt>Reported result</dt><dd>Pod recovery after deletion took 5 s. Recovery took 7 s after a planned drain and 73 s after node failure. The kube-scheduler Lease changed holders in about 5 s. All 103 Endpoint Failover probes returned HTTP 200 or 302.</dd></div>
+                <div><dt>Validation scope</dt><dd>One cluster with three control-plane nodes and four workers. The traffic trial used a two-replica registry and counted HTTP 200 or 302 as success.</dd></div>
+                <div><dt>Limitations and open items</dt><dd>Backup and restore, capacity and upgrades were outside scope.</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>Evidence reader</h4>
+                <details class="evidence-note" id="ped-08-tier-6-leader-re-election" data-evidence-note>
+                  <summary>Tier 6 · Leader Re-election</summary>
+                  <div class="note-body">
+                    <p>The test powered off the server carrying the Keepalived VIP and holding the kube-scheduler Lease. The watch showed the scheduler Lease change holders in about 5 s.</p>
+                    <p>The three control-plane nodes used embedded etcd. VRRP elects the VIP owner. The scheduler and controller manager each use a component Lease, while etcd elects its leader through Raft. The test timed the scheduler Lease handoff.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1086-L1152"><strong>Approved documentation L1086-L1152</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1057-L1106">Historical source L1057-L1106 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <details class="evidence-note" id="ped-08-tier-1-recreate" data-evidence-note>
+                  <summary>Tier 1 · Recreate scenario</summary>
+                  <div class="note-body">
+                    <p>A single-replica workload used Recreate. The test checked the old Pod exited and released the PVC before the replacement came up.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L344-L398"><strong>Approved documentation L344-L398</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L335-L382">Historical source L335-L382 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <details class="evidence-note" id="ped-08-tier-3-endpoint-failover" data-evidence-note>
+                  <summary>Tier 3 · Endpoint Failover</summary>
+                  <div class="note-body">
+                    <p>The two-replica registry trial recorded 103/103 successful sampled requests. The script counted HTTP 200 and 302 as success.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L636-L698"><strong>Approved documentation L636-L698</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L619-L679">Historical source L619-L679 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <details class="evidence-note" id="ped-08-matrix" data-evidence-note>
+                  <summary>Scenario matrix and limits</summary>
+                  <div class="note-body">
+                    <p>The historical matrix lists 14 PASS and 1 NOT APPLICABLE (HPA scale-in). At the published precision, the 15 s OOM recovery result does not meet the strict target of less than 15 s. The Endpoint Failover script pooled HTTP 200 and 302, so its total cannot verify the original HTTP 200-only criterion.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1164-L1257"><strong>Approved documentation L1164-L1257</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L225-L241">OOM Recovery review note L225-L241 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L670-L675">Endpoint Failover review note L670-L675 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L599-L615">Node Failure timeline and correction L599-L615 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1134-L1237">Historical source L1134-L1237 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md">Historical source (original PED) ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" id="ped-09" data-evidence="PED-09">
+            <div class="case-title">
+              <p class="code">PED-09 <span>Observability</span></p>
+              <h3>Diagnosing latency behind HTTP 200</h3>
+              <span class="type">Recorded measurement</span>
+            </div>
+            <div class="case-body">
+              <p class="case-feature"><span class="code">★</span> <a href="#ped-09-alert-trace-recovery">2.08 s in one captured trace</a></p>
+              <dl>
+                <div><dt>Problem</dt><dd>The service still returned HTTP 200 while request latency rose.</dd></div>
+                <div><dt>Engineering decision and implementation</dt><dd>Inject a delay into a FastAPI test workload. Grafana Alerting evaluates Loki logs with LogQL and routes notifications to Telegram. Use the log trace ID to inspect Tempo.</dd></div>
+                <div class="case-result"><dt>Reported result</dt><dd>The captured Tempo trace lasted 2.08 s, with about 2 s in the fault_injection_delay span. Sampled slow requests still returned HTTP 200.</dd></div>
+                <div><dt>Validation scope</dt><dd>Controlled simulated-delay demonstration. Recovery was timed after the operator removed the fault. The report includes screenshots of the alert, trace and convergence.</dd></div>
+                <div><dt>Limitations and open items</dt><dd>The timings describe the reported demonstration. Repeat count and distributions are unavailable. The historical workload revision and physical storage behavior remain unverified.</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>Evidence reader</h4>
+                <details class="evidence-note" id="ped-09-alert-trace-recovery" data-evidence-note>
+                  <summary>Alert, trace and recovery</summary>
+                  <div class="note-body">
+                    <p>In the 2.08 s Tempo trace, fault_injection_delay took about 2 s. The same trace shows INSERT at 236.08 µs and SELECT at 117.39 µs.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Observability-Platform-Validation.md?plain=1#L137-L227"><strong>Approved documentation L137-L227</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L157-L251">Historical source L157-L251 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <details class="evidence-note" id="ped-09-phase-timings" data-evidence-note>
+                  <summary>Phase timings</summary>
+                  <div class="note-body">
+                    <p>In the demo, injection to notification took 40 s, alert receipt to trace identification took 5 s, and manual removal to dashboard convergence took 40 s. The three intervals add up to 85 s.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Observability-Platform-Validation.md?plain=1#L229-L238"><strong>Approved documentation L229-L238</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L257-L266">Historical source L257-L266 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Observability-Platform-Validation.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md">Historical source (original PED) ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="case" id="ped-10" data-evidence="PED-10">
+            <div class="case-title">
+              <p class="code">PED-10 <span>Security</span></p>
+              <h3>Verifying short-lived database access</h3>
+              <span class="type">MVP demonstration</span>
+            </div>
+            <div class="case-body">
+              <p class="case-feature"><span class="code">★</span> <a href="#ped-10-credential-lifecycle">All four dynamic credential lifecycle checks passed</a></p>
+              <dl>
+                <div><dt>Problem</dt><dd>Shared static credentials make the lifetime of database access difficult to track.</dd></div>
+                <div><dt>Engineering decision and implementation</dt><dd>Use the Vault Database Secrets Engine to issue PostgreSQL roles on demand. Verify usage with a query and watch the role lifecycle in pg_roles.</dd></div>
+                <div class="case-result"><dt>Reported result</dt><dd>The report marks credential issuance, connection, role observation and lease-expiry cleanup as passed. The lease was configured for a 2 min default and a 5 min maximum.</dd></div>
+                <div><dt>Validation scope</dt><dd>PostgreSQL role lifecycle demonstration using a requester, a simple query and a monitor. The report includes the configuration and a recording.</dd></div>
+                <div><dt>Limitations and open items</dt><dd>Lease values are configuration. Cleanup latency, active-session behavior and organization-wide audit controls were not established by the demonstration.</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>Evidence reader</h4>
+                <details class="evidence-note" id="ped-10-credential-lifecycle" data-evidence-note>
+                  <summary>Dynamic credential lifecycle</summary>
+                  <div class="note-body">
+                    <p>Vault issued a PostgreSQL role. The demonstration verified connection, observation and cleanup after expiry. The 2 min default and 5 min maximum in the report are lease settings.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Vault-Secret-Management-Distribution.md?plain=1#L60-L148"><strong>Approved documentation L60-L148</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Vault-Secret-Management-Distribution.md?plain=1#L63-L147">Historical source L63-L147 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Vault-Secret-Management-Distribution.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Vault-Secret-Management-Distribution.md">Historical source (original PED) ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" id="ped-11" data-evidence="PED-11">
+            <div class="case-title">
+              <p class="code">PED-11 <span>Operations</span></p>
+              <h3>Connecting delivery to incident response</h3>
+              <span class="type">Reference design</span>
+            </div>
+            <div class="case-body">
+              <dl>
+                <div><dt>Problem</dt><dd>Operators need a shared flow from code review through delivery and service recovery.</dd></div>
+                <div><dt>Engineering decision and implementation</dt><dd>Map GitLab CI and Argo CD delivery to Vault integration, telemetry, alerts, runbooks and incident recovery.</dd></div>
+                <div class="case-result"><dt>Reported result</dt><dd>The report describes a reference operating model and links to domain-specific validation. It provides no independent quantitative result.</dd></div>
+                <div><dt>Validation scope</dt><dd>Use the related PED results to assess individual capabilities. Each validation retains its own environment and measurement boundaries.</dd></div>
+                <div><dt>Limitations and open items</dt><dd>Promotion approvals, branch protections and auditability appear in the operating model. Formal approval and audit verification and cross-cluster promotion remain open in PED-12.</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>Evidence reader</h4>
+                <details class="evidence-note" id="ped-11-reference-workflow" data-evidence-note>
+                  <summary>Reference workflow</summary>
+                  <div class="note-body">
+                    <p>The operating model connects CI, GitOps, Vault, telemetry and incident response. This section describes the intended flow.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L13-L88"><strong>Approved documentation L13-L88</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L16-L88">Historical source L16-L88 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <details class="evidence-note" id="ped-11-supporting-reports" data-evidence-note>
+                  <summary>Supporting reports</summary>
+                  <div class="note-body">
+                    <p>The operating-model report links to the separate validation reports for results, and supplies no independent quantitative measurement.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L300-L339"><strong>Approved documentation L300-L339</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L304-L347">Historical source L304-L347 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/End-to-End-DevOps-Operating-Model.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md">Historical source (original PED) ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" id="ped-12" data-evidence="PED-12">
+            <div class="case-title">
+              <p class="code">PED-12 <span>Governance</span></p>
+              <h3>Reconciling drift and recovering configuration</h3>
+              <span class="type">Measurement and review</span>
+            </div>
+            <div class="case-body">
+              <p class="case-feature"><span class="code">★</span> <a href="#ped-12-tier-3-cluster-bootstrap">Tier 3 · Cluster Bootstrap · about 23 min to platform ready</a></p>
+              <dl>
+                <div><dt>Problem</dt><dd>Out-of-band edits and invalid Git changes can take cluster state or ingress routing away from the intended configuration.</dd></div>
+                <div><dt>Engineering decision and implementation</dt><dd>Use Argo CD Auto Sync and Self-Heal for drift, Git revisions for correction, and ApplicationSet with environment-specific values for configuration separation.</dd></div>
+                <div class="case-result"><dt>Reported result</dt><dd>8 of 13 scenarios passed. Replica drift took 2 s to detect and 42 s to reconcile (44 s total). The namespace returned to Healthy in 14 s. For the ingress misconfiguration, recovery took 20 s and 286/659 requests failed during the test window.</dd></div>
+                <div><dt>Validation scope</dt><dd>One limited-scale homelab cluster, primarily stateless workloads and declarative resources. The passed scenarios include configuration isolation and a repository structure review.</dd></div>
+                <div><dt>Limitations and open items</dt><dd>Of the remaining scenarios, 1 was planned, 3 were not evaluated and 1 was skipped as overlapping. Progressive deployment was planned. Cross-environment promotion, auditability, and change approvals were not evaluated. Namespace recovery did not evaluate data, backups or PVC recovery.</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>Evidence reader</h4>
+                <details class="evidence-note" id="ped-12-tier-3-cluster-bootstrap" data-evidence-note>
+                  <summary>Tier 3 · Cluster Bootstrap</summary>
+                  <div class="note-body">
+                    <p>Starting from a clean homelab environment, prepare resources with IaC, bootstrap K3s, deploy Argo CD, then sync the Root Application and verify application readiness. The report records 2 min for preparation, 7 min for cluster bootstrap and about 23 min to platform ready overall (23:02 in the demo).</p>
+                    <p>Pass criteria included successful cluster and Argo CD setup, Root Application sync, expected service readiness and no individual manual service deployments. The report records 100% GitOps sync, 11 expected operational steps and 0 unplanned manual interventions in this run. The exercise covers platform bootstrap in a homelab. Larger clusters, cross-site and multi-region deployment, and stateful data restoration remain unverified.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L720-L812"><strong>Approved documentation L720-L812</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L1618-L1635">Stateful data recovery scope L1618-L1635 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L719-L803">Historical source L719-L803 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <details class="evidence-note" id="ped-12-tier-2-ingress-recovery" data-evidence-note>
+                  <summary>Tier 2 · Ingress recovery</summary>
+                  <div class="note-body">
+                    <p>The report records 20 s to recovery and 286/659 failed requests during this misconfiguration test window.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L450-L537"><strong>Approved documentation L450-L537</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L488-L524">Historical source L488-L524 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <details class="evidence-note" id="ped-12-tier-3-configuration-recovery" data-evidence-note>
+                  <summary>Tier 3 · GitOps Configuration Recovery</summary>
+                  <div class="note-body">
+                    <p>Argo CD re-created declared resources after namespace deletion in an existing cluster. The application reached Healthy at T+14 s; the timeline marks completion at T+15 s. Data integrity and persistent volume or database restoration were outside the test.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L818-L939"><strong>Approved documentation L818-L939</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L812-L931">Historical source L812-L931 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <details class="evidence-note" id="ped-12-matrix" data-evidence-note>
+                  <summary>Results and untested scenarios</summary>
+                  <div class="note-body">
+                    <p>Results were 8 passed, 1 planned, 3 not evaluated, and 1 skipped as overlapping. Cross-environment promotion, auditability and change approvals were not evaluated.</p>
+                    <div class="note-links">
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L1518-L1648"><strong>Approved documentation L1518-L1648</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L1508-L1627">Historical source L1508-L1627 ↗</a>
+                    </div>
+                  </div>
+                </details>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md">Historical source (original PED) ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="shell">
+        <div class="section-intro"><h2 id="architecture-title">Platform architecture</h2><p>The architecture diagram traces delivery, infrastructure and platform services across the Platform-Genesis reference implementation.</p></div>
+        <a class="diagram-link" href="./assets/Architecture-Diagram-v4.2.svg">
+          <img src="./assets/Architecture-Diagram-v4.2.svg" loading="lazy" decoding="async" alt="Platform Genesis architecture diagram, revision 4.2">
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Platform Genesis · PC (Junwu0615)</span>
+      <nav aria-label="Showcase versions">
+        <span aria-current="page">Showcase</span>
+        <span aria-current="page">v2</span>
+        <a href="../v1/">v1</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

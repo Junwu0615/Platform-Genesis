@@ -12,63 +12,63 @@
 Tier 1-5 : GitOps Deployment Governance Validation
 
 Failure Scenario
- • 故障模型定義：明確描述注入之異常型態或技術失效邊界
- • 風險事件模擬：說明實際執行的破壞性測試情境
+ • Failure model: Describe the injected fault or the boundary of the technical failure.
+ • Risk simulation: Describe the destructive test scenario that was executed.
 
 Objective
- • 驗證範疇與特定控制目標
- • 評估系統收斂行為是否符合預期安全合規基準
+ • Validation scope and specific control objectives
+ • Assess whether system convergence meets the expected security and compliance baseline.
 
 Scope
- • 驗證涵蓋之核心資源與組件
- • 明確排除之邊界組件
+ • Core resources and components covered by validation
+ • Components explicitly excluded from the scope
 
 Situation
- • 變更前基準狀態 ( Baseline Cluster State )
- • 應用程式初始運行狀態 ( Initial Application State )
+ • Baseline Cluster State
+ • Initial Application State
 
 Action
- • 變更執行步驟與具體操作指令
- • 故障注入路徑與自動化變更手段
+ • Steps and commands used to apply the change
+ • Fault injection path and method used to automate the change
 
 Metrics
- • Detection Latency ( 偵測延遲 )
- • Reconciliation Time ( 狀態收斂耗時 )
- • Total Recovery Time ( 服務恢復時間, RTO )
- • Availability Impact ( 可用性受損評估 )
- • Error Rate / Failed Requests ( 錯誤率與失效請求數 )
- • Data Integrity & Consistency ( 資料一致性與損益評估 )
+ • Detection Latency
+ • Reconciliation Time ( time to reach the desired state )
+ • Total Recovery Time ( service recovery time, RTO )
+ • Availability Impact
+ • Error Rate / Failed Requests
+ • Data Integrity & Consistency ( including data loss )
 
 Pass Criteria
- • 自動化收斂標準與預期行為
- • 生產環境可容忍之最大門檻
+ • Automated convergence criteria and expected behavior
+ • Maximum tolerable thresholds in production
 
 Evidence
- • 系統稽核日誌
- • ArgoCD 狀態截圖
- • Prometheus/Grafana 指標
- • CLI 輸出憑證
- • 其他
+ • System audit logs
+ • Argo CD status screenshots
+ • Prometheus/Grafana metrics
+ • CLI output as evidence
+ • Other evidence
 
 Observation
- • 系統行為實測觀察
- • 實測結果與預期安全基準之偏差分析
+ • Observed system behavior
+ • Differences between observed results and the expected security baseline
 
 ⚠️ Risk Assessment [ Unknown / Not Evaluated / Low / Medium / High ]
- • Availability Risk ( 可用性風險 )
- • Operational Risk ( 運維風險 )
- • Data Integrity Risk ( 資料完整性風險 )
+ • Availability Risk
+ • Operational Risk
+ • Data Integrity Risk
 
 Result
- • 實際量測量化數據、時序指標 ( Timeline ) 與最終狀態
+ • Measured values, timeline metrics, and final status
  
 Limitation
- • 驗證環境之硬體、網路或拓撲限制
- • 測試負載與樣本規模限制
+ • Hardware, network, or topology constraints in the validation environment
+ • Test load and sample size limits
 
 Known Limitation
- • 既定架構限制
- • 未覆蓋之邊界情境與後續待驗證項目
+ • Existing architectural constraints
+ • Edge cases outside this scope and items pending further validation
 
 
 Validation
@@ -90,39 +90,39 @@ Validation
 
 ```
 Tier 1 : State Reconciliation
- • ✅ 漂移檢測 : Drift Detection
- • ✅ 自動修復 : Auto Heal
+ • ✅ Drift Detection
+ • ✅ Auto Heal
 
 
 Tier 2 : Deployment Lifecycle
- • ✅ 發布錯誤版本 : Git Rollback
+ • ✅ Invalid Release: Git Rollback
     • target object: Images
- • ✅ 錯誤配置 : Configuration Rollout Failure
+ • ✅ Invalid Configuration: Configuration Rollout Failure
     • target object: Ingress / ConfigMap / Service
-    • 配置錯誤 : → 發布 → 故障 → 發現 → 修復
- • 📝 漸進式部署 : Progressive Deployment
-    • 打算多開 N 個指定應用 Pod 按照百分比漸進更新
- • ⚪ 多環境擴展 : Multi-Environment Promotion
+    • Invalid configuration → deployment → failure → detection → remediation
+ • 📝 Progressive Deployment
+    • Plan to launch N additional application Pods and roll out the update in percentage-based increments.
+ • ⚪ Multi-Environment Promotion
 
 
 Tier 3 : Platform Recovery
- • ✅ 一鍵建立新環境 : Cluster Bootstrap
- • ✅ GitOps 設定恢復 : GitOps Configuration Recovery
+ • ✅ One-step environment provisioning: Cluster Bootstrap
+ • ✅ GitOps Configuration Recovery
 
 
 Tier 4 : Repository Governance
- • ✅ 多環境配置隔離 : Multi-Environment Configuration Isolation
-    • 變更不同環境設定檔不會影響到其餘環境
- • ✅ GitOps 儲存庫設計 : GitOps Repository Architecture Validation
+ • ✅ Multi-Environment Configuration Isolation
+    • Changing one environment's configuration files does not affect the other environments.
+ • ✅ GitOps Repository Architecture Validation
  
  
 Tier 5 : Operational Governance
- • ⚪ 可審計性 : Auditability
- • ⚪ 變更審批工作流程 : Change Approval Workflow
- • 🗑️ 配置回滾 : Configuration Rollback
-    • 和 Tier 2 : Configuration Rollout Failure 高度重複
-      - [未知狀況] 打算先回到穩定版本 所以用 Git Rollback
-      - [已知狀況] 所以直接從源頭修正配置 所以直接重新提交 Git Push
+ • ⚪ Auditability
+ • ⚪ Change Approval Workflow
+ • 🗑️ Configuration Rollback
+    • Substantially overlaps Tier 2: Configuration Rollout Failure.
+      - [Unknown cause] Use Git Rollback to restore a stable version first.
+      - [Known cause] Fix the configuration at its source, then commit and push the correction to Git.
 ```
 
 </ul>
@@ -140,13 +140,13 @@ Tier 5 : Operational Governance
 
 ```
 Failure Scenario
- • 叢集配置漂移
- • 在 GitOps 工作流程之外修改資源狀態
- • 期望狀態和實際狀態變得不一致
+ • Cluster configuration drift
+ • Resource state changes outside the GitOps workflow.
+ • The desired state and actual state diverge.
 
 Objective
- • 驗證 ArgoCD 是否能偵測 Cluster 與 Git Repository 間的狀態偏移
- • 驗證未經 Git 提交流程的變更是否能被標記為 OutOfSync
+ • Verify that ArgoCD detects drift between cluster state and the Git repository.
+ • Verify that changes made outside the Git commit workflow are marked OutOfSync.
 
 Scope
  • ArgoCD
@@ -154,15 +154,15 @@ Scope
  • Git Repository
 
 Situation
- • Application 已正常運行
+ • The Application is running normally.
  • ArgoCD Status = Synced / Healthy
- • Git Repository 為最新版本
+ • The Git repository is up to date.
 
 Action
- • 使用 kubectl scale 修改 Deployment Replica  → replicas 從 1 調整為 5
+ • Use kubectl scale to change the Deployment replica count from 1 to 5.
    kubectl scale deployment cp-homelab-test -n pg-apps-homelab-test --replicas=5
       
- • 不更新 Git Repository
+ • Leave the Git repository unchanged.
 
 Metrics
  • Detection Latency
@@ -170,9 +170,9 @@ Metrics
  • Sync Status Transition Time
 
 Pass Criteria
- • ArgoCD 正確偵測 Drift
- • Application 狀態變更為 OutOfSync
- • Drift 可於 UI 與 CLI 被觀察到
+ • ArgoCD correctly detects the drift.
+ • The Application status changes to OutOfSync.
+ • The drift is visible in the UI and CLI.
  • Detection Latency < 30 sec
 
 Evidence
@@ -181,9 +181,9 @@ Evidence
  • ArgoCD UI Screenshot
 
 Observation
- • Cluster State 與 Desired State 發生偏離
- • ArgoCD 成功將 Application 標記為 OutOfSync
- • 未觀察到誤判情況
+ • The cluster state diverged from the desired state.
+ • ArgoCD marked the Application OutOfSync.
+ • No false positives were observed.
 
 ⚠️ Risk Assessment
  • Availability Risk ........ Low
@@ -196,12 +196,12 @@ Result
  • Sync Status .............. OutOfSync
 
 Limitation
- • 僅驗證 Deployment Replica Drift
- • 未驗證 CRD 與 StatefulSet
+ • Validation covered Deployment replica drift only.
+ • CRDs and StatefulSets were not evaluated.
 
 Known Limitation
- • 未驗證跨 Cluster GitOps 管理情境
- • 未驗證大規模 Resource Drift
+ • Multi-cluster GitOps management was not evaluated.
+ • Large-scale resource drift was not evaluated.
 
 
 Validation: ✅ PASS
@@ -226,15 +226,15 @@ Validation: ✅ PASS
 
 ```
 Failure Scenario
- • 叢集配置漂移
- • 在 GitOps 工作流程之外修改資源狀態
- • 期望狀態和實際狀態變得不一致
- • 未經授權的操作變更仍保留在叢集中
+ • Cluster configuration drift
+ • Resource state changes outside the GitOps workflow.
+ • The desired state and actual state diverge.
+ • Unauthorized operational changes persist in the cluster.
  
 Objective
- • 驗證 ArgoCD Auto Sync 與 Self-Heal 機制是否能自動修復 Drift
- • 驗證系統是否能將實際狀態恢復至 Git Repository 定義之 Desired State
- • 驗證修復過程是否不需人工介入
+ • Verify whether ArgoCD Auto Sync and Self-Heal automatically correct drift.
+ • Verify that the system restores the actual state to the desired state defined in Git.
+ • Verify that recovery requires no manual intervention.
 
 Scope
  • ArgoCD
@@ -243,18 +243,18 @@ Scope
  • State Reconciliation
 
 Situation
- • Application 已正常運行
+ • The Application is running normally.
  • ArgoCD Status = Synced / Healthy
- • Auto Sync 已啟用
- • Self Heal 已啟用
+ • Auto Sync is enabled.
+ • Self-Heal is enabled.
  • Deployment Replica = 1
 
 Action
- • 使用 kubectl scale 修改 Deployment Replica → replicas 從 1 調整為 5
+ • Use kubectl scale to change the Deployment replica count from 1 to 5.
    kubectl scale deployment cp-homelab-test -n pg-apps-homelab-test --replicas=5
 
- • 不更新 Git Repository
- • 觀察 ArgoCD 是否自動執行 Reconciliation
+ • Leave the Git repository unchanged.
+ • Observe whether ArgoCD automatically reconciles the change.
 
 Metrics
  • Detection Latency
@@ -264,12 +264,12 @@ Metrics
  • Consistency
 
 Pass Criteria
- • ArgoCD 成功偵測 Drift
- • Application 狀態轉為 OutOfSync
- • ArgoCD 自動觸發 Reconciliation
- • Replica 數量恢復至 Git 定義值
+ • ArgoCD detects the drift.
+ • The Application status changes to OutOfSync.
+ • ArgoCD triggers reconciliation automatically.
+ • The replica count returns to the value defined in Git.
  • Total Recovery Time < 60 sec
- • 全程不需人工介入
+ • The entire process requires no manual intervention.
 
 Evidence
  • ArgoCD Application Status
@@ -279,11 +279,11 @@ Evidence
  • ArgoCD UI Screenshot
 
 Observation
- • Replica 被手動調整後，Application 狀態變為 OutOfSync
- • ArgoCD 自動啟動 Reconciliation
- • Deployment Replica 恢復至 Git Repository 定義值
- • Application 狀態重新回到 Synced / Healthy
- • 全流程無需人工執行 Sync 或 Rollback
+ • After the replica count was changed manually, the Application became OutOfSync.
+ • ArgoCD began reconciliation automatically.
+ • The Deployment replica count returned to the value defined in Git.
+ • The Application returned to Synced / Healthy.
+ • The process required no manual sync or rollback.
 
 ⚠️ Risk Assessment
  • Availability Risk ......... Low
@@ -298,15 +298,15 @@ Result
  • Consistency .............. Restored
 
 Limitation
- • 僅驗證 Deployment Replica Drift
- • 未驗證 StatefulSet
- • 未驗證 Persistent Volume 相關資源
+ • Validation covered Deployment replica drift only.
+ • StatefulSets were not evaluated.
+ • PersistentVolume resources were not evaluated.
 
 Known Limitation
- • 未驗證 CRD Drift Recovery
- • 未驗證 Secret Rotation 情境
- • 未驗證跨 Namespace 大規模 Drift
- • 未驗證 Multi-Cluster GitOps 管理情境
+ • Recovery from CRD drift was not evaluated.
+ • Secret rotation was not evaluated.
+ • Large-scale drift across namespaces was not evaluated.
+ • Multi-cluster GitOps management was not evaluated.
 
 
 Validation: ✅ PASS
@@ -335,19 +335,20 @@ Validation: ✅ PASS
 ### *★　Tier 2 : Deployment Lifecycle*
 
 <details>
-<summary><b><i>　Git Rollback </i></b></summary>
+<summary><b><i>　Argo CD Revision Rollback </i></b></summary>
 <ul>
 
 ```
 Failure Scenario
- • 部署引用了不存在的映像標籤
- • 新工作負載無法啟動並進入 ImagePullBackOff 狀態
- • 由於發布工件無效，服務升級失敗
+ • The Deployment references an image tag that does not exist.
+ • The new workload cannot start and enters ImagePullBackOff.
+ • The service upgrade fails because the release artifact is invalid.
 
 Objective
- • 驗證 GitOps 部署流程於錯誤版本發佈後，是否能透過 Git Commit Rollback 快速恢復至上一個穩定版本
- • 驗證 ArgoCD Reconciliation 機制是否能正確同步回滾結果
- • 驗證回滾過程是否維持服務一致性與資料完整性
+ • Verify whether the GitOps deployment workflow can quickly restore the last stable version 
+   through Argo CD Revision Rollback after an invalid release.
+ • Verify that ArgoCD reconciliation correctly synchronizes the rollback result.
+ • Verify that service consistency and data integrity are maintained during rollback.
  
 Scope
  • Git Repository
@@ -356,17 +357,17 @@ Scope
  • Container Image Version
  
 Situation
- • Application 正常運作
- • Deployment Image Tag 指向穩定版本
- • ArgoCD Application 狀態為 Synced / Healthy
- • Kafka 與相關資料流正常運行
+ • The Application is operating normally.
+ • The Deployment's image tag points to a stable version.
+ • The ArgoCD Application is Synced / Healthy.
+ • Kafka and its associated data flows are operating normally.
   
 Action
- • 修改 Helm Values 將 Image Tag 更新為不存在版本 tags=v99
- • Commit 並 Push 至 Git Repository
- • ArgoCD 自動同步後觸發 Deployment 更新
- • Pod 因無法拉取映像檔進入 ImagePullBackOff
- • 於 ArgoCD UI 執行 Rollback 至前一版 Git Commit
+ • Change the image tag in the Helm values to the nonexistent version tags=v99.
+ • Commit and push the change to the Git repository.
+ • ArgoCD automatically syncs and triggers the Deployment update.
+ • The Pod enters ImagePullBackOff because the image pull fails.
+ • In the ArgoCD UI, run Rollback to the preceding Git commit.
  
 Metric
  • Detection Latency
@@ -379,11 +380,11 @@ Metric
  • Consistency
  
 Pass Criteria
- • 壞版本可被快速識別並停止部署
- • Rollback 後 Deployment 成功恢復至上一穩定版本
- • Pod 全數恢復 Ready 狀態
+ • The invalid release is identified quickly and its rollout stops.
+ • The Deployment returns to the preceding stable version after rollback.
+ • All Pods return to Ready.
  • Total Recovery Time < 15 sec
- • 無資料遺失或資料一致性問題
+ • There is no data loss or data consistency issue.
  
 Evidence
  • ArgoCD Rollback History
@@ -394,12 +395,12 @@ Evidence
  • Application Health Check
 
 Observation
- • 壞版本部署後，Pod 無法拉取映像檔並進入 ImagePullBackOff
- • Rollback 指令下達後，ArgoCD 立即觸發 Reconciliation
- • Deployment 成功恢復至前一穩定版本
- • Kafka 與應用程式資料流未觀察到異常
- • 本測試驗證的是 Infrastructure / Deployment Rollback，
-   不涵蓋 Application-Level Transaction Rollback
+ • After the invalid release, the Pod could not pull the image and entered ImagePullBackOff.
+ • ArgoCD initiated reconciliation as soon as rollback was triggered.
+ • The Deployment returned to the preceding stable version.
+ • No anomalies were observed in Kafka or the application data flow.
+ • The exercise covers infrastructure and deployment rollback.
+   Application-level transaction rollback is outside the scope.
 
 ⚠️ Risk Assessment
  • Availability Risk ......... Low
@@ -419,14 +420,14 @@ Result
     T+8s   Deployment Recovered
  
 Limitation
- • 僅驗證單一 Deployment
- • 未模擬高流量生產環境
- • 未驗證 Stateful Workload
+ • Validation covered one Deployment.
+ • High-traffic production conditions were not simulated.
+ • Stateful workloads were not evaluated.
 
 Known Limitation
- • 未驗證資料庫 Schema Migration 回滾情境
- • 未驗證跨服務相依性回滾情境
- • 未驗證 Multi-Service Release Coordination
+ • Rollback of database schema migrations was not evaluated.
+ • Rollback involving cross-service dependencies was not evaluated.
+ • Multi-service release coordination was not evaluated.
 
 
 Validation: ✅ PASS
@@ -451,12 +452,12 @@ Validation: ✅ PASS
 
 ```
 Failure Scenario
- • 透過 GitOps 工作流發布無效網路配置 ( Ingress 路由規則域名/路徑錯誤 )
- • 應用程式 Pod 本身維持 Running，但外部流量無法正確導向，導致服務實質中斷
+ • Release an invalid network configuration through GitOps ( an incorrect host or path in an Ingress routing rule ).
+ • The application Pods remain Running, but external traffic is misrouted and the service becomes unavailable.
  
 Objective
- • 驗證錯誤配置穿透 GitOps 管道後，系統的故障檢測速度與可恢復性
- • 驗證 GitOps 工作流為該受控環境下之唯一變更與修復入口
+ • Verify how quickly the system detects the fault and whether it recovers after an invalid configuration passes through the GitOps pipeline.
+ • Verify that the GitOps workflow is the sole path for changes and remediation in this controlled environment.
 
 Scope
  • Kubernetes Ingress Controller (Ingress-NGINX)
@@ -464,15 +465,15 @@ Scope
  • ArgoCD Automated Sync Engine
 
 Situation
- • 應用程式處於基準運行狀態
- • ArgoCD 狀態為 Synced / Healthy，外部存取正常
+ • The application is in its baseline operating state.
+ • ArgoCD is Synced / Healthy and the service is reachable externally.
 
 Action
- • 啟動自動化腳本進行高頻存取測試 ( 每秒 20 次請求 )，模擬生產環境持續流量
+ • Start the automated high-frequency access test ( 20 requests per second ) to simulate continuous production traffic.
    TOTAL=0; SUCCESS=0; FAIL=0; echo "🚀 開始高頻容災測試 ( 每秒 20 次 )... 按 Ctrl+C 結束並查看統計報告"; trap 'echo -e "\n📊 【 容災統計報告 】\n總請求數: $TOTAL\n成功數 (302/200): $SUCCESS\n失敗數 (502/504/000): $FAIL\n⭐ HTTP 成功率: $(echo "scale=2; $SUCCESS * 100 / $TOTAL" | bc)%"' INT; while true; do CODE=$(curl -o /dev/null -s -w "%{http_code}" -H "Host: docker-registry.k8s.local" http://10.88.0.20/ --connect-timeout 1); TOTAL=$((TOTAL+1)); if [ "$CODE" = "200" ] || [ "$CODE" = "302" ]; then SUCCESS=$((SUCCESS+1)); echo "✅ Ingress 狀態正常 狀態碼: $CODE"; else FAIL=$((FAIL+1)); echo "❌ 抓到斷線! 狀態碼: $CODE"; fi; sleep 0.05; done
    
- • 修改 Ingress Host 為錯誤值，Commit 並 Push 至 Git 儲存庫，等待 ArgoCD 自動同步
- • 確認外部流量中斷後，迅速於 Git 提交修正案，觀測系統恢復時序
+ • Set the Ingress Host to an invalid value, commit and push the change to Git, and wait for ArgoCD to sync automatically.
+ • After confirming that external traffic is disrupted, promptly commit a correction to Git and observe the recovery timeline.
 
 Metrics
  • Detection Latency
@@ -481,9 +482,9 @@ Metrics
  • Transient Error Rate / Failed Requests
 
 Pass Criteria
- • 錯誤配置能正確同步至叢集 ( 反映宣告式之高傳真度 )
- • 修正配置再次提交後，系統需於安全閾值內 ( < 30s ) 自動收斂並恢復服務
- • 故障排除全程禁止使用命令列就地修改 ( Live-Fixing )
+ • The cluster applies the invalid configuration as declared, demonstrating fidelity to the declaration.
+ • After the correction is committed, the system must automatically converge and restore service within the safety threshold ( < 30s ).
+ • Live command-line edits are prohibited throughout remediation.
 
 Evidence
  • Automated Synthetic Traffic Telemetry Report
@@ -491,9 +492,11 @@ Evidence
  • Git Audit Log
 
 Observation
- • 錯誤配置生效後，Pod 雖維持運行，但外部入口中斷，高頻測試點立即捕捉到 HTTP 異常碼
- • 再次提交修正案後，ArgoCD 於秒級內完成覆蓋，路由自動收斂恢復
- • 實測證實變更期間存在暫時性可用性中斷，但系統具備高度宣告式自癒能力
+ • When the invalid configuration took effect, the Pods continued running but the external entry point was disrupted. 
+   High-frequency probes immediately captured abnormal HTTP status codes.
+ • After the correction was committed, ArgoCD replaced the invalid configuration within seconds and routing converged automatically.
+ • The controller applied the correction after the operator committed the correct desired state. 
+   The case validates configuration reconciliation.
 
 ⚠️ Risk Assessment
  • Availability Risk ......... High ( Direct ingress traffic disruption )
@@ -516,12 +519,12 @@ Result
 
 
 Limitation
- • 僅驗證 Ingress Configuration
- • 未驗證 ConfigMap 與 Service Configuration
+ • Validation covered the Ingress configuration only.
+ • ConfigMap and Service configurations were not evaluated.
 
 Known Limitation
- • 未涉及應用程式執行期運行配置 ( Application Runtime Configuration ) 的動態變更失效驗證
- • 缺乏分散式資料庫連線池配置失敗之連帶損害評估
+ • The exercise did not cover failures caused by dynamic changes to application runtime configuration.
+ • The downstream impact of a misconfigured distributed database connection pool was not assessed.
  
 
 Validation: ✅ PASS
@@ -546,12 +549,13 @@ Validation: ✅ PASS
 
 ```
 Failure Scenario
- • 新版本部署後導致功能退化 ( Regression ) 或服務不穩定
- • RollingUpdate 過程中可能出現 Pod 啟動失敗、Readiness Probe 異常或應用程式錯誤，進而影響服務可用性
+ • The new release introduces a regression or makes the service unstable.
+ • During RollingUpdate, Pod startup failures, readiness probe failures, 
+   or application errors may affect availability.
 
 Objective
- • 驗證工作負載更新是否能以漸進方式完成部署，同時將服務中斷時間降至最低
- • 驗證 Kubernetes RollingUpdate 機制是否符合預期行為
+ • Verify that workload updates can roll out incrementally while minimizing service disruption.
+ • Verify that Kubernetes RollingUpdate behaves as expected.
 
 Scope
  • Kubernetes Deployment
@@ -560,16 +564,16 @@ Scope
  • Application Availability
 
 Situation
- • Application 正常運行中
- • Deployment 副本數大於 1
- • RollingUpdate 策略已啟用
- • ArgoCD 處於 Synced / Healthy 狀態
+ • The Application is running normally.
+ • The Deployment has more than 1 replica.
+ • The RollingUpdate strategy is enabled.
+ • ArgoCD is Synced / Healthy.
 
 Action
- • 更新 Deployment Image Tag
- • 透過 Git Commit 觸發 ArgoCD Sync
- • 觀察 RollingUpdate 過程中的 Pod 替換行為
- • 監控服務可用性與錯誤率變化
+ • Update the Deployment image tag.
+ • Trigger ArgoCD sync with a Git commit.
+ • Observe how Pods are replaced during RollingUpdate.
+ • Monitor service availability and changes in the error rate.
 
 Metrics
  • Availability
@@ -579,11 +583,11 @@ Metrics
  • Rollback Time
 
 Pass Criteria
- • 部署期間服務持續可用
- • 新版 Pod 成功取代舊版 Pod
- • 無異常 CrashLoopBackOff
- • Error Rate 維持於可接受範圍內
- • Rollout 完成後 ArgoCD 狀態維持 Healthy
+ • The service remains available throughout deployment.
+ • New Pods successfully replace the old Pods.
+ • No unexpected CrashLoopBackOff occurs.
+ • The error rate remains within the acceptable range.
+ • ArgoCD remains Healthy after the rollout completes.
 
 Evidence
  • kubectl rollout status
@@ -592,25 +596,25 @@ Evidence
  • Grafana Dashboard
 
 Observation
- • 預期 RollingUpdate 將逐步替換 Pod，而非一次性終止所有工作負載
- • 預期部署期間服務可維持連續運作
+ • RollingUpdate is expected to replace Pods incrementally and avoid terminating all workloads at once.
+ • The service is expected to remain continuously available during deployment.
 
 ⚠️ Risk Assessment
  • Availability Risk .......... Medium
  • Operational Risk ........... Low
  • Data Integrity Risk ........ Low
  
-Result: 尚未驗證
+Result: Not yet validated
 
 Limitation
- • Homelab 環境工作負載規模有限
- • 無法模擬高併發流量場景
- • 無法驗證大型叢集部署行為
+ • The homelab workload scale is limited.
+ • High-concurrency traffic could not be simulated.
+ • Deployment behavior in a large cluster could not be validated.
 
 Known Limitation
- • Canary Deployment 與 Blue-Green Deployment 尚未納入目前 Homelab 驗證範圍
- • 本次規劃僅聚焦於 Kubernetes RollingUpdate 行為
- • 尚未驗證 Progressive Delivery Controller ( ex: Argo Rollouts )
+ • Canary and blue-green deployments are outside the current homelab validation scope.
+ • The plan covers Kubernetes RollingUpdate behavior only.
+ • Progressive delivery controllers such as Argo Rollouts have not been evaluated.
 
 
 Validation: 📝 PLANNED
@@ -625,14 +629,14 @@ Validation: 📝 PLANNED
 
 ```
 Failure Scenario
- • 版本升級流程涉及 TEST、STAGE 與 PROD 等多個環境
- • Promotion 過程若配置錯誤，可能導致錯誤版本被發布至非目標環境
- • 環境隔離不足可能造成跨環境設定互相污染
+ • Release upgrades span multiple environments, including TEST, STAGE, and PROD.
+ • A misconfigured promotion can deploy an incorrect version to an unintended environment.
+ • Insufficient isolation can allow configuration to leak across environments.
 
 Objective
- • 驗證 GitOps Repository 是否具備 Multi-Environment Promotion 設計能力
- • 驗證環境配置是否具備獨立管理與隔離能力
- • 驗證未來擴展至多環境部署流程的可行性
+ • Verify that the GitOps repository design supports multi-environment promotion.
+ • Verify that environment configuration can be managed independently and kept isolated.
+ • Assess whether the design can support a multi-environment deployment workflow in the future.
 
 Scope
  • GitOps Repository Architecture
@@ -641,16 +645,16 @@ Scope
  • ArgoCD Application Definition
 
 Situation
- • Homelab 目前僅運行單一 Kubernetes Cluster
- • 所有服務部署於同一叢集內
- • Repository 已建立環境配置分層結構
- • 尚未建立獨立 TEST、STAGE、PROD Cluster
+ • The homelab currently runs a single Kubernetes cluster.
+ • All services are deployed in the same cluster.
+ • The repository already separates configuration by environment.
+ • Independent TEST, STAGE, and PROD clusters have not been established.
 
 Action
- • 檢視 GitOps Repository 結構設計
- • 檢查環境配置分離策略
- • 評估未來 Multi-Environment Promotion 工作流程
- • 分析 Promotion 所需之 Repository Organization
+ • Review the GitOps repository structure.
+ • Check the strategy for separating environment configuration.
+ • Evaluate the proposed multi-environment promotion workflow.
+ • Determine the repository organization required for promotion.
 
 Metrics
  • Environment Isolation
@@ -659,10 +663,10 @@ Metrics
  • Repository Maintainability
 
 Pass Criteria
- • Repository 能支援環境配置分離
- • 不同環境設定具備獨立管理能力
- • Promotion Workflow 具備可擴展性
- • 未來可擴展至 Multi-Cluster Architecture
+ • The repository supports environment configuration separation.
+ • Each environment's configuration can be managed independently.
+ • The promotion workflow can be extended.
+ • The design can be extended to a multi-cluster architecture.
 
 Evidence
  • Git Repository Structure
@@ -672,10 +676,10 @@ Evidence
  • Architecture Diagram
 
 Observation
- • Repository 已建立環境配置分離設計
- • Environment-specific Values 可支援未來環境隔離需求
- • Promotion Workflow 已完成架構規劃
- • 由於缺乏額外 Cluster 資源，實際 Promotion 流程尚未驗證
+ • The repository is structured to separate environment configuration.
+ • Environment-specific values can support future environment isolation.
+ • The promotion workflow architecture has been planned.
+ • The actual promotion workflow was not evaluated because no additional cluster resources were available.
 
 ⚠️ Risk Assessment
  • Availability Risk : Not Evaluated
@@ -688,16 +692,16 @@ Result
  • Cross-Environment Promotion Not Evaluated
 
 Limitation
- • Homelab 硬體資源不足以同時運行多個 Kubernetes Clusters
- • 無法建立完整 TEST / STAGE / PROD 環境
- • 無法驗證實際 Promotion Workflow
+ • Homelab hardware cannot run multiple Kubernetes clusters concurrently.
+ • Complete TEST / STAGE / PROD environments could not be established.
+ • The actual promotion workflow could not be evaluated.
 
 Known Limitation
- • Multi-Cluster Promotion Workflow 尚未驗證
- • Cross-Environment Deployment 尚未驗證
- • Promotion Failure Recovery 尚未驗證
- • Validation 結果僅限於 Repository 與 Architecture Design Review
- • 未來需於多叢集環境進行實際驗證
+ • The multi-cluster promotion workflow has not been evaluated.
+ • Cross-environment deployment has not been evaluated.
+ • Recovery from a failed promotion has not been evaluated.
+ • Validation was limited to a review of the repository and architecture design.
+ • Future validation requires a multi-cluster environment.
 
 
 Validation: ⚪ NOT EVALUATED
@@ -718,15 +722,15 @@ Validation: ⚪ NOT EVALUATED
 
 ```
 Failure Scenario
- • Kubernetes Cluster 完全遺失
- • 從頭開始重建控制平面與工作節點
- • 平台服務不再存在
- • 復原需要重新建立平台基礎設施
+ • The Kubernetes cluster is completely lost.
+ • Rebuild the control plane and worker nodes from scratch.
+ • Platform services are no longer present.
+ • Recovery requires rebuilding the platform infrastructure.
 
 Objective
- • 驗證平台是否能透過標準化流程快速完成 Cluster 初始化
- • 驗證 GitOps Bootstrap 機制是否可自動建立平台基礎元件
- • 驗證平台是否具備可重複部署 ( Reproducibility ) 能力
+ • Verify whether the platform can initialize a cluster quickly through a standardized process.
+ • Verify whether the GitOps bootstrap process automatically establishes the core platform components.
+ • Verify that platform deployment is reproducible.
 
 Scope
  • K3s Cluster
@@ -735,17 +739,17 @@ Scope
  • GitOps Repository
 
 Situation
- • 目標 Cluster 為全新安裝狀態
- • 無任何 Platform Component
- • Git Repository 保持最新狀態
+ • The target cluster is a fresh installation.
+ • No platform components are present.
+ • The Git repository is up to date.
 
 Action
- • IaC Bootstrap 預處理 ( Ground-based Pre-loaded Resources )
- • 部署 IaC Bootstrap ( 安裝 K3s Cluster )
- • 部署 ArgoCD Bootstrap 流程
- • 啟動 Root Application
- • 等待所有 Application 完成 Sync
- • 驗證 Application Ready
+ • Prepare the resources needed for the IaC bootstrap ( Ground-based Pre-loaded Resources ).
+ • Run the IaC bootstrap to install the K3s cluster.
+ • Run the ArgoCD bootstrap process.
+ • Start the Root Application.
+ • Wait for all Applications to finish syncing.
+ • Verify that the Applications are ready.
 
 Metrics
  • Bootstrap Time
@@ -754,12 +758,12 @@ Metrics
  • Manual Intervention Count
 
 Pass Criteria
- • Cluster 成功建立
- • ArgoCD 成功部署
- • Root Application 成功同步
- • 所有平台服務恢復至預期狀態
- • 無需手動部署個別服務
- • 無需特定於元件的部署
+ • The cluster is created successfully.
+ • ArgoCD is deployed successfully.
+ • The Root Application syncs successfully.
+ • All platform services reach their expected states.
+ • Individual services require no manual deployment.
+ • No component-specific deployment is required.
 
 Evidence
  • Bootstrap Script Output
@@ -770,11 +774,11 @@ Evidence
      • total time ................... 00:23:02
 
 Observation
- • 已從 Git 儲存庫成功配置平台狀態
- • 透過 GitOps 自動恢復平台組件
- • Bootstrap 流程具備可重複執行能力
- • 不需要特定於元件的部署
- • 所需狀態與 Git Repository 保持一致
+ • The platform state was configured successfully from the Git repository.
+ • GitOps restored the platform components automatically.
+ • The bootstrap process is repeatable.
+ • No component-specific deployment was needed.
+ • The desired state remained consistent with the Git repository.
 
 ⚠️ Risk Assessment
  • Availability Risk ....... Not Applicable
@@ -787,17 +791,19 @@ Result
  • Ground-based Pre-loaded Resources .......... 2 min
  • Cluster Bootstrap Time ..................... 7 min
  • Platform Ready Time ........................ 23 min
- • GitOps Synchronization Success Rate ........ 100%
+ • GitOps Synchronization Success Rate ........ 100% (expected applications in the demo)
  • Expected Operational Steps ................. 11
  • Unplanned Manual Intervention .............. 0
 
 Limitation
- • 驗證環境為 Homelab
- • 不包含跨機房部署情境
+ • Validation was conducted in a homelab.
+ • Cross-datacenter deployment was outside the scope.
 
 Known Limitation
- • 未驗證大型叢集規模
- • 未驗證多區域部署
+ • Large clusters were not evaluated.
+ • Multi-region deployment was not evaluated.
+ • The demo included 11 planned operations. 
+   The report does not give the number of Applications used to calculate the sync rate.
 
 
 Validation: ✅ PASS
@@ -814,12 +820,13 @@ Validation: ✅ PASS
 
 ```
 Failure Scenario
- • 核心命名空間 ( Namespace ) 遭非預期人為誤刪或惡意抹除
- • 內部所有動態資源 ( Deployment, Service, Ingress ) 瞬間蒸發，引發全面性服務中斷
+ • A critical namespace is accidentally or maliciously deleted.
+ • All dynamic resources in the namespace ( Deployment, Service, Ingress ) 
+   are immediately removed, causing a complete service outage.
 
 Objective
- • 驗證當核心受控範疇 ( Scope ) 遭遇毀滅性配置遺失時，
-   ArgoCD 的自癒 ( Self-Healing ) 速度與全自動重建能力
+ • Measure how quickly ArgoCD self-heals and whether it fully recreates resources automatically
+   after destructive configuration loss within a critical managed scope.
 
 Scope
  • Kubernetes Cluster
@@ -828,23 +835,23 @@ Scope
  • GitOps Managed Applications
 
 Not In Scope
- • 基礎架構配置
- • 節點復原
- • 持久卷恢復
- • 資料庫備份與復原
+ • Infrastructure configuration
+ • Node recovery
+ • Persistent volume recovery
+ • Database backup and restore
 
 Situation
- • 集群健康
- • 所有應用程式均已同步
- • 所有應用程式均運作良好
- • Git 儲存庫狀態是最新的
- • 未偵測到現有漂移
+ • The cluster is healthy.
+ • All Applications are synchronized.
+ • All applications are healthy.
+ • The Git repository is up to date.
+ • No existing drift has been detected.
 
 Action
- • 選擇目標應用程式所屬之受控命名空間 Namespace
- • 執行破壞性故障注入：直接於叢集端強制刪除該目標 Namespace
- • 監控控制器的 Drift 識別時序、自動調和 ( Reconciliation ) 與資源再造行為
- • 驗證服務最終可恢復性
+ • Select the managed namespace that contains the target application.
+ • Inject the destructive fault by forcibly deleting the target namespace directly in the cluster.
+ • Monitor when the controller detects drift, reconciles state automatically, and recreates resources.
+ • Verify that the service ultimately recovers.
 
 Example Fault Injection
  • kubectl delete namespace pg-apps-homelab-test
@@ -857,10 +864,11 @@ Metrics
  • Manual Intervention Count
 
 Pass Criteria
- • ArgoCD 必須能主動、無誤判地偵測到 Namespace 級別之重大配置漂移
- • 控制器需自動觸發調和機制，於無人工干預下完全重新建立目標 Namespace 及其內部所有宣告物件
- • 重建後之叢集物件狀態 ( Desired State ) 必須與 Git 儲存庫達成 100% 配置一致性
- • 服務必須於目標 RTO ( 安全閾值 ) 內完成重建並恢復健康狀態
+ • ArgoCD must detect significant namespace-level configuration drift proactively and without false positives.
+ • The controller must automatically reconcile and fully recreate the target namespace 
+   and all its declared objects without manual intervention.
+ • After recreation, the cluster objects must match the desired configuration in Git with 100% consistency.
+ • The service must be rebuilt and return to a healthy state within the target RTO ( safety threshold ).
 
 Evidence
  • kubectl Output
@@ -872,16 +880,16 @@ Evidence
  • Application Logs
 
 Observation
- • ArgoCD 成功偵測到配置漂移
- • 自動重新建立已刪除的資源
- • 平台狀態收斂回所需狀態
- • 無需人工重新部署資源
- • 未觀察到永久性服務退化
- • 恢復後不存在配置漂移
+ • ArgoCD detected the configuration drift.
+ • The deleted resources were recreated automatically.
+ • The platform returned to the desired state.
+ • No manual redeployment was needed.
+ • No permanent service degradation was observed.
+ • No configuration drift remained after recovery.
 
 ⚠️ Risk Assessment
- • Availability Risk ....... High ( 核心命名空間刪除導致服務實質中斷 )
- • Operational Risk ........ Low ( 流程完全標準化自動收斂 )
+ • Availability Risk ....... High ( deleting the critical namespace interrupts service )
+ • Operational Risk ........ Low ( recovery follows a standardized, fully automated reconciliation process )
  • Data Integrity Risk ..... Not Evaluated
 
 Result
@@ -907,18 +915,18 @@ Timeline
 
 
 Limitation
- • 家庭實驗室環境
- • 單一叢集驗證
- • 工作負載規模有限
- • 有限的併發用戶流量
+ • Homelab environment
+ • Single-cluster validation
+ • Limited workload scale
+ • Limited concurrent user traffic
 
 Known Limitation
- • 無驗證有狀態應用
- • 無驗證基礎設施故障
- • 無驗證持久性磁碟區復原
- • 無驗證資料庫備份還原
- • 無驗證多區域恢復
- • 無驗證叢集是否已完全銷毀
+ • Stateful applications were not evaluated.
+ • Infrastructure failure was not evaluated.
+ • Persistent volume recovery was not evaluated.
+ • Database backup and restore were not evaluated.
+ • Multi-region recovery was not evaluated.
+ • Complete cluster destruction was not evaluated.
 
 
 Validation: ✅ PASS
@@ -948,14 +956,14 @@ Validation: ✅ PASS
 
 ```
 Failure Scenario
- • 修改 test 環境配置時，意外影響 stage 或 prod 環境設定
- • Environment-specific Values 發生交叉引用或配置污染
- • GitOps Repository 缺乏環境邊界，導致不同環境部署結果不一致
+ • A change to the test environment configuration unintentionally affects the stage or prod configuration.
+ • Environment-specific values are cross-referenced or contaminated by settings from another environment.
+ • The GitOps repository lacks environment boundaries, producing inconsistent deployments across environments.
 
 Objective
- • 驗證不同環境配置是否具備隔離能力
- • 驗證變更單一 Environment Values 後，不會影響其他環境配置
- • 驗證 GitOps Repository 是否具備 Environment Boundary
+ • Verify that configuration can be isolated across environments.
+ • Verify that changing the values for one environment leaves the other environments' configurations unaffected.
+ • Verify that the GitOps repository provides environment boundaries.
 
 Scope
  • Git Repository
@@ -964,33 +972,33 @@ Scope
  • Helm Values Overlay
 
 Situation
- • Repository 已建立:
+ • The repository contains:
        environments/
        ├── homelab-test
        ├── homelab-stage
        └── homelab-prod
 
- • 各環境皆維護獨立 Values File
- • ApplicationSet 依環境載入對應設定
+ • Each environment maintains a separate values file.
+ • ApplicationSet loads the corresponding configuration for each environment.
 
 Action
- • 修改 homelab-test ex: replicaCount: 1 -> 2
- • 執行： git commit & push
- • 檢查對應 Values File
+ • Change homelab-test, for example: replicaCount: 1 -> 2
+ • Commit the change and push it to Git.
+ • Inspect the corresponding values files.
      • homelab-stage
      • homelab-prod
- • 確認未產生非預期變更
+ • Verify that there are no unintended changes.
 
 Metrics
- • 受影響的環境計數
- • 意外的配置漂移
- • 配置隔離率
- • Git 更改範圍
+ • Number of affected environments
+ • Unintended configuration drift
+ • Configuration isolation rate
+ • Scope of Git changes
 
 Pass Criteria
- • 僅目標 Environment 發生配置變更
- • Stage / Prod Values File 無變動
- • Git Diff 僅出現在目標環境目錄
+ • Only the target environment's configuration changes.
+ • The Stage / Prod values files remain unchanged.
+ • The Git diff is confined to the target environment directory.
  • Isolation Rate = 100%
 
 Evidence
@@ -1001,10 +1009,10 @@ Evidence
  • Environment Values Files
 
 Observation
- • Environment-specific Values 可獨立維護
- • Repository Structure 已具備環境隔離能力
- • Git 變更範圍可透過目錄結構清楚追蹤
- • 未觀察到配置交叉污染
+ • Environment-specific values can be maintained independently.
+ • The repository structure supports environment isolation.
+ • The directory structure makes it clear which scopes a Git change affects.
+ • No cross-environment configuration contamination was observed.
 
 ⚠️ Risk Assessment
  • Availability Risk ............. Low
@@ -1012,20 +1020,21 @@ Observation
  • Data Integrity Risk ........... Low
 
 Result
- • 受影響的環境計數 ................... 1 ( TEST 受變更影響 → 其餘 STAGE / PROD 皆未干擾到 TEST )
- • 意外的配置漂移 .................... 0%
- • 配置隔離率 ..................... 100%
+ • Number of affected environments ............ 1 
+   ( TEST was affected by the change, with no interference from STAGE or PROD )
+ • Unintended configuration drift ............. 0%
+ • Configuration isolation rate ............... 100%
  • Validation Time .............. 90 sec
  
 Limitation
- • 測試於單一 Kubernetes Cluster 進行
- • 未驗證實際跨環境部署行為
- • 未驗證不同 Cluster 間的 Promotion 流程
+ • The test used a single Kubernetes cluster.
+ • Actual cross-environment deployment behavior was not evaluated.
+ • Promotion between clusters was not evaluated.
 
 Known Limitation
- • Homelab 硬體資源不足以維運多套 Kubernetes Cluster
- • Stage / Prod Environment 為邏輯隔離設計
- • 尚未驗證實際 Multi-Cluster Promotion
+ • Homelab hardware cannot support operating multiple Kubernetes clusters.
+ • Stage / Prod are logically isolated by design.
+ • Actual multi-cluster promotion has not been evaluated.
 
 
 Validation: ✅ PASS
@@ -1050,15 +1059,15 @@ Validation: ✅ PASS
 
 ```
 Failure Scenario
- • GitOps Repository 缺乏標準化結構
- • 應用程式、平台元件與環境設定混雜於同一層級
- • 隨專案規模成長導致維護成本增加
- • 環境設定耦合造成變更風險提升
+ • The GitOps repository lacks a standardized structure.
+ • Applications, platform components, and environment configurations occupy the same layer.
+ • Maintenance costs increase as the project grows.
+ • Coupled environment configurations increase the risk of changes.
 
 Objective
- • 驗證 GitOps Repository 是否具備清晰的分層架構
- • 驗證 Repository 是否支援環境隔離與未來擴展需求
- • 驗證 GitOps 管理模式是否符合 Infrastructure-as-Code 原則
+ • Verify that the GitOps repository has a clear layered architecture.
+ • Verify that the repository supports environment isolation and future expansion.
+ • Verify that the GitOps management model conforms to infrastructure-as-code principles.
 
 Scope
  • Git Repository Structure
@@ -1068,15 +1077,15 @@ Scope
  • Bootstrap Components
 
 Situation
- • Homelab 採用 Monorepo GitOps Repository
- • 所有 Kubernetes 資源透過 Git 作為唯一事實來源 ( Single Source of Truth )
- • ArgoCD 負責持續同步與狀態管理
+ • The homelab uses a GitOps monorepo.
+ • Git is the single source of truth for all Kubernetes resources.
+ • ArgoCD handles continuous synchronization and state management.
 
 Action
- • 檢視 Repository 分層架構
- • 檢查 Application、Chart、Environment 是否完成職責分離
- • 檢查 Bootstrap 與 Day-2 Operation 是否分離管理
- • 檢查是否具備多環境配置能力
+ • Review the repository layers.
+ • Check separation of responsibilities among applications, charts, and environments.
+ • Check whether bootstrap and day-2 operations are managed separately.
+ • Check support for multi-environment configuration.
 
 Metrics
  • Repository Layer Separation
@@ -1086,11 +1095,11 @@ Metrics
  • Structural Consistency
 
 Pass Criteria
- • 應用程式與平台元件具備獨立管理邊界
- • Chart 與 Environment Configuration 完成解耦
- • Bootstrap 元件與 Day-2 Operations 分離
- • Repository 可支援未來新增環境而無須重構目錄結構
- • GitOps 管理流程具備一致性
+ • Applications and platform components have separate management boundaries.
+ • Charts are decoupled from environment configuration.
+ • Bootstrap components are separated from day-2 operations.
+ • The repository can support additional environments without restructuring the directory layout.
+ • The GitOps management workflow is consistent.
 
 Evidence
  • Repository Tree Structure
@@ -1100,11 +1109,11 @@ Evidence
  • Bootstrap Scripts
 
 Observation
- • 採用 Domain-based 結構管理平台元件
- • Helm Chart 與 Environment Values 分離
- • ApplicationSet 統一管理應用程式生命週期
- • Bootstrap 流程可獨立完成 Cluster 初始化
- • Repository 已預留 test / stage / prod 環境配置能力
+ • The repository organizes platform components by domain.
+ • Helm charts are separated from environment-specific values.
+ • ApplicationSet centrally manages the application lifecycle.
+ • The bootstrap process can initialize the cluster independently.
+ • The repository accommodates configuration for test / stage / prod.
 
 ⚠️ Risk Assessment
  • Availability Risk .................. Low
@@ -1112,20 +1121,20 @@ Observation
  • Data Integrity Risk ................ Not Applicable
 
 Result
- • Repository Layer Separation ........ ✅
- • Environment Isolation Capability ... ✅
- • Configuration Reusability .......... ✅
- • Structural Consistency ............. ✅
+ • Repository Layer Separation .............. ✅
+ • Environment-specific values separation ... ✅ (runtime tenant isolation untested)
+ • Configuration Reusability ................ ✅
+ • Structural Consistency ................... ✅
 
 Limitation
- • 本驗證屬架構設計審查
- • 未涵蓋實際多團隊協作情境
- • 未量測大型組織規模下之維運成本
+ • This validation is an architecture design review.
+ • Actual multi-team collaboration was outside the scope.
+ • Operational costs at the scale of a large organization were not measured.
 
 Known Limitation
- • test / stage / prod 環境目前共用單一 Kubernetes Cluster
- • Multi-Cluster GitOps Architecture 尚未實際部署驗證
- • Environment Promotion Workflow 尚未完成驗證
+ • The test / stage / prod environments currently share one Kubernetes cluster.
+ • The multi-cluster GitOps architecture has not been deployed for validation.
+ • The environment promotion workflow has not been fully validated.
 
 
 Validation: ✅ PASS
@@ -1365,11 +1374,11 @@ Validation: ✅ PASS
 
 ```
 Failure Scenario
- • 發生服務異常後，無法追溯配置變更來源、操作者及變更時間
+ • After a service incident, the source, operator, and time of a configuration change cannot be traced.
 
 Objective
- • 驗證 GitOps Workflow 是否具備變更可追溯能力
- • 驗證系統狀態是否可對應至 Git Commit History
+ • Verify that the GitOps workflow makes changes traceable.
+ • Verify that system state can be mapped to Git commit history.
 
 Scope
  • Git Repository
@@ -1377,12 +1386,12 @@ Scope
  • Git Commit History
 
 Situation
- • 所有 Kubernetes 資源皆透過 GitOps 管理
+ • GitOps manages all Kubernetes resources.
 
 Action
- • 檢查 Git Commit History
- • 檢查 ArgoCD Sync History
- • 比對目前 Cluster State
+ • Inspect Git commit history.
+ • Inspect ArgoCD sync history.
+ • Compare with the current cluster state.
 
 Metrics
  • Change Traceability
@@ -1390,9 +1399,9 @@ Metrics
  • Deployment History Retention
 
 Pass Criteria
- • 所有配置變更皆可對應 Git Commit
- • 可識別變更時間與內容
- • ArgoCD 可顯示同步歷史紀錄
+ • All configuration changes can be mapped to Git commits.
+ • The time and content of each change can be identified.
+ • ArgoCD can display synchronization history.
 
 Evidence
  • None
@@ -1404,15 +1413,16 @@ Observation
  • None
 
 Result
- • 未實施
+ • Not implemented.
  
 Limitation
  • None
 
 Known Limitation
- • 單人維運環境
- • 未導入 Pull Request Review、Branch Protection、RBAC Approval Workflow
- • 僅驗證技術層面的 Traceability，未驗證組織層級的 Governance Process
+ • Single-operator environment
+ • Pull request review, branch protection, and RBAC approval workflows have not been implemented.
+ • Validation covered technical traceability only. 
+   Organization-level governance processes were outside the scope.
 
 
 Validation: ⚪ NOT EVALUATED
@@ -1427,14 +1437,14 @@ Validation: ⚪ NOT EVALUATED
 
 ```
 Failure Scenario
- • 未經審核的配置變更直接進入正式環境
- • 錯誤配置、錯誤映像版本或高風險變更缺乏事前審查機制
- • 發生事故後無法確認變更是否經過授權與批准
+ • Unreviewed configuration changes reach production directly.
+ • Invalid configurations, incorrect image versions, or high-risk changes lack prior review.
+ • After an incident, it is impossible to confirm whether the change was authorized and approved.
 
 Objective
- • 驗證 GitOps Workflow 是否具備變更審批能力
- • 驗證正式環境變更是否可透過標準化流程進行控制與授權
- • 驗證高風險配置變更是否具備事前審查機制
+ • Verify that the GitOps workflow supports change approval.
+ • Verify that production changes can be controlled and authorized through a standardized process.
+ • Verify that high-risk configuration changes are reviewed in advance.
 
 Scope
  • Git Repository
@@ -1443,14 +1453,14 @@ Scope
  • ArgoCD Deployment Workflow
 
 Situation
- • 所有 Kubernetes 配置皆透過 Git Repository 管理
- • Homelab 採單人維運模式
- • 未導入 Pull Request Review 與 Branch Protection 機制
+ • All Kubernetes configuration is managed through the Git repository.
+ • The homelab is operated by one person.
+ • Pull request review and branch protection have not been implemented.
 
 Action
- • 檢查現行 GitOps 工作流程
- • 評估 Pull Request Approval 整合可行性
- • 評估 Branch Protection Policy 設計方案
+ • Review the current GitOps workflow.
+ • Assess whether pull request approvals can be integrated.
+ • Evaluate branch protection policy designs.
 
 Metrics
  • Approval Coverage
@@ -1459,9 +1469,9 @@ Metrics
  • Approval Latency
 
 Pass Criteria
- • 所有正式環境變更皆需經過審批流程
- • 未授權變更不得直接進入部署流程
- • 變更紀錄可追溯至審批紀錄
+ • All production changes must go through the approval process.
+ • Unauthorized changes must be blocked from entering the deployment process directly.
+ • Change records must be traceable to approval records.
 
 Evidence
  • Git Repository Structure
@@ -1470,9 +1480,9 @@ Evidence
  • Future Governance Architecture
 
 Observation
- • GitOps 已提供配置集中管理與版本追蹤能力
- • 目前仍缺乏組織層級 Change Approval 機制
- • 單人維運環境無法驗證 Reviewer 與 Approver 分離情境
+ • GitOps already provides centralized configuration management and version tracking.
+ • An organization-level change approval mechanism is still absent.
+ • A single-operator environment cannot validate separation of reviewer and approver roles.
 
 ⚠️ Risk Assessment
  • Availability Risk ...... Not Evaluated
@@ -1480,20 +1490,20 @@ Observation
  • Data Integrity Risk .... Not Evaluated
 
 Result
- • 未實施
- • 未建立正式 Change Approval Workflow
- • 未驗證 Pull Request Review 與 Branch Protection Policy
+ • Not implemented.
+ • No formal change approval workflow has been established.
+ • Pull request review and branch protection policies have not been validated.
 
 Limitation
- • Homelab 為單人開發與維運環境
- • 缺乏獨立 Reviewer 與 Approver 角色
- • 無法模擬企業級變更管理流程
+ • One person develops and operates the homelab.
+ • Independent reviewer and approver roles are absent.
+ • An enterprise change management process cannot be simulated.
 
 Known Limitation
- • 未導入 Pull Request Approval
- • 未導入 Branch Protection Rules
- • 未導入 RBAC-based Change Governance
- • 未驗證多角色協作情境
+ • Pull request approvals have not been implemented.
+ • Branch protection rules have not been implemented.
+ • RBAC-based change governance has not been implemented.
+ • Multi-role collaboration has not been validated.
 
 
 Validation: ⚪ NOT EVALUATED
@@ -1510,7 +1520,6 @@ Validation: ⚪ NOT EVALUATED
 ==================================================================================
                  GitOps Deployment Governance Validation Report
 ==================================================================================
-
 [ Platform & GitOps Architecture ]
  • GitOps Engine         ( ArgoCD v3.4.4 | Automated Sync & Self-Heal Enabled )
  • Deployment Pattern    ( Monorepo Structure | Domain-based AppSets Layout )
@@ -1531,16 +1540,15 @@ Validation: ⚪ NOT EVALUATED
 --------------------------------------------------------------------------------
 [ Validation Result Matrix ]
 --------------------------------------------------------------------------------
-
  Tier 1 : State Reconciliation
    ✔ Drift Detection ............... ( Local Replica Modification ) ....... [ PASS ]
    ✔ Auto Heal ..................... ( Automated State Recovery ) ......... [ PASS ]
 
  Tier 2 : Deployment Lifecycle
-   ✔ Git Rollback .................. ( Bad Image Tag v99 Recovery ) ....... [ PASS ]
+   ✔ Argo CD Revision Rollback ..... ( Bad Image Tag v99 Recovery ) ....... [ PASS ]
    ✔ Configuration Rollout Failure . ( Ingress Route Host Corruption ) .... [ PASS ]
-   ✘ Progressive Deployment ....... ( Metric-Driven Canary/Rollouts ) .... [ PLANNED ]
-   ✘ Multi-Environment Promotion .. ( Cross-Cluster Overlay Promotion ) .. [ NOT EVALUATED ]
+   ✘ Progressive Deployment ....... ( Kubernetes RollingUpdate ) .......... [ PLANNED ]
+   ✘ Multi-Environment Promotion .. ( Cross-Cluster Overlay Promotion ) ... [ NOT EVALUATED ]
 
  Tier 3 : Platform Recovery
    ✔ Cluster Bootstrap ............. ( K3s + ArgoCD Root-App Bootstrap ) .. [ PASS ]
@@ -1551,19 +1559,20 @@ Validation: ⚪ NOT EVALUATED
    ✔ Repository Architecture ....... ( Domain/AppSet Separation Review ) .. [ PASS ]
 
  Tier 5 : Operational Governance
-   ✘ Auditability ................. ( Audit Trail Verification ) ......... [ NOT EVALUATED ]
-   ✘ Change Approval Workflow ..... ( Approval Governance Review ) ....... [ NOT EVALUATED ]
-   ✘️ Configuration Rollback ....... ( Duplicated with Tier 2 Rollout ) ... [ SKIP ]
+   ✘ Auditability ................. ( Audit Trail Verification ) .......... [ NOT EVALUATED ]
+   ✘ Change Approval Workflow ..... ( Approval Governance Review ) ........ [ NOT EVALUATED ]
+   ✘️ Configuration Rollback ....... ( Duplicated with Tier 2 Rollout ) .... [ SKIP ]
 
 --------------------------------------------------------------------------------
 [ Performance & Resiliency Metrics ]
 --------------------------------------------------------------------------------
-
  • Replica Drift Detection Latency ..................... 2 sec
  • Local Replica Modification Auto-Heal Time .......... 42 sec  ( Total RTO: 44s )
 
  • Invalid Image Release Failure Detection Latency ..... 2 sec
- • Git Commit Rollback Completion Time ................. 8 sec  ( Recovery at T+8s )
+ • Invalid release to recovery: 8 s. At T+3 s the operator initiated an Argo CD history rollback. 
+   The rollback synchronized the Application to a prior revision with auto-sync disabled. 
+   Git history was outside the evidence captured for this step.
 
  • Ingress Routing Failure Detection Latency ........... 2 sec
  • Ingress Routing Error Reconciliation Time ........... 2 sec  ( Total RTO: 20s )
@@ -1576,7 +1585,8 @@ Validation: ⚪ NOT EVALUATED
 
  • Destructive Namespace Deletion Detection Latency .... 2 sec
  • Automated Resource Re-Creation Latency .............. 6 sec  ( Recreated at T+8s )
- • Total Namespace Disaster Recovery Time (RTO) ........ 14 sec ( Healthy at T+14s )
+ • Existing-cluster configuration recovery: Healthy at T+14 s; 
+   scenario complete at T+15 s. Stateful data recovery was outside scope.
 
  • Cross-Environment Configuration Contamination Rate .. 0%
  • Configuration Isolation Verification ................ 100%
@@ -1585,14 +1595,13 @@ Validation: ⚪ NOT EVALUATED
 --------------------------------------------------------------------------------
 [ Key Findings ]
 --------------------------------------------------------------------------------
-
  • Git remained the authoritative source of desired state throughout all
    validated scenarios.
 
  • Out-of-band cluster modifications introduced outside the GitOps workflow
    were consistently detected and reconciled by ArgoCD.
 
- • Git-based rollback procedures successfully restored service operation
+ • Revision rollback restored service operation
    following deployment of an invalid container image version.
 
  • Configuration failures introduced through controlled Git changes were
@@ -1608,7 +1617,6 @@ Validation: ⚪ NOT EVALUATED
 --------------------------------------------------------------------------------
 [ Scope Limitation ]
 --------------------------------------------------------------------------------
-
  • Validation metrics were collected from a single-cluster homelab
    environment operating at limited workload scale.
 
@@ -1629,7 +1637,6 @@ Validation: ⚪ NOT EVALUATED
 --------------------------------------------------------------------------------
 [ Validation Interpretation ]
 --------------------------------------------------------------------------------
-
  • Validation results demonstrate that the tested GitOps operational controls
    functioned as expected within the defined validation scope.
 
@@ -1643,7 +1650,6 @@ Validation: ⚪ NOT EVALUATED
 ==================================================================================
 
             OVERALL VALIDATION STATUS: VALIDATED WITHIN TESTED SCOPE ✅
-
 
                  [ Validated Scope ]
                   • GitOps Continuous Reconciliation

@@ -3,11 +3,7 @@
 <br>
 
 ### *★　Objective*
-> This document presents the reference DevOps operating model
-> implemented on the Kubernetes platform. 
-> The architecture integrates software delivery, GitOps deployment,
-> platform operations, observability, and incident response into
-> a unified operational workflow.
+> This reference operating model maps software delivery, platform operations and incident response. The supporting reports document the individual scenarios exercised in the homelab. Promotion, approval enforcement and auditability are design stages outside the validation scope.
 
 <br><br>
 
@@ -36,7 +32,7 @@
        ↓
   • Unit Test Passed
        ↓
-  • Container Image Built & Scan
+  • Container Image Built and Scanned
        ↓
   • Image Pushed To Container Registry
     
@@ -257,17 +253,16 @@
 <br>
 
 <details>
-<summary><b><i>　Implemented Capabilities </i></b></summary>
+<summary><b><i>　Platform Capabilities and Evidence Scope </i></b></summary>
 <ul>
 
 ```
-  • Source Control & Branch Governance
-  • Pull Request Review Workflow
-  • Automated Build & Testing
+  • Reference design: branch protection, pull request review and CI quality gates
+  • Implementation: CI build and image publication
   • Container Image Management
   • GitOps-Based Deployment
   • Secret Management & Distribution
-  • Environment Promotion
+  • Reference design: environment promotion and approvals (not evaluated)
   • Kubernetes Self-Healing
   • Resiliency & Failover Validation
   • Control Plane High Availability
@@ -310,11 +305,11 @@
 - #### *[Deployment Delivery Baseline Validation](https://github.com/Junwu0615/Platform-Genesis/blob/main/docs/Deployment-Delivery-Baseline.md)*
     > ###### Deployment workflow comparison and operational efficiency analysis.
 - #### *[GitOps Deployment Governance Validation](https://github.com/Junwu0615/Platform-Genesis/blob/main/docs/GitOps-Deployment-Governance-Validation.md)*
-    > ###### Drift detection, reconciliation, rollback, and promotion validation.
+    > ###### Drift detection, reconciliation, revision rollback and configuration separation. Cross-environment promotion was not evaluated.
 - #### *[Observability & Incident Response Validation](https://github.com/Junwu0615/Platform-Genesis/blob/main/docs/Observability-Platform-Validation.md)*
     > ###### Metrics, logging, tracing, and alerting validation.
 - #### *[Vault Secret Management & Distribution](https://github.com/Junwu0615/Platform-Genesis/blob/main/docs/Vault-Secret-Management-Distribution.md)*
-    > ###### Secret lifecycle management and secure workload integration.
+    > ###### Script-based credential issuance, PostgreSQL login and subsequent role disappearance.
 
 </ul>
 </details>
