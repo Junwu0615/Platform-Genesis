@@ -345,7 +345,8 @@ Failure Scenario
  • The service upgrade fails because the release artifact is invalid.
 
 Objective
- • Verify whether the GitOps deployment workflow can quickly restore the last stable version through Argo CD Revision Rollback after an invalid release.
+ • Verify whether the GitOps deployment workflow can quickly restore the last stable version 
+   through Argo CD Revision Rollback after an invalid release.
  • Verify that ArgoCD reconciliation correctly synchronizes the rollback result.
  • Verify that service consistency and data integrity are maintained during rollback.
  
@@ -491,9 +492,11 @@ Evidence
  • Git Audit Log
 
 Observation
- • When the invalid configuration took effect, the Pods continued running but the external entry point was disrupted. High-frequency probes immediately captured abnormal HTTP status codes.
+ • When the invalid configuration took effect, the Pods continued running but the external entry point was disrupted. 
+   High-frequency probes immediately captured abnormal HTTP status codes.
  • After the correction was committed, ArgoCD replaced the invalid configuration within seconds and routing converged automatically.
- • The controller applied the correction after the operator committed the correct desired state. The case validates configuration reconciliation.
+ • The controller applied the correction after the operator committed the correct desired state. 
+   The case validates configuration reconciliation.
 
 ⚠️ Risk Assessment
  • Availability Risk ......... High ( Direct ingress traffic disruption )
@@ -547,7 +550,8 @@ Validation: ✅ PASS
 ```
 Failure Scenario
  • The new release introduces a regression or makes the service unstable.
- • During RollingUpdate, Pod startup failures, readiness probe failures, or application errors may affect availability.
+ • During RollingUpdate, Pod startup failures, readiness probe failures, 
+   or application errors may affect availability.
 
 Objective
  • Verify that workload updates can roll out incrementally while minimizing service disruption.
@@ -798,7 +802,8 @@ Limitation
 Known Limitation
  • Large clusters were not evaluated.
  • Multi-region deployment was not evaluated.
- • The demo included 11 planned operations. The report does not give the number of Applications used to calculate the sync rate.
+ • The demo included 11 planned operations. 
+   The report does not give the number of Applications used to calculate the sync rate.
 
 
 Validation: ✅ PASS
@@ -816,7 +821,8 @@ Validation: ✅ PASS
 ```
 Failure Scenario
  • A critical namespace is accidentally or maliciously deleted.
- • All dynamic resources in the namespace ( Deployment, Service, Ingress ) are immediately removed, causing a complete service outage.
+ • All dynamic resources in the namespace ( Deployment, Service, Ingress ) 
+   are immediately removed, causing a complete service outage.
 
 Objective
  • Measure how quickly ArgoCD self-heals and whether it fully recreates resources automatically
@@ -859,7 +865,8 @@ Metrics
 
 Pass Criteria
  • ArgoCD must detect significant namespace-level configuration drift proactively and without false positives.
- • The controller must automatically reconcile and fully recreate the target namespace and all its declared objects without manual intervention.
+ • The controller must automatically reconcile and fully recreate the target namespace 
+   and all its declared objects without manual intervention.
  • After recreation, the cluster objects must match the desired configuration in Git with 100% consistency.
  • The service must be rebuilt and return to a healthy state within the target RTO ( safety threshold ).
 
@@ -1013,7 +1020,8 @@ Observation
  • Data Integrity Risk ........... Low
 
 Result
- • Number of affected environments ............ 1 ( TEST was affected by the change, with no interference from STAGE or PROD )
+ • Number of affected environments ............ 1 
+   ( TEST was affected by the change, with no interference from STAGE or PROD )
  • Unintended configuration drift ............. 0%
  • Configuration isolation rate ............... 100%
  • Validation Time .............. 90 sec
@@ -1413,7 +1421,8 @@ Limitation
 Known Limitation
  • Single-operator environment
  • Pull request review, branch protection, and RBAC approval workflows have not been implemented.
- • Validation covered technical traceability only. Organization-level governance processes were outside the scope.
+ • Validation covered technical traceability only. 
+   Organization-level governance processes were outside the scope.
 
 
 Validation: ⚪ NOT EVALUATED
@@ -1511,7 +1520,6 @@ Validation: ⚪ NOT EVALUATED
 ==================================================================================
                  GitOps Deployment Governance Validation Report
 ==================================================================================
-
 [ Platform & GitOps Architecture ]
  • GitOps Engine         ( ArgoCD v3.4.4 | Automated Sync & Self-Heal Enabled )
  • Deployment Pattern    ( Monorepo Structure | Domain-based AppSets Layout )
@@ -1532,7 +1540,6 @@ Validation: ⚪ NOT EVALUATED
 --------------------------------------------------------------------------------
 [ Validation Result Matrix ]
 --------------------------------------------------------------------------------
-
  Tier 1 : State Reconciliation
    ✔ Drift Detection ............... ( Local Replica Modification ) ....... [ PASS ]
    ✔ Auto Heal ..................... ( Automated State Recovery ) ......... [ PASS ]
@@ -1559,7 +1566,6 @@ Validation: ⚪ NOT EVALUATED
 --------------------------------------------------------------------------------
 [ Performance & Resiliency Metrics ]
 --------------------------------------------------------------------------------
-
  • Replica Drift Detection Latency ..................... 2 sec
  • Local Replica Modification Auto-Heal Time .......... 42 sec  ( Total RTO: 44s )
 
@@ -1589,7 +1595,6 @@ Validation: ⚪ NOT EVALUATED
 --------------------------------------------------------------------------------
 [ Key Findings ]
 --------------------------------------------------------------------------------
-
  • Git remained the authoritative source of desired state throughout all
    validated scenarios.
 
@@ -1612,7 +1617,6 @@ Validation: ⚪ NOT EVALUATED
 --------------------------------------------------------------------------------
 [ Scope Limitation ]
 --------------------------------------------------------------------------------
-
  • Validation metrics were collected from a single-cluster homelab
    environment operating at limited workload scale.
 
@@ -1633,7 +1637,6 @@ Validation: ⚪ NOT EVALUATED
 --------------------------------------------------------------------------------
 [ Validation Interpretation ]
 --------------------------------------------------------------------------------
-
  • Validation results demonstrate that the tested GitOps operational controls
    functioned as expected within the defined validation scope.
 

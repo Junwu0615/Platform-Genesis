@@ -18,21 +18,16 @@
 
 ```
 [ Delivery Model ]
-
  • Pipeline-Driven
  • Imperative Deployment Workflow
 
-
 [ Typical Components ]
-
  • GitLab CI
  • Jenkins
  • Deployment Scripts
  • Kubernetes API
 
-
 [ Characteristics ]
-
  • Suitable for small-to-medium teams
  • Supports VM, Docker, and Kubernetes platforms
  • Deployment logic is maintained within CI pipelines
@@ -42,30 +37,22 @@
     - CI/CD Pipeline
     - Kubernetes Cluster
 
-
 [ Operational Considerations ]
-
  • CI systems require deployment permissions
  • GitLab Runner commonly stores Kubernetes credentials
  • Permission management becomes more complex as environments scale
 
-
 [ Strengths ]
-
  • Simple implementation model
  • Flexible deployment customization
  • Mature ecosystem and tooling support
 
-
 [ Limitations ]
-
  • Desired state is not continuously enforced
  • Configuration drift is not automatically detected
  • Deployment status visibility may span multiple systems
 
-
 [ Deployment Workflow ]
-
     Developer Commit
        ↓
     Git Push
@@ -114,22 +101,17 @@
 
 ```
 [ Delivery Model ]
-
  • State-Driven
  • Declarative Deployment Workflow
 
-
 [ Typical Components ]
-
  • Git Repository
  • GitLab CI
  • Container Registry
  • Argo CD
  • Kubernetes API
 
-
 [ Characteristics ]
-
  • Designed for Kubernetes-native environments
  • Desired state is defined and versioned in Git
  • Deployment reconciliation is performed by controllers
@@ -138,9 +120,7 @@
  • Infrastructure and application definitions are fully traceable
  • Build and deployment responsibilities are decoupled
 
-
 [ Operational Considerations ]
-
  • Repository structure requires standardized organization
     - Environment
     - Application
@@ -149,9 +129,7 @@
  • Argo CD becomes a critical control-plane component
  • Git repository governance becomes part of platform governance
 
-
 [ Strengths ]
-
  • Consistent deployment workflow
  • Continuous drift detection
  • Automated desired-state reconciliation
@@ -159,17 +137,13 @@
  • Improved deployment traceability
  • Reduced direct cluster access requirements
 
-
 [ Limitations ]
-
  • Kubernetes-focused architecture
  • Initial repository design requires additional planning
  • Operational model may introduce learning overhead
  • Misconfigured Git changes can propagate automatically
 
-
 [ Deployment Workflow ]
-
     Developer Commit
        ↓
     Git Push
@@ -223,28 +197,21 @@
 
 ```
  [ Validation Scope ]
- 
  • This validation compares only the Deployment Delivery Lifecycle.
-
    The following activities are excluded from all measurements:
     • Source Code Compilation
     • Container Image Build
     • Container Image Push
     • CI Queue Waiting Time
 
-
  • Manual Deployment Scenario
-
    Deployment is performed through direct host operations,
    including remote access, file transfer, configuration updates,
    and manual deployment execution.
-
    This scenario represents environments with limited deployment
    automation and serves as the baseline reference model.
 
-
  • GitOps Deployment Scenario
-
    Deployment is performed through a GitOps workflow using
    Argo CD as the deployment reconciliation controller.
 
@@ -443,11 +410,8 @@ These values do not include:
 ==================================================================================
                   Deployment Delivery Baseline Validation Report
 ==================================================================================
-
 [ Measured Results ]
-   
  • Deployment delivery time was measured at:
-
       - Manual Workflow : 225 sec
       - GitOps Workflow : 105 sec
 
@@ -459,23 +423,19 @@ These values do not include:
    or deployment credentials.
 
 --------------------------------------------------------------------------------
-
 [ Observed Operational Changes ]
-
  • Reduced manual intervention during deployment execution.
-
+ 
  • Deployment traceability became Git-based and version-controlled.
-
+ 
  • Deployment permissions were centralized through
    Argo CD RBAC controls.
-
+   
  • Deployment workflow remained consistent across
    multiple Kubernetes nodes.
 
 --------------------------------------------------------------------------------
-
 [ Scope Limitation ]
-
  • Measurements were collected from a single homelab environment.
  
  • The report provides group means. Individual run times and dispersion are unavailable.
@@ -492,9 +452,7 @@ These values do not include:
    observations rather than universally applicable benchmarks.
 
 --------------------------------------------------------------------------------
-
 [ Conclusion ]
-
  • The evaluated GitOps workflow demonstrated a measurable
    reduction in manual deployment activities under the
    defined validation scope.

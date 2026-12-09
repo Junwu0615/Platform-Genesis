@@ -160,7 +160,8 @@ sequenceDiagram
 <ul>
 
 ```  
- • Diagnosis: Use the time-series metric anomaly as the starting point, then drill down to structured logs in the corresponding time window.
+ • Diagnosis: Use the time-series metric anomaly as the starting point, 
+   then drill down to structured logs in the corresponding time window.
  
  • Findings:
     • P95/P99 latency rose from the usual 5–20 ms to 2,000+ ms.

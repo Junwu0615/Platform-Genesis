@@ -95,7 +95,8 @@ Tier 1 : Workload Resiliency
       by selecting and forcibly terminating a process consuming excessive memory.
  • ✅ Liveness Recovery
     • When code in a Pod deadlocks, enters an infinite loop, or experiences a critical thread crash
-      while the container remains running, Kubernetes can detect the condition and restart it promptly in place.
+      while the container remains running, Kubernetes can detect the condition 
+      and restart it promptly in place.
  • ✅ Recreate Update
  • ✅ Rollback
 
@@ -115,7 +116,8 @@ Tier 3 : Traffic Failover
 Tier 4 : Stateful Recovery
  • ✅ PVC Persistence
  • ✅ StatefulSet Recovery
-    • As in the preceding recovery cases, Kubernetes restarts without manual intervention are generally described as self-healing.
+    • As in the preceding recovery cases, Kubernetes restarts without 
+      manual intervention are generally described as self-healing.
 
 
 Tier 5 : Autoscaling
@@ -199,9 +201,9 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • Verify whether an unexpected data surge, a memory leak, or an oversized message causes a singleton application
-   to exceed the configured Kubernetes memory limit, and whether Kubernetes then detects OOMKilled
-   and restarts the container quickly in place without manual intervention.
+ • Verify whether an unexpected data surge, a memory leak, or an oversized message causes 
+   a singleton application to exceed the configured Kubernetes memory limit, and whether Kubernetes 
+   then detects OOMKilled and restarts the container quickly in place without manual intervention.
  
 Situation
  • Workload Running on [ Agent-2 or Agent-3 ]
@@ -271,7 +273,8 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • Verify that Kubernetes detects a critical deadlock, a thread crash, or an external emergency termination signal in a singleton application
+ • Verify that Kubernetes detects a critical deadlock, a thread crash, 
+   or an external emergency termination signal in a singleton application
    and quickly restarts the container in place, restoring service without rescheduling the Pod.
  
 Situation
@@ -344,8 +347,9 @@ Validation: ✅ PASS
 ```
 Objective 
  • Verify a singleton application upgrade through ArgoCD / Helm.
-   With the Recreate strategy, confirm that the old version stops first and releases Kafka and PVC resources safely,
-   then measure downtime until the new version can resume handling work.
+   With the Recreate strategy, confirm that the old version stops first 
+   and releases Kafka and PVC resources safely, then measure downtime until 
+   the new version can resume handling work.
  
 Situation
  • Workload Running on [ Agent-2 or Agent-3 ]
@@ -359,13 +363,15 @@ Action
  
 Metric
  • Terminating Time ( from SIGTERM delivery to the old Pod until it is fully removed )
- • Volume Detach/Attach Latency ( time to release the storage lock and remount the volume, a key constraint for Recreate )
+ • Volume Detach/Attach Latency 
+   ( time to release the storage lock and remount the volume, a key constraint for Recreate )
  • New Container Init Time ( time to pull the new image and initialize the container )
  • Total Downtime ( from the old Pod stopping service until the new Pod reaches Ready 1/1 )
  • Duplicate Processing ( whether offset handling leads to duplicate consumption during the replacement )
  
 Pass Criteria
- • The old Pod must be fully removed before creation of the new Pod starts, as required by Recreate to prevent 2 instances from coexisting.
+ • The old Pod must be fully removed before creation of the new Pod starts, 
+   as required by Recreate to prevent 2 instances from coexisting.
  • The old Pod successfully commits its final Kafka offset before terminating.
  • Total Downtime < 20 sec ( depends on image pull and PVC release times )
  
@@ -461,7 +467,8 @@ Validation: ✅ PASS
 
 ```
 Objective
- • Verify whether the workload can move automatically to another available node and remain available when a node enters maintenance mode.
+ • Verify whether the workload can move automatically to another available node 
+   and remain available when a node enters maintenance mode.
 
 Situation
  • Workload Running on Agent-2
@@ -499,7 +506,8 @@ Result
  • Pod Scheduling Time ..... 3 sec
  • Container Startup Time .. 3 sec
  • ⭐ Total Recovery Time .. 7 sec
- • Service Availability .... 0 % ( the design uses only 1 replica, and service was unavailable for 7 seconds )
+ • Service Availability .... 0 % 
+   ( the design uses only 1 replica, and service was unavailable for 7 seconds )
 
 Observation
  • Get Nodes Status
@@ -547,7 +555,8 @@ Validation: ✅ PASS
 ```
 Objective
  • Verify scheduler rescheduling.
- • Verify that Kubernetes can reschedule the workload and restore service availability after a worker node fails.
+ • Verify that Kubernetes can reschedule the workload 
+   and restore service availability after a worker node fails.
 
 Situation
  • Workload Running on Agent-3
@@ -589,19 +598,21 @@ Observation
 
 
 Timeline:
- • Node Shutdown ------------- T+00s
+ • Node Shutdown ----------------- T+00s
       ↓
- • Node Marked NotReady ------ T+52s
+ • Node Marked NotReady ---------- T+52s
       ↓
- • Pod Eviction Started ------ T+62s
+ • Pod Eviction Started ---------- T+62s
       ↓
- • Pod Recreated On Agent-3 -- T+72s
+ • Pod Recreated On k3s-agent-2 -- T+72s
       ↓
- • Application Ready --------- T+73s
+ • Application Ready ------------- T+73s
     
 
 Validation: ✅ PASS
 ```
+
+> **Technical Review Note** — The original report misidentified the replacement Pod's node as `k3s-agent-3`, the failed node. The GIF shows the replacement Pod on `k3s-agent-2`. It confirms the node assignment but does not independently establish the exact timing of T+72s or T+73s. [Original timeline](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L588-L597) · [Original GIF](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/assets/gif/Node%20Failure%20Recovery.gif)
 
 <details>
 <summary><b><i>　🎬　Demo </i></b></summary>
@@ -633,7 +644,8 @@ Objective
    and the remaining healthy Pods handle 100% of incoming external traffic without dropping requests.
  
 Situation
- • The registry-homelab-test backend uses replicas: 2 to avoid interference from sidecars associated with more complex stateful components.
+ • The registry-homelab-test backend uses replicas: 
+   2 to avoid interference from sidecars associated with more complex stateful components.
  • The Nginx Ingress Controller uses hostNetwork: true for exclusive use of the physical ports on the edge node.
  
 Action
@@ -662,8 +674,10 @@ Result
    the original HTTP 200-only criterion cannot be verified.
  
 Observation
- • In K9s, watch ENDPOINTS as traffic shifts after the Pod is removed and the new endpoint is added when the replacement Pod is created.
- • No sampled request through Ingress failed. The interval between serial curl requests includes request duration.
+ • In K9s, watch ENDPOINTS as traffic shifts after the Pod is removed 
+   and the new endpoint is added when the replacement Pod is created.
+ • No sampled request through Ingress failed. The interval between 
+   serial curl requests includes request duration.
  • Inspect the output from the custom statistics script.
  
  
@@ -697,11 +711,13 @@ Validation: ✅ PASS
 Objective 
  • Test layer: Gateway traffic ( external network → Ingress → Pod )
  • Verify coordination between the external Ingress Controller and the Kubernetes control plane.
- • Check whether the Ingress reverse proxy synchronizes routing changes immediately during a backend rolling update or sudden scale-in,
-   so external users perceive no disconnects or added latency during frequent route changes.
+ • Check whether the Ingress reverse proxy synchronizes routing changes immediately during 
+   a backend rolling update or sudden scale-in, so external users perceive no disconnects 
+   or added latency during frequent route changes.
  
 Situation
- • The registry-homelab-test backend uses replicas: 2 to avoid interference from sidecars associated with more complex stateful components.
+ • The registry-homelab-test backend uses replicas: 
+   2 to avoid interference from sidecars associated with more complex stateful components.
  • The Nginx Ingress Controller uses hostNetwork: true for exclusive use of the physical ports on the edge node.
  
 Action
@@ -715,7 +731,8 @@ Metric
  • External Request Dropped Count ( external requests dropped or refused by the gateway, target 0 )
  
 Pass Criteria
- • During the rolling update, high-frequency external probes show no dropped requests or 502 Bad Gateway responses, for a 0% error rate.
+ • During the rolling update, high-frequency external probes show no dropped requests 
+   or 502 Bad Gateway responses, for a 0% error rate.
  
 Result
  • HTTP Success Rate During Rollout ..... 100%
@@ -723,8 +740,10 @@ Result
  • ⭐ External Request Dropped .......... 0
  
 Observation
- • The 2 old instances were eventually replaced. The stateless instances could operate independently, and Kubernetes waited for new instances to become ready before taking the old ones offline.
-   Nginx Ingress updated the in-memory upstream configuration quickly, with no externally perceptible disconnect during the exercise.
+ • The 2 old instances were eventually replaced. The stateless instances could operate independently, 
+   and Kubernetes waited for new instances to become ready before taking the old ones offline.
+   Nginx Ingress updated the in-memory upstream configuration quickly, 
+   with no externally perceptible disconnect during the exercise.
 
 
  📊 【 Disaster Recovery Statistics Report / 容災統計報告 】
@@ -768,11 +787,13 @@ Situation
  • The Pod is running with the PVC mounted at /app/data/ inside the container.
  
 Action
- • Use K9s logs to record the current consumption ID. The Pod uses local SQLite for persistence and is expected to resume transaction consumption from the previous position after deletion.
+ • Use K9s logs to record the current consumption ID. The Pod uses local SQLite for persistence 
+   and is expected to resume transaction consumption from the previous position after deletion.
  • Press ctrl + d on the Pod in K9s to have Kubernetes start a replacement.
  
 Pass Criteria
- • After the replacement Pod starts, inspect its logs and verify that application processing resumes from the previous consumption position without resetting it.
+ • After the replacement Pod starts, inspect its logs and verify that application processing resumes 
+   from the previous consumption position without resetting it.
  
 Result
  • ⭐ Total Verification Time .... 15 sec
@@ -803,8 +824,8 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • Verify that Kubernetes self-healing preserves the identity of a StatefulSet Pod after a node failure or sudden process termination,
-   retaining the same Pod ordinal after restart
+ • Verify that Kubernetes self-healing preserves the identity of a StatefulSet Pod after 
+   a node failure or sudden process termination, retaining the same Pod ordinal after restart
    and reattaching the original PVC with its storage lock to prevent data loss or corruption.
  
 Situation
@@ -841,14 +862,16 @@ Result
  • Pod Identity Consistency ..... Match
  • Volume Re-attach Latency ..... 0 sec ( local-path storage reused on the same node, with no detach/attach delay )
  • Total Self-healing Time ...... 20 sec
- • ⭐ Data check ................ The specified marker was readable after recreation with the same ordinal on the original node. Database transactions and cross-node recovery were not validated.
+ • ⭐ Data check ................ The specified marker was readable after recreation 
+   with the same ordinal on the original node. Database transactions and cross-node recovery were not validated.
  
 Observation
  • K9s: Verify that the original postgresql-homelab-test-0 Pod enters Terminating
         and a replacement with the identical name postgresql-homelab-test-0 enters Init or Running.
  • The new Pod reuses the existing PVC and its bound PV.
  • The temporary recovery_token.txt file still exists after the container is removed and replaced.
- • Environment Specific Result: Testing was limited to single-node local-path storage. More complex environments were not exercised.
+ • Environment Specific Result: Testing was limited to single-node local-path storage. 
+   More complex environments were not exercised.
 
 
 Validation: ✅ PASS
@@ -889,16 +912,19 @@ Action
  • To avoid affecting production code, lower the declared threshold instead of generating actual load.
  • In the Git-hosted values.yaml, change targetCPUUtilizationPercentage from 50% to 1%.
  • Push to Git and sync through ArgoCD automatically or manually to apply the 1% threshold to Kubernetes.
- • A running Pod's baseline consumption exceeds 1% in this setup. On its next sample, Kubernetes detects utilization above the threshold and triggers scale-out.
+ • A running Pod's baseline consumption exceeds 1% in this setup. On its next sample, 
+   Kubernetes detects utilization above the threshold and triggers scale-out.
     
 Metric
  • GitOps Sync Latency ( from the Git push until ArgoCD applies the HPA threshold update )
- • HPA Metric Sampling Latency ( time for HPA to sample utilization above the target and decide to increase the replica count )
+ • HPA Metric Sampling Latency 
+   ( time for HPA to sample utilization above the target and decide to increase the replica count )
  • Target Replica Count ( whether the count increases from 1 to the configured maximum )
  
 Pass Criteria
  • The entire process follows the declarative GitOps workflow.
- • In K9s, confirm that the Pod count automatically reaches the maximum declared in HPA and that the Pods become Running.
+ • In K9s, confirm that the Pod count automatically reaches the maximum declared in HPA 
+   and that the Pods become Running.
  
 Result
  • GitOps Sync Latency ........... 15 sec
@@ -907,7 +933,8 @@ Result
  
 Observation
  • K9s: 
-    • Verify that the count increases from 1 running Pod to 2 within tens of seconds, with the new Pod entering ContainerCreating.
+    • Verify that the count increases from 1 running Pod to 2 within tens of seconds, 
+      with the new Pod entering ContainerCreating.
     • In the hpa view, check whether TARGETS exceeds the 1% target.
  • This is a Configuration Trigger Test. No actual load test was performed.
 
@@ -933,9 +960,9 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • Verify whether, after peak traffic or compute load subsides and resource usage drops below the safe threshold,
-   HPA can remove excess Pod replicas automatically without excessive oscillation during the cooldown period,
-   freeing physical cluster resources.
+ • Verify whether, after peak traffic or compute load subsides and resource usage drops 
+   below the safe threshold, HPA can remove excess Pod replicas automatically 
+   without excessive oscillation during the cooldown period, freeing physical cluster resources.
 
 Situation
  • Continue from the state reached in HPA Scale-Out.
@@ -943,7 +970,8 @@ Situation
 Action
  • Restore targetCPUUtilizationPercentage in values.yaml to 50%.
  • Push and sync through ArgoCD. Kubernetes then sees current usage ( 5% ) as below the threshold ( 50% ).
- • Wait for the default Kubernetes scale-in cooldown period ( expected to be 5 minutes ) and observe whether the Pod count decreases automatically.
+ • Wait for the default Kubernetes scale-in cooldown period ( expected to be 5 minutes ) 
+   and observe whether the Pod count decreases automatically.
  
 Metric
  • Scale-In Cooldown Delay ( from utilization dropping below the threshold until Kubernetes starts terminating Pods )
@@ -959,8 +987,9 @@ Result
 
 Validation: ⛔ NOT APPLICABLE
 
-• The threshold and GitOps configuration changed in the same sync, so the effects of HPA, Deployment updates, and replica settings could not be distinguished.
-  The HPA stabilization window was not measured. Before scaling a singleton, verify that the workload can run safely in parallel.
+• The threshold and GitOps configuration changed in the same sync, so the effects of HPA, Deployment updates, 
+  and replica settings could not be distinguished. The HPA stabilization window was not measured. 
+  Before scaling a singleton, verify that the workload can run safely in parallel.
 ```
 
 <details>
@@ -1003,7 +1032,8 @@ Action
  • In WSL2, run a loop to check API Server availability:
    while true; do kubectl get nodes > /dev/null && echo "✅ K8s API Server 正常" || echo "❌ K8s API Server 斷線"; sleep 0.5; done
   
- • Check whether services hosted on the control-plane nodes are interrupted. These are nonessential services and the control plane hosts no primary application services.
+ • Check whether services hosted on the control-plane nodes are interrupted. 
+   These are nonessential services and the control plane hosts no primary application services.
    kubectl get pods -A -w -o custom-columns=NAMESPACE:.metadata.namespace,NAME:.metadata.name,IP:.status.podIP,NODE:.spec.nodeName,STATUS:.status.phase,AGE:.metadata.creationTimestamp | grep "k3s-master"
 
  • Manually cut power to the non-entry control-plane node k3s-master-1.
@@ -1014,7 +1044,8 @@ Metric
  • Data Plane Affected Count ( number of disrupted or unexpectedly restarted data-plane Pods, target 0 )
  
 Pass Criteria
- • While one non-entry control-plane node is down, external and local kubectl requests show no observable disruption or connection refusal, and 100% of application Pods on the agents remain operational.
+ • While one non-entry control-plane node is down, external and local kubectl requests show no observable disruption 
+   or connection refusal, and 100% of application Pods on the agents remain operational.
  
 Result
  • Control Plane Outage Duration .... 0 sec ( with non-entry node master-1 powered off )
@@ -1074,26 +1105,31 @@ Action
  • In WSL2, run a loop to check API Server availability through the HA VIP:
    while true; do kubectl get nodes > /dev/null && echo "✅ K8s API Server 正常" || echo "❌ K8s API Server 斷線"; sleep 0.5; done
   
- • Check whether services hosted on the control-plane nodes are interrupted. These are nonessential services and the control plane hosts no primary application services.
+ • Check whether services hosted on the control-plane nodes are interrupted. 
+   These are nonessential services and the control plane hosts no primary application services.
    kubectl get pods -A -w -o custom-columns=NAMESPACE:.metadata.namespace,NAME:.metadata.name,IP:.status.podIP,NODE:.spec.nodeName,STATUS:.status.phase,AGE:.metadata.creationTimestamp | grep "k3s-master"
    
  • In WSL2, watch for a change in lease ownership to observe the election:
    kubectl get lease -n kube-system kube-scheduler -w
    
  • Manually cut power to the control-plane node that currently holds the lease and hosts the VIP.
+ 
  • Watch the lease and record how quickly and smoothly HOLDER transfers to a remaining healthy control-plane node.
  
 Metric
  • Lease Failover Latency ( from node failure to the observed scheduler lease holder change, as estimated in the original report )
  
 Pass Criteria
- • When the old leader fails, another eligible control-plane node must acquire the lease automatically within a short timeout, with HOLDER changing and cluster scheduling continuing without interruption.
+ • When the old leader fails, another eligible control-plane node must acquire the lease automatically within a short timeout, 
+   with HOLDER changing and cluster scheduling continuing without interruption.
  
 Result
- • ⭐ Scheduler Lease holder change .... approximately 5 seconds ( from node failure until watch showed the holder change )
+ • ⭐ Scheduler Lease holder change .... approximately 5 seconds 
+   ( from node failure until watch showed the holder change )
  
 Observation
- • The watch output showed a change in the kube-scheduler lease holder. Keepalived's VRRP MASTER determines which node hosts the VIP, and API polling checks endpoint reachability.
+ • The watch output showed a change in the kube-scheduler lease holder. 
+   Keepalived's VRRP MASTER determines which node hosts the VIP, and API polling checks endpoint reachability.
    The controller-manager Lease and the etcd Raft leader are independent. Neither was timed in this exercise.
 
 
@@ -1130,7 +1166,6 @@ Validation: ✅ PASS
 ==================================================================================
               Kubernetes Resiliency & Availability Validation Report              
 ==================================================================================
-
 [ Cluster Topology ]
  • 3 control-plane nodes, K3s v1.35.5+k3s1, roles control-plane,etcd (embedded etcd)
  • 4 Worker Nodes        ( k3s-agent-1, 2, 3, 4 )
@@ -1143,7 +1178,6 @@ Validation: ✅ PASS
 --------------------------------------------------------------------------------
 [ Validation Result Matrix ]
 --------------------------------------------------------------------------------
-
  Tier 1 : Workload Resiliency
    ✔ Pod Crash Recovery ................................................. [ PASS ]
    ✔ OOMKill Recovery  ( Exit Code 137 / No Data Loss Observed ) ........ [ PASS ]
@@ -1175,7 +1209,6 @@ Validation: ✅ PASS
 --------------------------------------------------------------------------------
 [ Performance & Resiliency Metrics ]
 --------------------------------------------------------------------------------
-
  • Pod Crash Recovery Time ............................. 5 sec
  • OOMKill Self-Healing Time .......................... 15 sec
  • Liveness Probe Self-Healing Time ................... 12 sec
@@ -1197,7 +1230,6 @@ Validation: ✅ PASS
 --------------------------------------------------------------------------------
 [ Key Findings ]
 --------------------------------------------------------------------------------
-
  • Kubernetes self-healing mechanisms operated as expected.
  • Workloads were successfully rescheduled during node-level failures.
  • Stateful workloads preserved identity and persisted data after recovery.
@@ -1208,7 +1240,6 @@ Validation: ✅ PASS
 --------------------------------------------------------------------------------
 [ Scope Limitation ]
 --------------------------------------------------------------------------------
-
  • The tested K3s cluster successfully demonstrated the expected behavior of
    the evaluated Kubernetes native features under the defined failure scenarios.
 
@@ -1228,7 +1259,6 @@ Validation: ✅ PASS
 ==================================================================================
 
                         OVERALL VALIDATION STATUS: PASS ✅
-
 
                         [ Validated Scope ]
                          • Kubernetes Native Resiliency Features
