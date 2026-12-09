@@ -434,7 +434,7 @@ These values do not include:
 | Measured Deployment<br>Time Reduction | 53.3%<br>( 225 sec → 105 sec ) |
 | Estimated Multi-Node<br>Operational Scaling Benefit | Derived from single-deployment measurements<br>and linear operational effort assumptions |
 | Operator task inventory | 70% (10 marked tasks → 3).<br>Includes build and push tasks excluded from elapsed delivery time. |
-| Deployment<br>Access Centralization | 移除個人 KubeConfig / 直接 Cluster 存取權限<br>/ 部署操作統一經由 Argo CD RBAC 控管<br><br>• GitLab 尚有權限 ( Registry / Repo / Pipeline ) |
+| Deployment<br>Access Centralization | Removed personal kubeconfigs and direct cluster access permissions.<br>Deployment operations are controlled centrally through Argo CD RBAC.<br><br>• GitLab permissions remain for the registry, repository, and pipeline. |
 | Rollback<br>Process Simplification | Manual rollback procedures replaced<br>by Git-based version reversion workflow |
 | Change governance | Git records desired revisions. Formal approvals were not evaluated. |
 | Multi-node projection | Assumes serial manual effort and one GitOps submission.<br>Rollout duration at scale was not measured. |

@@ -12,63 +12,63 @@
 Tier 1-6 : Kubernetes Resiliency & Availability Validation
 
 [X] Failure Scenario
- • 故障模型定義：明確描述注入之異常型態或技術失效邊界
- • 風險事件模擬：說明實際執行的破壞性測試情境
+ • Failure model: Describe the injected fault or the boundary of the technical failure.
+ • Risk simulation: Describe the destructive test scenario that was executed.
 
 Objective
- • 驗證範疇與特定控制目標
- • 評估系統收斂行為是否符合預期安全合規基準
+ • Validation scope and specific control objectives
+ • Assess whether system convergence meets the expected security and compliance baseline.
 
 [X] Scope
- • 驗證涵蓋之核心資源與組件
- • 明確排除之邊界組件
+ • Core resources and components covered by validation
+ • Components explicitly excluded from the scope
 
 Situation
- • 變更前基準狀態 ( Baseline Cluster State )
- • 應用程式初始運行狀態 ( Initial Application State )
+ • Baseline Cluster State
+ • Initial Application State
 
 Action
- • 變更執行步驟與具體操作指令
- • 故障注入路徑與自動化變更手段
+ • Steps and commands used to apply the change
+ • Fault injection path and method used to automate the change
 
 Metrics
- • Detection Latency ( 偵測延遲 )
- • Reconciliation Time ( 狀態收斂耗時 )
- • Recovery Time ( 服務恢復時間 - RTO )
- • Availability Impact ( 可用性受損評估 )
- • Error Rate / Failed Requests ( 錯誤率與失效請求數 )
- • Data Integrity & Consistency ( 資料一致性與損益評估 )
+ • Detection Latency
+ • Reconciliation Time ( time to reach the desired state )
+ • Recovery Time ( service recovery time, RTO )
+ • Availability Impact
+ • Error Rate / Failed Requests
+ • Data Integrity & Consistency ( including data loss )
 
 Pass Criteria
- • 自動化收斂標準與預期行為
- • 生產環境可容忍之最大門檻
+ • Automated convergence criteria and expected behavior
+ • Maximum tolerable thresholds in production
 
 [X] Evidence
- • 系統稽核日誌
- • ArgoCD 狀態截圖
- • Prometheus/Grafana 指標
- • CLI 輸出憑證
- • 其他
+ • System audit logs
+ • Argo CD status screenshots
+ • Prometheus/Grafana metrics
+ • CLI output as evidence
+ • Other evidence
     
 Observation
- • 系統行為實測觀察
- • 實測結果與預期安全基準之偏差分析
+ • Observed system behavior
+ • Differences between observed results and the expected security baseline
 
 [X] ⚠️ Risk Assessment [ Unknown / Not Evaluated / Low / Medium / High ]
- • Availability Risk ( 可用性風險 )
- • Operational Risk ( 運維風險 )
- • Data Integrity Risk ( 資料完整性風險 )
+ • Availability Risk
+ • Operational Risk
+ • Data Integrity Risk
 
 Result
- • 實際量測量化數據、時序指標 ( Timeline ) 與最終狀態
+ • Measured values, timeline metrics, and final status
  
 [X] Limitation
- • 驗證環境之硬體、網路或拓撲限制
- • 測試負載與樣本規模限制
+ • Hardware, network, or topology constraints in the validation environment
+ • Test load and sample size limits
 
 [X] Known Limitation
- • 既定架構限制
- • 未覆蓋之邊界情境與後續待驗證項目
+ • Existing architectural constraints
+ • Edge cases outside this scope and items pending further validation
  
 
 Validation: 
@@ -89,49 +89,49 @@ Validation:
 
 ```
 Tier 1 : Workload Resiliency
- • ✅ Pod 崩潰恢復 : Pod Crash Recovery
- • ✅ OOMKill 恢復 : OOMKill Recovery
-    • Out of Memory Killer: 記憶體耗盡時, 為了保護系統核心不崩潰, 
-      自動挑選並強制終止 ( Kill ) 佔用過多記憶體之程序 ( Process ) 的機制
- • ✅ 存活狀態自我恢復 : Liveness Recovery
-    • 當 Pod 的程式碼內部發生死鎖 ( Deadlock )、無限迴圈或內部核心執行緒 ( Thread ) 崩潰, 
-      但容器 <外殼> 還活著時, 能被 Kubernetes 自動偵測並在 <最短時間內原地重啟>
- • ✅ 重建更新 : Recreate
- • ✅ 回滾 : Rollback
+ • ✅ Pod Crash Recovery
+ • ✅ OOMKill Recovery
+    • Out of Memory Killer: When memory is exhausted, the kernel protects itself
+      by selecting and forcibly terminating a process consuming excessive memory.
+ • ✅ Liveness Recovery
+    • When code in a Pod deadlocks, enters an infinite loop, or experiences a critical thread crash
+      while the container remains running, Kubernetes can detect the condition and restart it promptly in place.
+ • ✅ Recreate Update
+ • ✅ Rollback
 
 
 Tier 2 : Node Resiliency
- • ✅ 節點排水 : Node Drain Recovery
-    • 代表 → 節點計畫性維護 ( Planned Maintenance )
- • ✅ 節點故障 : Node Failure Recovery
-    • 代表 → 節點災難恢復 ( Disaster Recovery )
+ • ✅ Node Drain Recovery
+    • Represents planned node maintenance.
+ • ✅ Node Failure Recovery
+    • Represents node-level disaster recovery.
 
 
 Tier 3 : Traffic Failover
- • ✅ Service 端點容災切換 : Endpoint Failover
- • ✅ Ingress 流量網關容災 : Ingress Failover
+ • ✅ Endpoint Failover at the Service layer
+ • ✅ Ingress Failover at the traffic gateway
 
 
 Tier 4 : Stateful Recovery
- • ✅ PVC 持久性 : PVC Persistence
- • ✅ StatefulSet 狀態集自我修復 : StatefulSet Recovery
-    • 呼應前面的 Recovery, 在 K8s 中這種不經人工介入的重啟通常稱為自我修復能力 ( Self-healing )
+ • ✅ PVC Persistence
+ • ✅ StatefulSet Recovery
+    • As in the preceding recovery cases, Kubernetes restarts without manual intervention are generally described as self-healing.
 
 
 Tier 5 : Autoscaling
- • ✅ HPA 自動擴展 : HPA Scale-Out
-    • 增加 Pod 數量叫水平擴展
- • ⛔ HPA 自動縮容 : HPA Scale-In
-    • 減少 Pod 數量叫水平縮容
+ • ✅ HPA Scale-Out
+    • Increasing the number of Pods is horizontal scale-out.
+ • ⛔ HPA Scale-In
+    • Decreasing the number of Pods is horizontal scale-in.
 
 
 Tier 6 : Control Plane HA
- • ✅ Master 節點單點故障損壞 : Single Master Failure
-    • 控制平面 ( Control Plane ) 失去單一主節點時的叢集存活能力
- • ✅ 控制平面組件領導者重新選舉 : Leader Re-election
-    • K8s 的核心組件 ( ex: kube-scheduler, kube-controller-manager )
-      在高可用 ( HA ) 架構下會用租約 ( Lease ) 鎖定 Leader, 
-      倒下時會自動 Leader Re-election ( 領導者重選 )
+ • ✅ Single Master Failure
+    • Assess whether the cluster survives the loss of one control-plane node.
+ • ✅ Leader Re-election
+    • Core Kubernetes components such as kube-scheduler and kube-controller-manager
+      use a Lease to establish leadership in an HA configuration.
+      They automatically trigger leader re-election when the leader fails.
 ```
 
 </ul>
@@ -149,7 +149,7 @@ Tier 6 : Control Plane HA
 
 ```
 Objective 
- • 驗證 Deployment Controller 自癒能力
+ • Verify the Deployment controller's self-healing behavior.
 
 Situation
  • Application Running
@@ -199,37 +199,37 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • 驗證當單一實例 ( Singleton ) 應用因未預期的資料爆量、記憶體洩漏 ( Memory Leak ) 
-   或處理超大訊息導致超過 K8s 宣告的資源上限 ( Memory Limit ) 時, 
-   Kubernetes 能否自動偵測到 OOMKilled 狀態, 並在免人工介入下完成 <原地快速容器重啟> 與自我修復
+ • Verify whether an unexpected data surge, a memory leak, or an oversized message causes a singleton application
+   to exceed the configured Kubernetes memory limit, and whether Kubernetes then detects OOMKilled
+   and restarts the container quickly in place without manual intervention.
  
 Situation
  • Workload Running on [ Agent-2 or Agent-3 ]
  • Application Running normally ( K9s STATUS: Running, READY: 1/1 )
- • Replica = 1 ( Singleton 限制 )
- • Python 應用的 Deployment YAML 中必須明確配置 resources.limits.memory( ex: 128Mi )
+ • Replica = 1 ( singleton constraint )
+ • Set resources.limits.memory explicitly in the Python application's Deployment YAML ( for example, 128Mi ).
  
 Action
- • 透過 Kafka 開發工具或生產者腳本, 向指定 Topic 發送一筆包含
-   特定 Payload ("TRIGGER_OOM_FROM_KAFKA") 的控制訊息, 
-   藉此觸發 Python 內部邏輯 → 立刻在記憶體內無限循環產生巨大字串或陣列, 強行將記憶體撐爆, 直到被系統 OOMKill
+ • Use a Kafka development tool or producer script to send a control message
+   with the payload ("TRIGGER_OOM_FROM_KAFKA") to the target topic.
+   The Python fault-injection logic repeatedly allocates large strings or arrays until the system OOM killer terminates the process.
  
 Metric
- • OOM Trigger Latency ( 訊號發送到 Python 程式被核心擊殺的時間差, 預期應在 1-2 秒內 )
- • K8s OOM Detection Latency ( K8s 意識到容器是因為 OOM 而死並更新狀態的時間 )
- • Container Restart Time ( 容器被擊殺後, 到新容器重新拉起的時間 )
- • Total Recovery Time ( 從發送 TRIGGER_OOM 訊息到 Pod 回復 READY 1/1 的總耗時 )
- • Data Loss ( 由於是 SIGKILL 強制斷電式關機, 重啟後需驗證最後一筆 Kafka 訊息有無遺失或重複消費 )
- • Availability ( 整體服務可用性 )
+ • OOM Trigger Latency ( time from sending the signal until the kernel terminates the Python process, expected within 1–2 seconds )
+ • K8s OOM Detection Latency ( time for Kubernetes to recognize the OOM termination and update the container status )
+ • Container Restart Time ( time from container termination until the new container starts )
+ • Total Recovery Time ( time from sending TRIGGER_OOM until the Pod returns to READY 1/1 )
+ • Data Loss ( after the abrupt SIGKILL termination and restart, check whether the last Kafka message was lost or consumed twice )
+ • Availability ( overall service availability )
  
 Pass Criteria
- • 完全自動化 ( No Manual Intervention ), 不需手動下達重啟指令
- • Pod 維持在同一個 Node 上進行 <原地重啟> ( RESTARTS 次數 +1 )
- • 核心驗證 Pod 的結束原因 ( Last State ) 必須明確顯示為 OOMKilled, 結束代碼為 137
+ • No Manual Intervention ( no manual restart command is needed )
+ • The Pod stays on the same node and the container restarts in place ( RESTARTS increases by 1 ).
+ • Verify that Last State reports OOMKilled with exit code 137.
  • Total Recovery Time < 15 sec
  
 Result
- • Observed OOM Status Time ...... 1 sec ( 沒精準使用工具取得 OOM Trigger Latency )
+ • Observed OOM Status Time ...... 1 sec ( OOM Trigger Latency was not measured precisely with instrumentation )
  • K8s OOM Detection Latency ..... 1 sec
  • Container Restart Time ....... 13 sec
  • ⭐ Total Recovery Time ....... 15 sec
@@ -239,10 +239,10 @@ Result
  • Data Loss ..................... 0 ( Observed: Validated via Kafka Offset )
  
 Observation
- • K9s: 觀察狀態是否遵循 [ Running ] → [ OOMKilled || CrashLoopBackOff ] → [ Running ]
+ • K9s: Check for the sequence [ Running ] → [ OOMKilled || CrashLoopBackOff ] → [ Running ].
  • kubectl describe pod <pod-name> -n pg-apps-homelab-test
-        - 檢查 Last State: Terminated 區塊中的 Reason: OOMKilled 與 Exit Code: 137
- • [X] 觀察該 Pod 的 Memory 使用率折線圖, 是否呈現垂直攀升 隨後瞬間歸零的鋸齒波
+        - Check for Reason: OOMKilled and Exit Code: 137 under Last State: Terminated.
+ • [X] Check whether the Pod's memory chart shows a sawtooth pattern with a steep rise followed by an immediate drop to zero.
 
 
 # Exit Code: 137
@@ -271,34 +271,34 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • 驗證單一實例 ( Singleton ) 應用在發生內部核心死鎖 ( Deadlock )、執行緒崩潰或接收到緊急外部中斷訊號時, 
-   能否在不依賴節點重新調度 ( Reschedule ) 的情況下, 由 Kubernetes 偵測並完成<原地快速容器重啟>與服務自我修復能力
+ • Verify that Kubernetes detects a critical deadlock, a thread crash, or an external emergency termination signal in a singleton application
+   and quickly restarts the container in place, restoring service without rescheduling the Pod.
  
 Situation
  • Workload Running on [ Agent-2 or Agent-3 ]
  • Application Running normally (K9s STATUS: Running, READY: 1/1)
- • Replica = 1 ( Singleton 限制 )
- • Python 主任務持續消費 Kafka 訊息並寫入 PostgreSQL
- • 心跳檔案存在於容器本地： /app/tmp/heartbeat.txt
+ • Replica = 1 ( singleton constraint )
+ • The main Python task continuously consumes Kafka messages and writes to PostgreSQL.
+ • The heartbeat file is local to the container: /app/tmp/heartbeat.txt
  
 Action
- • 透過 Kafka 開發工具或生產者腳本, 向指定 Topic 發送一筆包含
-   特定 Payload ("TRIGGER_KILL_FROM_KAFKA") 的控制訊息, 
-   藉此觸發 Python 內部邏輯 → 自殺並移除心跳檔
+ • Use a Kafka development tool or producer script to send a control message
+   with the payload ("TRIGGER_KILL_FROM_KAFKA") to the target topic.
+   The Python fault-injection logic terminates the process and removes the heartbeat file.
  
 Metric
- • Signal Propagation Time ( 訊號發送至 Python 接收的時間差 )
- • Heartbeat Deletion Time ( 心跳檔被移除的時間點 )
- • K8s Detection Latency ( 從檔案消失到 K8s 判定 Unhealthy 的時間, 預期約 3-6 秒 )
- • Container Restart Time ( 容器銷毀至重新啟動的時間 )
- • Total Recovery Time ( 從發送控制訊息到 Pod 回復 READY 1/1 的總耗時 )
- • Data Loss ( 切換期間是否有不掉單、重複消費、資料遺失, 預期為 0 )
- • Availability ( 整體服務可用性 )
+ • Signal Propagation Time ( time from sending the signal until the Python process receives it )
+ • Heartbeat Deletion Time ( when the heartbeat file is removed )
+ • K8s Detection Latency ( time from file removal until Kubernetes reports Unhealthy, expected to be about 3–6 seconds )
+ • Container Restart Time ( time from container termination until restart )
+ • Total Recovery Time ( time from sending the control message until the Pod returns to READY 1/1 )
+ • Data Loss ( check for missing records, duplicate consumption, or lost data during recovery, with an expected count of 0 )
+ • Availability ( overall service availability )
  
 Pass Criteria
- • 完全自動化 ( No Manual Intervention ), 不需人工下達 kubectl delete/restart
- • Pod 必須維持在同一個 Node 上進行 <原地重啟> ( RESTARTS 次數 +1, 而非重新調度 )
- • 資料零遺失 ( Data Loss = 0 ), Kafka Offset 維持一致
+ • No Manual Intervention ( no manual kubectl delete/restart command is needed )
+ • The Pod must remain on the same node and restart in place without rescheduling ( RESTARTS increases by 1 ).
+ • Data Loss = 0, and Kafka offsets remain consistent.
  • Total Recovery Time < 15 sec
  
 Result
@@ -310,16 +310,16 @@ Result
  • Data Loss ................. 0 ( Observed: Validated via Kafka Offset )
  
 Observation
- • 觀察 RESTARTS 欄位是否從 0 變 1
+ • Check whether RESTARTS increases from 0 to 1.
      • watch -n 2 'kubectl get pods -n pg-apps-homelab-test -o wide | grep -E "agent-2|agent-3"'
      • K9s: pod -n pg-apps-homelab-test
- • 檢查 Events 欄位是否出現 "Liveness probe failed"
+ • Check Events for "Liveness probe failed".
      • kubectl describe pod <pod-name> -n pg-apps-homelab-test
      • K9s: d
- • 檢查 容器日誌內部 是否監聽測到外部傳入自殺訊號
+ • Check the container logs for receipt of the external termination signal.
      • K9s: l
- • Kafka Consumer Group Matrix ( 確認 Lag 沒有異常堆積, 且重啟後能繼續正常消費 )
- • 實驗最終比較像 Crash Recovery ➔ 而非 Process 還活著，但服務卡死
+ • Kafka Consumer Group Matrix ( verify that lag does not accumulate abnormally and consumption resumes after restart )
+ • The exercise more closely resembled crash recovery than recovery from a service hang with a live process.
  
 
 Validation: ✅ PASS
@@ -343,31 +343,31 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • 驗證單一實例 ( Singleton ) 應用在透過 ArgoCD / Helm 進行版本升級時, 
-   在 Recreate ( 先殺後建 ) 策略下, 舊版本能否安全釋放資源 ( Kafka/PVC ), 
-   且新版本能否以最短時間接單, 並驗證其斷線時間 ( Downtime )
+ • Verify a singleton application upgrade through ArgoCD / Helm.
+   With the Recreate strategy, confirm that the old version stops first and releases Kafka and PVC resources safely,
+   then measure downtime until the new version can resume handling work.
  
 Situation
  • Workload Running on [ Agent-2 or Agent-3 ]
- • Current Version ( Image Tag: latest ) 正常運行中
+ • Current Version ( Image Tag: latest ) is running normally.
  • Replica = 1, Strategy = Recreate
- • 持續有正常業務資料寫入 Kafka Topic
+ • Normal application data continues to arrive on the Kafka topic.
  
 Action
- • 更改 Helm Values 檔案中的環境變數並推送到 Git, 
-   觸發 ArgoCD 自動同步 ( Sync ), 發動版本更新
+ • Change an environment variable in the Helm values file and push the change to Git.
+   ArgoCD automatically syncs the change and initiates the update.
  
 Metric
- • Terminating Time ( 舊版本 Pod 接收到 SIGTERM 到完全銷毀的時間 )
- • Volume Detach/Attach Latency ( 儲存鎖釋放與重新掛載的時間, Recreate 的關鍵坑點 )
- • New Container Init Time ( 新版本拉取 Image 與開機初始化時間 )
- • Total Downtime ( 從舊 Pod 開始停止服務, 到新 Pod Ready 1/1 的服務空窗期 )
- • Duplicate Processing ( 新舊更替間, 有無因 Offset 沒處理好導致重複消費 )
+ • Terminating Time ( from SIGTERM delivery to the old Pod until it is fully removed )
+ • Volume Detach/Attach Latency ( time to release the storage lock and remount the volume, a key constraint for Recreate )
+ • New Container Init Time ( time to pull the new image and initialize the container )
+ • Total Downtime ( from the old Pod stopping service until the new Pod reaches Ready 1/1 )
+ • Duplicate Processing ( whether offset handling leads to duplicate consumption during the replacement )
  
 Pass Criteria
- • 舊 Pod 必須 <完全消失> 後, 新 Pod 才能開始建立 ( 符合 Recreate 嚴格限制, 避免 2 個實例同時存在 )
- • 舊 Pod 結束前, 有成功 commit 手上最後一筆 Kafka Offset
- • Total Downtime < 20 sec ( 取決於 Image 拉取速度與 PVC 釋放速度 )
+ • The old Pod must be fully removed before creation of the new Pod starts, as required by Recreate to prevent 2 instances from coexisting.
+ • The old Pod successfully commits its final Kafka offset before terminating.
+ • Total Downtime < 20 sec ( depends on image pull and PVC release times )
  
 Result
  • Terminating Time .... 3 sec
@@ -377,9 +377,9 @@ Result
  • Duplicate Count ..... 0
  
 Observation
- • K9s: 觀察狀態是否遵循 [ Running ] → [ Terminating ] → 完全消失 → [ ContainerCreating ] → [ Running ]
- • kubectl get image: 確認新 Pod 確實是吃進了新版 Tag
- • 非 Rolling Update 而是 Deployment Recreate Update, 因為兩者策略彼此矛盾
+ • K9s: Check for the sequence [ Running ] → [ Terminating ] → removal → [ ContainerCreating ] → [ Running ].
+ • kubectl get image: Verify that the new Pod uses the updated tag.
+ • This exercise uses Deployment Recreate Update. The Recreate and Rolling Update strategies are mutually exclusive.
 
 
 Validation: ✅ PASS
@@ -403,24 +403,24 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • 驗證當新版本上線發生災難 ( ex: 程式 Bug、CrashLoopBackOff ) 時, 
-   維運人員能否透過 K8s 原生指令或 ArgoCD 歷史紀錄, 在秒級內快速將服務倒回上一個穩定版本
+ • Verify that operators can restore service to the preceding stable version within seconds when a new release fails
+   ( for example, due to a software bug or CrashLoopBackOff ), using native Kubernetes commands or ArgoCD history.
  
 Situation
- • 故意部署一個會噴 Error 導致開機失敗的壞版本, 讓 Pod 陷入 CrashLoopBackOff
+ • Intentionally deploy a faulty version that fails at startup and causes the Pod to enter CrashLoopBackOff.
  
 Action
- • 更新 values images tags=v99 因無該版本所以連拉取都會失敗
- • 在 ArgoCD 介面上點擊 "Rollback" 到歷史 Commit
+ • Set the image tag in the values to tags=v99. That version does not exist, so the image pull fails.
+ • In the ArgoCD UI, click "Rollback" to return to a historical commit.
  
 Metric
- • Rollback Trigger Latency ( 下達指令到 K8s 開始動作的反應時間 )
- • Rollback Total Time ( 從決定回滾到舊版本 Pod 重新回到 READY 1/1 的總耗時 )
- • Data Consistency ( 回滾過程中, 有無導致 Kafka 資料混亂或資料損毀 )
+ • Rollback Trigger Latency ( from issuing the command until Kubernetes begins acting )
+ • Rollback Total Time ( from the rollback decision until the old-version Pod returns to READY 1/1 )
+ • Data Consistency ( whether rollback disrupts or corrupts Kafka data )
 
 Pass Criteria
- • 快速反應：不需等待壞 Pod 慢慢 restart, 回滾指令下達後應立刻砍掉壞 Pod
- • Pod 成功回復成上一個穩定版本的 Image Tag
+ • After the rollback command, terminate the faulty Pod immediately without waiting for another restart.
+ • The Pod returns to the preceding stable image tag.
  • Rollback Total Time < 15 sec
 
 Result
@@ -429,9 +429,9 @@ Result
  • Data Consistency .......... ✅
  
 Observation
- • kubectl rollout history deployment <name> ( 查看 K8s 歷史版本紀錄清單 )
- • K9s: 觀察 Pod 的 RESTART 欄位與 IMAGE 欄位是否倒回舊版
- • 本測試是 Deployment Rollback ; 而非 Application Rollback ( 常見 )
+ • kubectl rollout history deployment <name> ( list historical Kubernetes revisions )
+ • K9s: Check the Pod's RESTART and IMAGE fields for the return to the previous version.
+ • This exercise covers Deployment Rollback. Application-level rollback is outside its scope.
 
 
 Validation: ✅ PASS
@@ -461,24 +461,24 @@ Validation: ✅ PASS
 
 ```
 Objective
- • 驗證節點進入維護模式時, Workload 是否能自動遷移至其他可用節點, 並維持服務可用性
+ • Verify whether the workload can move automatically to another available node and remain available when a node enters maintenance mode.
 
 Situation
  • Workload Running on Agent-2
  • Application can run on [ Agent-2, Agent-3 ]
  • Application Running
- • Replica = 1 ( Strategy: Recreate # 該應用不能同時存在 2 個 )
+ • Replica = 1 ( Strategy: Recreate # This application cannot run 2 instances concurrently )
  • Target Pod :
     • -n pg-apps-homelab-test
     • inst-homelab-test
 
 Action
- • 進行節點維運作業 → kubectl drain ( 設定不可排程 + 歷史遺留、現存於該 Node 上的 Pod 趕走 )
+ • Run kubectl drain to mark the node unschedulable and evict its existing Pods.
     kubectl drain k3s-agent-2 \
       --ignore-daemonsets \
       --delete-emptydir-data
 
- • 節點維運完成 → 手動復原
+ • Manually return the node to service after maintenance.
     kubectl uncordon k3s-agent-2
 
 Metric
@@ -499,7 +499,7 @@ Result
  • Pod Scheduling Time ..... 3 sec
  • Container Startup Time .. 3 sec
  • ⭐ Total Recovery Time .. 7 sec
- • Service Availability .... 0 % ( 設計時沒有 Replica 1 以上, 過程有 7 秒服務掛掉 )
+ • Service Availability .... 0 % ( the design uses only 1 replica, and service was unavailable for 7 seconds )
 
 Observation
  • Get Nodes Status
@@ -546,8 +546,8 @@ Validation: ✅ PASS
 
 ```
 Objective
- • 驗證 Scheduler 重新調度能力
- • 驗證 Worker Node 發生故障後, K8s 是否能自動重新調度 Workload 並恢復服務可用性
+ • Verify scheduler rescheduling.
+ • Verify that Kubernetes can reschedule the workload and restore service availability after a worker node fails.
 
 Situation
  • Workload Running on Agent-3
@@ -557,7 +557,7 @@ Situation
  • Target Pod :
     • -n pg-apps-homelab-test
     • inst-homelab-test
-    • Node Eviction Timeout = 10 sec ( 調整預設參數 )
+    • Node Eviction Timeout = 10 sec ( adjusted from the default )
 
 Action
  • Manual Shutdown Agent-3
@@ -627,31 +627,31 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • 測試級別: Service Layer ( Pod → Service → Pod )
- • 驗證當後端多複本 ( Multi-Replicas ) 的應用實例中, 某一個 Pod 突然暴斃或被手動銷毀時, 
-   Service 控制器能否在秒級內更新 Endpoints 列表, 將死掉的 Pod IP 剔除, 
-   並確保在此交替期間, 外部持續進來的流量 100% 由其餘健康 Pod 承接, 不發生請求遺失
+ • Test layer: Service Layer ( Pod → Service → Pod )
+ • Verify whether, after one Pod in a replicated backend fails or is manually removed,
+   the Service controller updates the Endpoints list and removes the failed Pod's IP within seconds,
+   and the remaining healthy Pods handle 100% of incoming external traffic without dropping requests.
  
 Situation
- • 後端 registry-homelab-test 部署為雙複本 replicas: 2, 避免了複雜有狀態組件的 Sidecar 干擾
- • 網關 Nginx Ingress Controller 採用 hostNetwork: true 獨佔邊緣節點實體埠
+ • The registry-homelab-test backend uses replicas: 2 to avoid interference from sidecars associated with more complex stateful components.
+ • The Nginx Ingress Controller uses hostNetwork: true for exclusive use of the physical ports on the edge node.
  
 Action
- • 在本地啟動循環的背景腳本, 每 N 秒對該 Service 的發送一次 curl 請求
+ • Run a local background loop that sends a curl request to the Service every N seconds.
    TOTAL=0; SUCCESS=0; FAIL=0; echo "🚀 開始高頻容災測試 ( 每秒 20 次 )... 按 Ctrl+C 結束並查看統計報告"; trap 'echo -e "\n📊 【 容災統計報告 】\n總請求數: $TOTAL\n成功數 (302/200): $SUCCESS\n失敗數 (502/504/000): $FAIL\n⭐ HTTP 成功率: $(echo "scale=2; $SUCCESS * 100 / $TOTAL" | bc)%"' INT; while true; do CODE=$(curl -o /dev/null -s -w "%{http_code}" -H "Host: docker-registry.k8s.local" http://10.88.0.20/ --connect-timeout 1); TOTAL=$((TOTAL+1)); if [ "$CODE" = "200" ] || [ "$CODE" = "302" ]; then SUCCESS=$((SUCCESS+1)); else FAIL=$((FAIL+1)); echo "❌ 抓到斷線! 狀態碼: $CODE"; fi; sleep 0.05; done
 
- • 保持流量連射狀態下, 對其中一隻應用 Pod 強制抹殺
- • 靜置 10 秒, 等待新 Pod 被拉起且舊 Pod 完全消失
- • 停止 curl 腳本, 統計所有請求的成功率
+ • Force-delete one application Pod while requests continue.
+ • Wait 10 seconds for the replacement Pod to start and the old Pod to disappear.
+ • Stop the curl script and calculate the success rate across all requests.
  
 Metric
- • Endpoint Pruning Latency ( 從 Pod 被刪除, 到 kubectl get ep 清單中該 IP 消失的時間差 )
- • HTTP Success Rate During Failover ( 故障發生期間, 不中斷請求的成功率, 目標 100% )
- • Outage Duration ( 服務中斷、噴 502/504 的總時間, 目標 0 秒 )
+ • Endpoint Pruning Latency ( from Pod deletion to the removal of its IP from kubectl get ep )
+ • HTTP Success Rate During Failover ( success rate for requests sent continuously during the failure, target 100% )
+ • Outage Duration ( time during which the service is unavailable or returns 502/504, target 0 seconds )
  
 Pass Criteria
- • 整個刪除與重建過程中, 持續噴射的 curl 請求 100% 回報 HTTP 200, 
-   不允許出現任何一筆 502 Bad Gateway 或 503 Service Unavailable
+ • Throughout deletion and recreation, 100% of the continuous curl requests must return HTTP 200,
+   with no 502 Bad Gateway or 503 Service Unavailable responses.
  
 Result
  • Endpoint Pruning Latency ....... 4 sec
@@ -662,16 +662,16 @@ Result
    the original HTTP 200-only criterion cannot be verified.
  
 Observation
- • 透過 K9s 觀察 ENDPOINTS 欄位 隨著 pod 移除後 流量平滑移轉 創建後動態新增
- • 經 Ingress 的取樣未觀察到失敗；串行 curl 的間距包含請求耗時
- • 檢視自定義統計腳本實際狀態
+ • In K9s, watch ENDPOINTS as traffic shifts after the Pod is removed and the new endpoint is added when the replacement Pod is created.
+ • No sampled request through Ingress failed. The interval between serial curl requests includes request duration.
+ • Inspect the output from the custom statistics script.
  
  
- 📊 【 容災統計報告 】
-總請求數: 103
-成功數 (302/200): 103
-失敗數 (502/504/000): 0
-⭐ HTTP 成功率: 100.00%
+ 📊 【 Disaster Recovery Statistics Report / 容災統計報告 】
+[Total Requests/總請求數]: 103
+[Successful Requests/成功數] (302/200): 103
+[Failed Requests/失敗數] (502/504/000): 0
+⭐ [HTTP Success Rate/HTTP 成功率]: 100.00%
 
 
 Validation: ✅ PASS
@@ -695,43 +695,43 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • 測試級別: 網關流量層 ( 外網 → Ingress → Pod )
- • 驗證外網入口網關 ( Ingress Controller ) 與 K8s 控制面 ( Control Plane ) 的聯動效率
- • 當後端套件發生滾動更新 ( Rolling Update ) 或突發縮容時, 外網 Ingress 路由反向代理能否即時同步變更, 
-   確保外網使用者在路由頻繁變更期間, 訪問服務維持零斷線、零延遲感知
+ • Test layer: Gateway traffic ( external network → Ingress → Pod )
+ • Verify coordination between the external Ingress Controller and the Kubernetes control plane.
+ • Check whether the Ingress reverse proxy synchronizes routing changes immediately during a backend rolling update or sudden scale-in,
+   so external users perceive no disconnects or added latency during frequent route changes.
  
 Situation
- • 後端 registry-homelab-test 部署為雙複本 replicas: 2, 避免了複雜有狀態組件的 Sidecar 干擾
- • 網關 Nginx Ingress Controller 採用 hostNetwork: true 獨佔邊緣節點實體埠
+ • The registry-homelab-test backend uses replicas: 2 to avoid interference from sidecars associated with more complex stateful components.
+ • The Nginx Ingress Controller uses hostNetwork: true for exclusive use of the physical ports on the edge node.
  
 Action
- • 在本地啟動循環的背景腳本, 每 N 秒對該 Service 的發送一次 curl 請求
+ • Run a local background loop that sends a curl request to the Service every N seconds.
    TOTAL=0; SUCCESS=0; FAIL=0; echo "🚀 開始高頻容災測試 ( 每秒 20 次 )... 按 Ctrl+C 結束並查看統計報告"; trap 'echo -e "\n📊 【 容災統計報告 】\n總請求數: $TOTAL\n成功數 (302/200): $SUCCESS\n失敗數 (502/504/000): $FAIL\n⭐ HTTP 成功率: $(echo "scale=2; $SUCCESS * 100 / $TOTAL" | bc)%"' INT; while true; do CODE=$(curl -o /dev/null -s -w "%{http_code}" -H "Host: docker-registry.k8s.local" http://10.88.0.20/ --connect-timeout 1); TOTAL=$((TOTAL+1)); if [ "$CODE" = "200" ] || [ "$CODE" = "302" ]; then SUCCESS=$((SUCCESS+1)); else FAIL=$((FAIL+1)); echo "❌ 抓到斷線! 狀態碼: $CODE"; fi; sleep 0.05; done
          
- • 觸發 ArgoCD 滾動更新, 觀察 Nginx Ingress Controller 能否平滑分流
+ • Trigger a rolling update in ArgoCD and observe whether the Nginx Ingress Controller redistributes traffic smoothly.
  
 Metric
- • Ingress Config Sync Latency ( K8s Endpoints 變更後, Ingress 網關內部 Upstream 重新載入的時間 )
- • External Request Dropped Count ( 外部請求被網關拋棄、拒連的次數, 目標 0 )
+ • Ingress Config Sync Latency ( time for the Ingress gateway to reload upstream configuration after Kubernetes Endpoints change )
+ • External Request Dropped Count ( external requests dropped or refused by the gateway, target 0 )
  
 Pass Criteria
- • 滾動更新期間, 外部高頻請求無任何丟包、無 502 Bad Gateway, 錯誤率為 0%
+ • During the rolling update, high-frequency external probes show no dropped requests or 502 Bad Gateway responses, for a 0% error rate.
  
 Result
  • HTTP Success Rate During Rollout ..... 100%
- • Observed Config Sync Latency .......... < 1 sec ( 記憶體動態更新 )
+ • Observed Config Sync Latency .......... < 1 sec ( dynamic in-memory update )
  • ⭐ External Request Dropped .......... 0
  
 Observation
- • 雖然 2 個舊實例最終皆被重啟汰換, 但得益於無狀態應用的獨立性, K8s 嚴格執行 <新節點就緒、舊節點才下線> 的交替控管
-   Nginx Ingress 記憶體 Upstream 同步極其敏捷, 演練全程外網存取毫無斷線感知
+ • The 2 old instances were eventually replaced. The stateless instances could operate independently, and Kubernetes waited for new instances to become ready before taking the old ones offline.
+   Nginx Ingress updated the in-memory upstream configuration quickly, with no externally perceptible disconnect during the exercise.
 
 
-📊 【 容災統計報告 】
-總請求數: 151
-成功數 (302/200): 151
-失敗數 (502/504/000): 0
-⭐ HTTP 成功率: 100.00%
+ 📊 【 Disaster Recovery Statistics Report / 容災統計報告 】
+[Total Requests/總請求數]: 151
+[Successful Requests/成功數] (302/200): 151
+[Failed Requests/失敗數] (502/504/000): 0
+⭐ [HTTP Success Rate/HTTP 成功率]: 100.00%
 
 
 Validation: ✅ PASS
@@ -761,25 +761,25 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • 驗證當 Pod 因任何原因毀損、重啟或重新調度時, 
-   其掛載的持久化儲存 ( PVC ) 中的歷史資料不會遺失, 新 Pod 能無縫接軌讀取舊資料
+ • Verify that when a Pod fails, restarts, or is rescheduled,
+   existing data on the mounted PVC persists and the new Pod can read it.
  
 Situation
- • Pod 正常運行中, 且已掛載 PVC 到容器內的 /app/data/
+ • The Pod is running with the PVC mounted at /app/data/ inside the container.
  
 Action
- • 透過 K9s 進入日誌 <觀察目前消費 ID> 因為有綁定地端 SQLite 進行持久化, 所以當被砍掉後應該要能從上次位置重新消費事務
- • 在 K9s 中對該 Pod 按 ctrl + d, 強制 K8s 重新拉一隻新 Pod
+ • Use K9s logs to record the current consumption ID. The Pod uses local SQLite for persistence and is expected to resume transaction consumption from the previous position after deletion.
+ • Press ctrl + d on the Pod in K9s to have Kubernetes start a replacement.
  
 Pass Criteria
- • 新 Pod 啟動完成後, 進入新容器日誌查看業務邏輯是否從上次的消費位置繼續執行 而非全部重製
+ • After the replacement Pod starts, inspect its logs and verify that application processing resumes from the previous consumption position without resetting it.
  
 Result
  • ⭐ Total Verification Time .... 15 sec
  
 Observation
- • 檢視持久化位置: mount | grep /app/data
- • 砍掉容器後觀察日誌是否一致性: K9s 中對該 Pod 按 l
+ • Inspect the persistent mount: mount | grep /app/data
+ • After deleting the container, press l on the Pod in K9s and check that the logs are consistent.
 
 
 Validation: ✅ PASS
@@ -803,52 +803,52 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • 驗證當具備狀態的 Pod ( StatefulSet ) 因節點故障或進程暴斃時, 
-   Kubernetes 的自我修復 ( Self-healing ) 機制能否嚴格遵循 <持久化識別> 原則, 
-   在重啟時保持相同的 Pod 編號, 並精準掛載回原有的 PVC 磁碟鎖, 確保資料不遺失、不毀損
+ • Verify that Kubernetes self-healing preserves the identity of a StatefulSet Pod after a node failure or sudden process termination,
+   retaining the same Pod ordinal after restart
+   and reattaching the original PVC with its storage lock to prevent data loss or corruption.
  
 Situation
- • 部署一個範例 StatefulSet ( 或現有的有狀態元件, 如 PostgreSQL ), Replica = 1 ( Pod 名稱結尾為 -0 ) 
- • Pod 掛載了特定的 RWO ( ReadWriteOnce ) PVC, 且狀態為 Running
+ • Deploy a sample StatefulSet or use an existing stateful component such as PostgreSQL. Set Replica = 1 ( the Pod name ends in -0 ).
+ • The Pod mounts a specific RWO ( ReadWriteOnce ) PVC and is Running.
  
 Action
- • 透過 K9s 進入該 StatefulSet Pod 內部, 在掛載的 PVC 目錄下寫入一筆帶有時間戳記的測試資料
-    # 本地建立
+ • Use K9s to enter the StatefulSet Pod and write timestamped test data to the mounted PVC directory.
+    # Create the file locally
     echo "statefulset-self-healing-test-2026" > /tmp/recovery_token.txt
     cat /tmp/recovery_token.txt
     
-    # 空頭進容器
+    # Copy into the container
     kubectl cp /tmp/recovery_token.txt databases-homelab-test/postgresql-homelab-test-0:/bitnami/postgresql/recovery_token.txt
 
- • 在 K9s 中對該 Pod 執行強制刪除 ( ctrl + d ) , 模擬容器突發性崩潰、被驅逐 ( Eviction ) 或毀損
- • 靜置等待 K8s 控制器自動偵測並原地重建該 Pod
+ • Force-delete the Pod in K9s ( ctrl + d ) to simulate a sudden container crash, eviction, or loss.
+ • Wait for the Kubernetes controller to detect the loss and recreate the Pod in place.
  
- • 再次進入容器確認 方才建立檔案是否存在
+ • Enter the container again and check whether the test file exists.
     cat /bitnami/postgresql/recovery_token.txt
  
 Metric
- • Pod Identity Consistency ( 重啟前後的 Pod 名稱與序號是否 100% 一致 )
- • Volume Re-attach Latency ( 舊 Pod 釋放磁碟到新 Pod 成功掛載並鎖定 PVC 的時間差 )
- • Data Integrity ( 重啟後, 原本寫入硬碟的資料有無遺失 )
- • Total Self-healing Time ( 從 Pod 消失到新 Pod 變回 READY 1/1 的總耗時 )
+ • Pod Identity Consistency ( whether the Pod name and ordinal match 100% before and after restart )
+ • Volume Re-attach Latency ( from the old Pod releasing the volume until the new Pod mounts and locks the PVC )
+ • Data Integrity ( whether the data written to disk is still present after the restart )
+ • Total Self-healing Time ( from Pod removal until the replacement returns to READY 1/1 )
  
 Pass Criteria
- • 完全自動化 ( No Manual Intervention ) , 不需手動修復磁碟或下達重啟
- • 新長出來的 Pod 名字必須與舊的完全相同, 不可產生隨機亂碼後綴
- • 進入新 Pod 後, 原本寫入 PVC 的測試資料完好如初
+ • No Manual Intervention ( no manual volume repair or restart command )
+ • The new Pod must have exactly the same name as the original, without a random suffix.
+ • The original test data on the PVC must be intact in the replacement Pod.
  
 Result
- • Pod Identity Consistency ..... 一致
- • Volume Re-attach Latency ..... 0 sec ( 單機 Local-Path 原地重用, 無分離掛載延遲 )
+ • Pod Identity Consistency ..... Match
+ • Volume Re-attach Latency ..... 0 sec ( local-path storage reused on the same node, with no detach/attach delay )
  • Total Self-healing Time ...... 20 sec
- • ⭐ Data check ................ 原節點重建同 ordinal 後可讀回指定 marker；未驗證資料庫交易或跨節點恢復
+ • ⭐ Data check ................ The specified marker was readable after recreation with the same ordinal on the original node. Database transactions and cross-node recovery were not validated.
  
 Observation
- • K9s: 觀察 Pod 列表, 原本的 postgresql-homelab-test-0 變成 Terminating, 
-        隨後長出名字一模一樣的 postgresql-homelab-test-0 進入 Init 或 Running
- • 新 Pod 重用既有 PVC 與其綁定的 PV
- • 臨時建立的 recovery_token.txt 將容器銷毀後 再次確認也依然存在
- • Environment Specific Result: 本測試局限於 local-path 單機磁碟, 更複雜環境未能實現
+ • K9s: Verify that the original postgresql-homelab-test-0 Pod enters Terminating
+        and a replacement with the identical name postgresql-homelab-test-0 enters Init or Running.
+ • The new Pod reuses the existing PVC and its bound PV.
+ • The temporary recovery_token.txt file still exists after the container is removed and replaced.
+ • Environment Specific Result: Testing was limited to single-node local-path storage. More complex environments were not exercised.
 
 
 Validation: ✅ PASS
@@ -878,27 +878,27 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • 驗證當業務流量爆發或運算負載攀升、導致 Pod 資源消耗達到預設門檻時, 
-   HPA 能否在無人工介入的情況下, 自動橫向擴展 ( Scale-Out ) 實例數量, 以分擔負載
+ • Verify whether HPA automatically scales out the number of instances without manual intervention
+   when a traffic surge or a higher compute load pushes Pod resource use to the configured threshold.
  
 Situation
- • Pod 正常運行中
- • HPA 基礎配置為 minReplicas=1 + maxReplicas=2 + CPU 超過 1% 就擴展
+ • The Pod is running normally.
+ • HPA is configured with minReplicas=1 and maxReplicas=2, with scale-out above 1% CPU utilization.
  
 Action
- • 為了不破壞生產環境程式, 不採取真實壓測, 改採「降低門檻基準」進行宣告
- • 修改 Git 上的 values.yaml, 將 targetCPUUtilizationPercentage 從 50% 調整為極低的 1%
- • 推送 Git 並由 ArgoCD 執行自動/手動同步, 將 1% 門檻下刷至 K8s 叢集
- • 由於 Pod 活體的基本消耗必大於 1%, K8s 監控採樣後會立刻判定 <資源超載>, 進而驅動自動擴展
+ • To avoid affecting production code, lower the declared threshold instead of generating actual load.
+ • In the Git-hosted values.yaml, change targetCPUUtilizationPercentage from 50% to 1%.
+ • Push to Git and sync through ArgoCD automatically or manually to apply the 1% threshold to Kubernetes.
+ • A running Pod's baseline consumption exceeds 1% in this setup. On its next sample, Kubernetes detects utilization above the threshold and triggers scale-out.
     
 Metric
- • GitOps Sync Latency ( Git 推送後, ArgoCD 完成 HPA 門檻更新的時間 )
- • HPA Metric Sampling Latency ( HPA 採樣到指標超標、並決定增加 Replica 的反應時間 )
- • Target Replica Count ( 觀測 Pod 是否順利從 1 變成設定的 Max Replicas )
+ • GitOps Sync Latency ( from the Git push until ArgoCD applies the HPA threshold update )
+ • HPA Metric Sampling Latency ( time for HPA to sample utilization above the target and decide to increase the replica count )
+ • Target Replica Count ( whether the count increases from 1 to the configured maximum )
  
 Pass Criteria
- • 流程完全遵循 GitOps 宣告式維運
- • K9s 畫面中的 Pod 數量確實依據 HPA 宣告之最大值自動長出, 且狀態變更為 Running
+ • The entire process follows the declarative GitOps workflow.
+ • In K9s, confirm that the Pod count automatically reaches the maximum declared in HPA and that the Pods become Running.
  
 Result
  • GitOps Sync Latency ........... 15 sec
@@ -907,9 +907,9 @@ Result
  
 Observation
  • K9s: 
-    • 觀察狀態是否從原本只有 1 隻, 幾十秒內會突然蹦出第 2 隻 ( ContainerCreating )
-    • 進入: hpa 畫面, 觀察 TARGETS 欄位是否呈現破表狀態 ( 1% )
- • 本測試屬於 Configuration Trigger Test 而非真實 Load Test
+    • Verify that the count increases from 1 running Pod to 2 within tens of seconds, with the new Pod entering ContainerCreating.
+    • In the hpa view, check whether TARGETS exceeds the 1% target.
+ • This is a Configuration Trigger Test. No actual load test was performed.
 
 
 Validation: ✅ PASS
@@ -933,34 +933,34 @@ Validation: ✅ PASS
 
 ```
 Objective 
- • 驗證當高峰流量或高運算負載退去、資源消耗降回安全線以下時, 
-   HPA 能否在不過度震盪 ( Cooldown 緩衝期內 ) 的前提下, 
-   自動將冗餘的 Pod 實例進行裁撤, 以釋放叢集物理資源
+ • Verify whether, after peak traffic or compute load subsides and resource usage drops below the safe threshold,
+   HPA can remove excess Pod replicas automatically without excessive oscillation during the cooldown period,
+   freeing physical cluster resources.
 
 Situation
- • 呈 HPA Scale-Out 當前狀態延伸實施
+ • Continue from the state reached in HPA Scale-Out.
 
 Action
- • 將 values.yaml 中的 targetCPUUtilizationPercentage 改回原本正常的 50%
- • 推送並同步至 ArgoCD, 此時 K8s 判定目前系統資源消耗 ( 5% ) 已低於門檻 ( 50% ) 
- • 靜置等待 K8s 預設的縮容冷卻時間 ( Cooldown Period, 預期為 5 分鐘 ), 觀察 Pod 數量是否自動回縮
+ • Restore targetCPUUtilizationPercentage in values.yaml to 50%.
+ • Push and sync through ArgoCD. Kubernetes then sees current usage ( 5% ) as below the threshold ( 50% ).
+ • Wait for the default Kubernetes scale-in cooldown period ( expected to be 5 minutes ) and observe whether the Pod count decreases automatically.
  
 Metric
- • Scale-In Cooldown Delay ( 從指標降回安全線, 到 K8s 真正開始動手砍 Pod 的等待時間 )
- • Final Replica Count ( 縮容完成後的最終 Pod 數量, 應回歸 minReplicas 基準 )
+ • Scale-In Cooldown Delay ( from utilization dropping below the threshold until Kubernetes starts terminating Pods )
+ • Final Replica Count ( final Pod count after scale-in, expected to return to minReplicas )
  
 Pass Criteria
- • 多餘的 Pod 順利進入 Terminating 狀態, 且最終數量精準縮回 1 隻
+ • The excess Pod enters Terminating and the count returns to exactly 1.
  
 Result
- • Scale-In Cooldown Delay ( 通常預設為 5 分鐘, 防震盪 ) ..... N/A sec 
+ • Scale-In Cooldown Delay ( typically defaults to 5 minutes to limit oscillation ) ..... N/A sec
  • ⭐ Final Replica Count ................................ 2 -> 1
 
 
 Validation: ⛔ NOT APPLICABLE
 
-• 門檻與 GitOps 配置同步變更，無法區分 HPA、Deployment 更新或副本設定的影響。
-  未量得 HPA stabilization window。Singleton 的擴展須先確認工作負載可安全並行。
+• The threshold and GitOps configuration changed in the same sync, so the effects of HPA, Deployment updates, and replica settings could not be distinguished.
+  The HPA stabilization window was not measured. Before scaling a singleton, verify that the workload can run safely in parallel.
 ```
 
 <details>
@@ -986,52 +986,52 @@ Validation: ⛔ NOT APPLICABLE
 <ul>
 
 ```
-3 節點的內建 etcd 叢集
+3-node embedded etcd cluster
  • Quorum = ⌊ N / 2 ⌋ + 1
-    → N = 3 ; ⌊ 3 / 2 ⌋ + 1 = 2 ( 向下取整 )
- • 三投票成員可容忍一個失效，前提是其餘兩個成員可互通並提交寫入。
+    → N = 3 ; ⌊ 3 / 2 ⌋ + 1 = 2 ( rounded down )
+ • A three-voter cluster tolerates one failure when the remaining two voters can communicate and commit writes.
  
 Objective 
- • 驗證當控制平面 ( Control Plane ) 失去單一主節點 ( Master ) 時, 依靠內建 etcd 的 Raft 共識機制,
-   剩餘的 Master 節點能否在無人工介入下自動維持過半數信任 ( Quorum ), 確保叢集 API Server 持續可用, 
-   且全叢集已存活之資料平面的 Pod 容器正常運作、不受斷線干擾
+ • Verify whether, after losing one control-plane node, the remaining nodes can maintain quorum without manual intervention
+   using embedded etcd's Raft consensus mechanism, keeping the cluster API Server available
+   while existing data-plane Pods continue running without disruption.
  
 Situation
- • 叢集具備 3 台 Master 節點, 此時本地端 Kubeconfig 外部連線端點仍單點綁定於 k3s-master-0 ( 10.88.0.10 )
+ • The cluster has 3 control-plane nodes. The local kubeconfig still uses k3s-master-0 ( 10.88.0.10 ) as the sole external endpoint.
  
 Action
- • 於 WSL2 啟動循環監聽 API Server 存活狀態：
+ • In WSL2, run a loop to check API Server availability:
    while true; do kubectl get nodes > /dev/null && echo "✅ K8s API Server 正常" || echo "❌ K8s API Server 斷線"; sleep 0.5; done
   
- • 觀察位於 Master 的服務是否中斷 ( 切記是非必要服務 ; 控制台不跑任何主要服務 ) 
+ • Check whether services hosted on the control-plane nodes are interrupted. These are nonessential services and the control plane hosts no primary application services.
    kubectl get pods -A -w -o custom-columns=NAMESPACE:.metadata.namespace,NAME:.metadata.name,IP:.status.podIP,NODE:.spec.nodeName,STATUS:.status.phase,AGE:.metadata.creationTimestamp | grep "k3s-master"
 
- • 手動將「非入口」之其中一台 Master ( k3s-master-1 ) 節點強制物理斷電關機
- • 觀察外網監聽指令是否發生卡頓、噴出 i/o timeout, 並確認 K9s 中節點狀態更迭
+ • Manually cut power to the non-entry control-plane node k3s-master-1.
+ • Watch the external probe for stalls or i/o timeout messages and verify the node state transition in K9s.
  
 Metric
- • Control Plane Outage Duration ( 核心 API 癱瘓、無法連線的總時間, 目標 0 秒 )
- • Data Plane Affected Count ( 資料平面受干擾、意外重啟的 Pod 數量掉, 目標 0 數量 )
+ • Control Plane Outage Duration ( total time the core API is unreachable, target 0 seconds )
+ • Data Plane Affected Count ( number of disrupted or unexpectedly restarted data-plane Pods, target 0 )
  
 Pass Criteria
- • 關閉單一非入口 Master 期間, 外網/本地對 kubectl 的下達完全無感, 沒有發生連線拒絕, 且所有 Agent 上的業務 Pod 100% 正常存活
+ • While one non-entry control-plane node is down, external and local kubectl requests show no observable disruption or connection refusal, and 100% of application Pods on the agents remain operational.
  
 Result
- • Control Plane Outage Duration .... 0 sec ( 關閉非入口節點 master-1 時 )
+ • Control Plane Outage Duration .... 0 sec ( with non-entry node master-1 powered off )
  • ⭐ Data Plane Affected Count ..... 0
  
 Observation
- • 執行指令後, K9s 內 k3s-master-1 於約 40 秒後變為 NotReady, 
-   當次非入口節點失效時，kubectl 取樣成功。此探測未量測 datastore 寫入或 Raft 選舉。
-   因本機連線目前單點綁定於 0 號機, 若未來改關閉 0 號機將引發客戶端外部路由斷線 ( SPOF )
-   • 解決方案：下一階段 ( 選舉測試 ) 將導入 Keepalived VIP 技術, 徹底抹平外部存取單點故障
+ • In K9s, k3s-master-1 became NotReady approximately 40 seconds after the command.
+   Sampled kubectl requests succeeded during this non-entry node failure. The probe did not measure datastore writes or Raft elections.
+   The local client still connects only to node 0. Powering off node 0 would interrupt external client routing ( SPOF ).
+   • Mitigation: The next stage ( election test ) introduces a Keepalived VIP to remove the single point of failure for external access.
 
 
 Validation: ✅ PASS
 ```
 
 <details>
-<summary><b><i>　🎬　Demo ( 關閉非入口 → k3s-master-1 )  </i></b></summary>
+<summary><b><i>　🎬　Demo ( Power off the non-entry node → k3s-master-1 )  </i></b></summary>
 <ul>
 
 ![GIF](../assets/gif/Single%20Master%20Failure-00.gif)
@@ -1040,7 +1040,7 @@ Validation: ✅ PASS
 </details>
 
 <details>
-<summary><b><i>　🎬　Demo ( 關閉入口機 → k3s-master-0 )  </i></b></summary>
+<summary><b><i>　🎬　Demo ( Power off the entry node → k3s-master-0 )  </i></b></summary>
 <ul>
 
 ![GIF](../assets/gif/Single%20Master%20Failure-01.gif)
@@ -1056,52 +1056,52 @@ Validation: ✅ PASS
 <ul>
 
 ```
-3 節點的 etcd 叢集 + Keepalived
+3-node etcd cluster + Keepalived
  • Quorum = ⌊ N / 2 ⌋ + 1
-    → N = 3 ; ⌊ 3 / 2 ⌋ + 1 = 2 ( 向下取整 )
- • 三投票成員的多數決需要兩個可互通的成員。
- • [ 架構升級 ] 本節正式於前端全面部署 Keepalived 虛擬 IP ( VIP: 10.88.0.99 ), 徹底抹平外部存取單點故障 ( SPOF )
+    → N = 3 ; ⌊ 3 / 2 ⌋ + 1 = 2 ( rounded down )
+ • Quorum in a three-voter cluster requires two voters that can communicate.
+ • [ Architecture Upgrade ] Deploy a Keepalived virtual IP at the front end ( VIP: 10.88.0.99 ) to remove the single point of failure for external access.
 
 Objective 
- • 驗證控制平面核心組件 ( kube-scheduler / kube-controller-manager ) 的高可用接管速度
- • 當現任持有租約鎖定 ( Lease Lock ) 的 Leader 組件暴斃時, 備份組件能否依循設定之租約週期, 
-   自動觸發 Leader Re-election ( 領導者重選 ), 並在秒級內平滑移轉控制權, 避免全叢集調度功能癱瘓
+ • Verify HA takeover speed for core control-plane components ( kube-scheduler / kube-controller-manager ).
+ • Check whether a standby can follow the configured lease timing after the current lease holder fails,
+   trigger leader re-election automatically, and take over within seconds without disrupting cluster scheduling.
  
 Situation
- • K3s 核心控制面組件整合於單一處理程序中, 其分散式鎖定租約儲存於 kube-system 命名空間
+ • K3s integrates the core control-plane components in a single process. Their distributed locking leases are stored in the kube-system namespace.
  
 Action
- • 於 WSL2 啟動循環監聽 API Server 存活狀態 ( 經由高可用 VIP 入口 ) ：
+ • In WSL2, run a loop to check API Server availability through the HA VIP:
    while true; do kubectl get nodes > /dev/null && echo "✅ K8s API Server 正常" || echo "❌ K8s API Server 斷線"; sleep 0.5; done
   
- • 觀察位於 Master 的服務是否中斷 ( 切記是非必要服務 ; 控制台不跑任何主要服務 ) 
+ • Check whether services hosted on the control-plane nodes are interrupted. These are nonessential services and the control plane hosts no primary application services.
    kubectl get pods -A -w -o custom-columns=NAMESPACE:.metadata.namespace,NAME:.metadata.name,IP:.status.podIP,NODE:.spec.nodeName,STATUS:.status.phase,AGE:.metadata.creationTimestamp | grep "k3s-master"
    
- • 於 WSL2 啟動 Watch 模式盯著這個租約更迭 ( 監控當選過程 )：
+ • In WSL2, watch for a change in lease ownership to observe the election:
    kubectl get lease -n kube-system kube-scheduler -w
    
- • 手動將當前同時持有租約鎖 ( Holder ) 與 VIP 承載權的主控節點強制物理斷電關機
- • 觀察租約視窗, 記錄 HOLDER 欄位移轉給其餘健康 Master 節點的時間差與平滑度
+ • Manually cut power to the control-plane node that currently holds the lease and hosts the VIP.
+ • Watch the lease and record how quickly and smoothly HOLDER transfers to a remaining healthy control-plane node.
  
 Metric
- • Lease Failover Latency（節點失效至觀察到 scheduler holder 變更，原報告估時）
+ • Lease Failover Latency ( from node failure to the observed scheduler lease holder change, as estimated in the original report )
  
 Pass Criteria
- • 舊 Leader 倒下後, 租約在微幅超時內必須自動被另一台合規的 Master 承接, HOLDER 欄位順利更名且叢集調度不中斷
+ • When the old leader fails, another eligible control-plane node must acquire the lease automatically within a short timeout, with HOLDER changing and cluster scheduling continuing without interruption.
  
 Result
- • ⭐ Scheduler Lease holder change .... 約 5 秒（由節點失效至 watch 顯示 holder 更替）
+ • ⭐ Scheduler Lease holder change .... approximately 5 seconds ( from node failure until watch showed the holder change )
  
 Observation
- • Watch 顯示 kube-scheduler holder 更替。Keepalived 的 VRRP MASTER 選擇 VIP 承載節點；API 輪詢觀察入口可達性。
-   controller-manager Lease 與 etcd Raft leader 各自獨立，本案未計時。
+ • The watch output showed a change in the kube-scheduler lease holder. Keepalived's VRRP MASTER determines which node hosts the VIP, and API polling checks endpoint reachability.
+   The controller-manager Lease and the etcd Raft leader are independent. Neither was timed in this exercise.
 
 
 Validation: ✅ PASS
 ```
 
 <details>
-<summary><b><i>　🎬　Demo ( 正常 → 失聯 ) </i></b></summary>
+<summary><b><i>　🎬　Demo ( Reachable → Unreachable ) </i></b></summary>
 <ul>
 
 ![GIF](../assets/gif/Leader%20Re-election-00.gif)
@@ -1110,7 +1110,7 @@ Validation: ✅ PASS
 </details>
 
 <details>
-<summary><b><i>　🎬　Demo ( 失聯 → 正常 ) </i></b></summary>
+<summary><b><i>　🎬　Demo ( Unreachable → Reachable ) </i></b></summary>
 <ul>
 
 ![GIF](../assets/gif/Leader%20Re-election-01.gif)
@@ -1166,7 +1166,7 @@ Validation: ✅ PASS
  Tier 5 : Autoscaling
    ✔ HPA Scale-Out ( Target CPU 1% Trigger ) ............................ [ PASS ]
    ✘ HPA Scale-In  ( Scale-in trigger unresolved ) .... ................. [ NOT APPLICABLE ]
-     └─ 決策架構優化： Singleton 應用應關閉 HPA, 改採 K8s 內建 Self-healing
+     └─ Architecture recommendation: Disable HPA for the singleton application and rely on Kubernetes native self-healing.
 
  Tier 6 : Control Plane HA
    ✔ Single Master Failure ( Non-entry server loss ) .................. [ PASS ]

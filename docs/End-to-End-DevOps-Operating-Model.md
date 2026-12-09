@@ -32,7 +32,7 @@
        ↓
   • Unit Test Passed
        ↓
-  • Container Image Built & Scan
+  • Container Image Built and Scanned
        ↓
   • Image Pushed To Container Registry
     
