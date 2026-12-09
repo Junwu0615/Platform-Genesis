@@ -127,7 +127,8 @@
                   <div class="note-body">
                     <p>The report averages 10 runs per workflow, from deployment-ready to application-ready. Compilation, image build and push, and CI queue time are outside the clock.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L216-L312">GitHub source lines L216-L312 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Deployment-Delivery-Baseline.md?plain=1#L195-L279"><strong>Approved documentation L195-L279</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L216-L312">Historical source L216-L312 ↗</a>
                     </div>
                   </div>
                 </details>
@@ -136,7 +137,8 @@
                   <div class="note-body">
                     <p>The 10 → 3 operator steps came from the workflow inventory. The multi-node table projects effort from the single-deployment measurements.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L320-L384">GitHub source lines L320-L384 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Deployment-Delivery-Baseline.md?plain=1#L288-L351"><strong>Approved documentation L288-L351</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L320-L384">Historical source L320-L384 ↗</a>
                     </div>
                   </div>
                 </details>
@@ -145,11 +147,15 @@
                   <div class="note-body">
                     <p>Manual delivery averaged 225 s and GitOps delivery averaged 105 s in this homelab. The report separately lists capabilities outside this validation, including disaster recovery.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L431-L504">GitHub source lines L431-L504 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Deployment-Delivery-Baseline.md?plain=1#L398-L452"><strong>Approved documentation L398-L452</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L431-L504">Historical source L431-L504 ↗</a>
                     </div>
                   </div>
                 </details>
-                <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md">Original PED on GitHub ↗</a>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Deployment-Delivery-Baseline.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md">Historical source (original PED) ↗</a>
+                </div>
               </div>
             </div>
           </article>
@@ -177,7 +183,8 @@
                     <p>The test powered off the server carrying the Keepalived VIP and holding the kube-scheduler Lease. The watch showed the scheduler Lease change holders in about 5 s.</p>
                     <p>The three control-plane nodes used embedded etcd. VRRP elects the VIP owner. The scheduler and controller manager each use a component Lease, while etcd elects its leader through Raft. The test timed the scheduler Lease handoff.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1057-L1106">GitHub source lines L1057-L1106 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1086-L1152"><strong>Approved documentation L1086-L1152</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1057-L1106">Historical source L1057-L1106 ↗</a>
                     </div>
                   </div>
                 </details>
@@ -186,7 +193,8 @@
                   <div class="note-body">
                     <p>A single-replica workload used Recreate. The test checked the old Pod exited and released the PVC before the replacement came up.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L335-L382">GitHub source lines L335-L382 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L344-L398"><strong>Approved documentation L344-L398</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L335-L382">Historical source L335-L382 ↗</a>
                     </div>
                   </div>
                 </details>
@@ -195,7 +203,8 @@
                   <div class="note-body">
                     <p>The two-replica registry trial recorded 103/103 successful sampled requests. The script counted HTTP 200 and 302 as success.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L619-L679">GitHub source lines L619-L679 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L636-L698"><strong>Approved documentation L636-L698</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L619-L679">Historical source L619-L679 ↗</a>
                     </div>
                   </div>
                 </details>
@@ -204,11 +213,18 @@
                   <div class="note-body">
                     <p>The historical matrix lists 14 PASS and 1 NOT APPLICABLE (HPA scale-in). At the published precision, the 15 s OOM recovery result does not meet the strict target of less than 15 s. The Endpoint Failover script pooled HTTP 200 and 302, so its total cannot verify the original HTTP 200-only criterion.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1134-L1237">GitHub source lines L1134-L1237 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1164-L1257"><strong>Approved documentation L1164-L1257</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L225-L241">OOM Recovery review note L225-L241 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L670-L675">Endpoint Failover review note L670-L675 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L599-L615">Node Failure timeline and correction L599-L615 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1134-L1237">Historical source L1134-L1237 ↗</a>
                     </div>
                   </div>
                 </details>
-                <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md">Original PED on GitHub ↗</a>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/K8s-Resiliency-Availability-Validation.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md">Historical source (original PED) ↗</a>
+                </div>
               </div>
             </div>
           </article>
@@ -235,7 +251,8 @@
                   <div class="note-body">
                     <p>In the 2.08 s Tempo trace, fault_injection_delay took about 2 s. The same trace shows INSERT at 236.08 µs and SELECT at 117.39 µs.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L157-L251">GitHub source lines L157-L251 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Observability-Platform-Validation.md?plain=1#L137-L227"><strong>Approved documentation L137-L227</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L157-L251">Historical source L157-L251 ↗</a>
                     </div>
                   </div>
                 </details>
@@ -244,11 +261,15 @@
                   <div class="note-body">
                     <p>In the demo, injection to notification took 40 s, alert receipt to trace identification took 5 s, and manual removal to dashboard convergence took 40 s. The three intervals add up to 85 s.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L257-L266">GitHub source lines L257-L266 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Observability-Platform-Validation.md?plain=1#L229-L238"><strong>Approved documentation L229-L238</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L257-L266">Historical source L257-L266 ↗</a>
                     </div>
                   </div>
                 </details>
-                <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md">Original PED on GitHub ↗</a>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Observability-Platform-Validation.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md">Historical source (original PED) ↗</a>
+                </div>
               </div>
             </div>
           </article>
@@ -274,11 +295,15 @@
                   <div class="note-body">
                     <p>Vault issued a PostgreSQL role. The demonstration verified connection, observation and cleanup after expiry. The 2 min default and 5 min maximum in the report are lease settings.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Vault-Secret-Management-Distribution.md?plain=1#L63-L147">GitHub source lines L63-L147 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Vault-Secret-Management-Distribution.md?plain=1#L60-L148"><strong>Approved documentation L60-L148</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Vault-Secret-Management-Distribution.md?plain=1#L63-L147">Historical source L63-L147 ↗</a>
                     </div>
                   </div>
                 </details>
-                <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Vault-Secret-Management-Distribution.md">Original PED on GitHub ↗</a>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/Vault-Secret-Management-Distribution.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Vault-Secret-Management-Distribution.md">Historical source (original PED) ↗</a>
+                </div>
               </div>
             </div>
           </article>
@@ -304,7 +329,8 @@
                   <div class="note-body">
                     <p>The operating model connects CI, GitOps, Vault, telemetry and incident response. This section describes the intended flow.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L16-L88">GitHub source lines L16-L88 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L13-L88"><strong>Approved documentation L13-L88</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L16-L88">Historical source L16-L88 ↗</a>
                     </div>
                   </div>
                 </details>
@@ -313,11 +339,15 @@
                   <div class="note-body">
                     <p>The operating-model report links to the separate validation reports for results, and supplies no independent quantitative measurement.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L304-L347">GitHub source lines L304-L347 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L300-L339"><strong>Approved documentation L300-L339</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L304-L347">Historical source L304-L347 ↗</a>
                     </div>
                   </div>
                 </details>
-                <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md">Original PED on GitHub ↗</a>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/End-to-End-DevOps-Operating-Model.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md">Historical source (original PED) ↗</a>
+                </div>
               </div>
             </div>
           </article>
@@ -345,7 +375,9 @@
                     <p>Starting from a clean homelab environment, prepare resources with IaC, bootstrap K3s, deploy Argo CD, then sync the Root Application and verify application readiness. The report records 2 min for preparation, 7 min for cluster bootstrap and about 23 min to platform ready overall (23:02 in the demo).</p>
                     <p>Pass criteria included successful cluster and Argo CD setup, Root Application sync, expected service readiness and no individual manual service deployments. The report records 100% GitOps sync, 11 expected operational steps and 0 unplanned manual interventions in this run. The exercise covers platform bootstrap in a homelab. Larger clusters, cross-site and multi-region deployment, and stateful data restoration remain unverified.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L719-L803">GitHub source lines L719-L803 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L720-L812"><strong>Approved documentation L720-L812</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L1618-L1635">Stateful data recovery scope L1618-L1635 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L719-L803">Historical source L719-L803 ↗</a>
                     </div>
                   </div>
                 </details>
@@ -354,7 +386,8 @@
                   <div class="note-body">
                     <p>The report records 20 s to recovery and 286/659 failed requests during this misconfiguration test window.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L488-L524">GitHub source lines L488-L524 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L450-L537"><strong>Approved documentation L450-L537</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L488-L524">Historical source L488-L524 ↗</a>
                     </div>
                   </div>
                 </details>
@@ -363,7 +396,8 @@
                   <div class="note-body">
                     <p>Argo CD re-created declared resources after namespace deletion in an existing cluster. The application reached Healthy at T+14 s; the timeline marks completion at T+15 s. Data integrity and persistent volume or database restoration were outside the test.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L812-L931">GitHub source lines L812-L931 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L818-L939"><strong>Approved documentation L818-L939</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L812-L931">Historical source L812-L931 ↗</a>
                     </div>
                   </div>
                 </details>
@@ -372,11 +406,15 @@
                   <div class="note-body">
                     <p>Results were 8 passed, 1 planned, 3 not evaluated, and 1 skipped as overlapping. Cross-environment promotion, auditability and change approvals were not evaluated.</p>
                     <div class="note-links">
-                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L1508-L1627">GitHub source lines L1508-L1627 ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L1518-L1648"><strong>Approved documentation L1518-L1648</strong> ↗</a>
+                      <a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L1508-L1627">Historical source L1508-L1627 ↗</a>
                     </div>
                   </div>
                 </details>
-                <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md">Original PED on GitHub ↗</a>
+                <div class="note-links">
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/63d6fbc7828283d3faef75b47f36d5ed8af544ad/docs/GitOps-Deployment-Governance-Validation.md"><strong>Approved PED (English)</strong> ↗</a>
+                  <a class="original-link" href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md">Historical source (original PED) ↗</a>
+                </div>
               </div>
             </div>
           </article>
