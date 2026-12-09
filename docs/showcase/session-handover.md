@@ -130,3 +130,20 @@ Phase A、Phase B、Phase C 三方語意驗收及 PED-08 局部受控修正均�
 ### Technical Interview Presentation Context Recovery Prompt
 
 > 本 Session 為 Platform Genesis Technical Interview Presentation。先查核 Repository、Branch、HEAD 與 Working Tree，再讀 `docs/showcase/session-handover.md` 的「Engineering Documentation Localization 收尾交接」、`docs/showcase/engineering-documentation-localization.md` 及 `docs/showcase/engineering-documentation-review.md` 的最終人工裁決。採 `63d6fbc7828283d3faef75b47f36d5ed8af544ad` 的六份 `docs/zh-TW/` PED 為主要來源，以同版 `docs/` 英文文件及 `f8c07986c4f0f68aa5258c767cac4cb8f3647e8c` 的原始證據交叉查核。沿用核准的數值、計時起訖、門檻、歷史狀態與已知限制。PED-08 引用替代 Pod 時用 `k3s-agent-2`，保留報告的 T+72s 與 T+73s，並交代 GIF 可核對節點歸屬、無法獨立證實精確計時。若需要逐字引用兩段歷史 CLI 統計，請使用 `dfc1f664a42c78c54bcebe3de6ab5bf0d549903b` 的 Source。只在新 Session 核准的範圍內處理面試簡報，維持 PED、Showcase 與歷史證據原樣。
+
+
+## 最終正式發布交接
+
+2026-12-10（Asia/Taipei）。Platform Genesis Showcase v2 已正式發布，OG 封面增量已人工驗收，工程交付正式完成。本節的最終 Roadmap 取代上方尚未完成發布時的規劃。先前交接、工程裁決、原始 FAIL 與 NOT EVALUATED 結果保留供追溯。已完成本專案的工程稽核、Localization、Evidence Synchronization、網站與發布工作。 [最終發布驗收紀錄](./release-validation.md)
+
+| 引用用途 | 固定基線 |
+|---|---|
+| 核准雙語工程文件 | `63d6fbc7828283d3faef75b47f36d5ed8af544ad` |
+| 原始報告及歷史實驗附件 | `f8c07986c4f0f68aa5258c767cac4cb8f3647e8c` |
+| 最終公開 Showcase | `10b21bfa58ccead459a05a3708cc6d2a20653287` |
+
+最新成功 Pages Deployment ID 為 `8417957339`，部署 SHA 與上表最終公開 Showcase 相同。結案文件後續提交另行記錄。v1 原始保全契約包含本次經核准的 metadata 與封面例外，既有展示內容、功能程式及資源的保全範圍見發布驗收紀錄。 [最終 Actions Run](https://github.com/Junwu0615/Platform-Genesis/actions/runs/48366544276) · [公開入口](https://junwu0615.github.io/Platform-Genesis/)
+
+### 獨立私人面試工作區
+
+Technical Interview Presentation 與 Technical Defense Preparation 由獨立 Local／Private Workspace 承接。以核准 SHA 的 `docs/zh-TW/` PED 為面試敘事主要來源，以同 SHA 的 `docs/` 英文 PED 與歷史 SHA 的實驗附件交叉查核，展示畫面引用最終公開 Showcase SHA。個人面試簡報、履歷、公司特定求職策略、Speaker Notes 與 Technical Defense Question Bank 僅存放於私人工作區。本次交接已確認引用基線，面試規劃與製作留待獨立工作階段啟動。
