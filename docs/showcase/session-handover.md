@@ -101,3 +101,32 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory "$preview"
 ### 下一個 Session 的 Context Recovery Prompt
 
 > 本次為 Platform Genesis Engineering Documentation Localization，請從儲存庫恢復上下文。先核對 Repository、Branch、HEAD、Working Tree 及近期人工提交，再讀 `docs/showcase/session-handover.md` 的「最終交接」、`docs/showcase/engineering-documentation-review.md` 的 Human Decision 與最終人工驗收，以及原始 Evidence Audit。六份 PED 的共同內容基線為 `dfc1f664a42c78c54bcebe3de6ab5bf0d549903b`，原始歷史證據固定於 `f8c07986c4f0f68aa5258c767cac4cb8f3647e8c`。先依 Phase A 規格處理 PED-07 至 PED-12，保留 `docs/` 原檔，並核對新路徑的原始證據連結。保留結構、技術原意、數值、門檻、歷史狀態與限制。特別保留 PED-08 OOM 依公布精度未達門檻的判定、HTTP 200-only 無法核對的理由及兩個歷史 PASS。Phase A 停於人工驗收及提交關卡。其後依 Phase B 規格處理英文標準化，再執行雙語一致性驗證。沿用已核准的技術結論與裁決，留存翻譯疑義供審閱。簡報排在 Localization 後。各階段的提交、推送、合併及部署由人工授權。
+
+## Engineering Documentation Localization 收尾交接
+
+Phase A、Phase B、Phase C 三方語意驗收及 PED-08 局部受控修正均已人工審閱。六份 PED、十二份 EN／ZH 工程文件的最終核准基線為 `63d6fbc7828283d3faef75b47f36d5ed8af544ad`，位於 `feat/engineering-evidence-showcase`。下個獨立 Session 進入 Technical Interview Presentation。[Localization Report](./engineering-documentation-localization.md) · [Engineering Documentation Review](./engineering-documentation-review.md)
+
+| 用途 | SHA |
+|---|---|
+| Localization 共同技術內容基線 | `dfc1f664a42c78c54bcebe3de6ab5bf0d549903b` |
+| Phase A 繁中提交 | `81db15bad7da7f7dbc5cdd8d613e38497bfc03b2` |
+| Phase B 英文提交 | `fd9a58ffa8ed8c38c589dc869470f14ae501cff5` |
+| Phase C 受控修正與最終人工定稿 | `63d6fbc7828283d3faef75b47f36d5ed8af544ad` |
+| 歷史附件與原始 PED 行號 | `f8c07986c4f0f68aa5258c767cac4cb8f3647e8c` |
+
+### 下一階段的成果、證據與限制
+
+| PED | 使用口徑 | 原始證據 |
+|---|---|---|
+| 07 | 六節點、單副本、每流程 10 次。平均交付 225 → 105 秒，減少 53.3%；10 → 3 是獨立的操作步驟盤點。多節點效益為推估。 | [交付量測](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md?plain=1#L216-L312) |
+| 08 | Pod 刪除 5 秒、planned drain 7 秒、node failure 73 秒、scheduler Lease 接管約 5 秒。替代 Pod 在 `k3s-agent-2`，故障節點為 `k3s-agent-3`。T+72s 重建與 T+73s 就緒為原報告時間；保留嚴格小於 90 秒門檻與歷史 PASS。OOM 公布 15 秒未達嚴格小於 15 秒，103/103 合計 HTTP 200／302，未分列而無法核對全數 HTTP 200。逐字引用 CLI 統計時，以 Source 為準。 | [原始時間線](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L588-L597) · [節點故障 GIF](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/assets/gif/Node%20Failure%20Recovery.gif) · [Lease 觀察](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md?plain=1#L1057-L1106) |
+| 09 | 同筆 Tempo trace 2.08 秒、注入 span 約 2 秒。85 秒為 40／5／40 秒分段加總。歷史 2.01 秒／99.8% 待同一 Trace ID 原始 spans 補證。 | [Tempo 截圖](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/assets/png/alerting-phase3_01.png) · [分段計時](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md?plain=1#L257-L266) |
+| 10 | 四項 MVP PASS。Vault 預設／最大 TTL 2／5 分鐘；應用斷線後角色仍可見，租約到期附近的輪詢才查無該角色。 | [配置及驗收](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Vault-Secret-Management-Distribution.md?plain=1#L63-L147) |
+| 11 | 參考營運模式無獨立量測。跨環境晉升、強制核准與可稽核性的驗證範圍依 PED-12。 | [支援報告與結論](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md?plain=1#L304-L347) |
+| 12 | 資源預備 2 分鐘、叢集初始化 7 分鐘、平台就緒約 23 分鐘。100% 同步未列 Application 分母，11 項預定操作、0 次非預期介入。Replica drift 2 + 42 = 44 秒；Ingress 20 秒，286/659 失敗。既有叢集配置復原 T+14 秒 Healthy、T+15 秒完成，有狀態資料復原超出範圍。 | [Bootstrap](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L719-L803) · [最終統計與限制](https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md?plain=1#L1508-L1627) |
+
+面試內容以最終核准的 `docs/zh-TW/` PED 為主要來源，用同一提交的英文版與固定 SHA 的歷史證據交叉查核。前次交接所列的 Localization 執行步驟已完成。簡報工作於下一個獨立 Session 依當次核准範圍啟動。工程文件、Showcase、實作、部署及歷史證據維持原樣。
+
+### Technical Interview Presentation Context Recovery Prompt
+
+> 本 Session 為 Platform Genesis Technical Interview Presentation。先查核 Repository、Branch、HEAD 與 Working Tree，再讀 `docs/showcase/session-handover.md` 的「Engineering Documentation Localization 收尾交接」、`docs/showcase/engineering-documentation-localization.md` 及 `docs/showcase/engineering-documentation-review.md` 的最終人工裁決。採 `63d6fbc7828283d3faef75b47f36d5ed8af544ad` 的六份 `docs/zh-TW/` PED 為主要來源，以同版 `docs/` 英文文件及 `f8c07986c4f0f68aa5258c767cac4cb8f3647e8c` 的原始證據交叉查核。沿用核准的數值、計時起訖、門檻、歷史狀態與已知限制。PED-08 引用替代 Pod 時用 `k3s-agent-2`，保留報告的 T+72s 與 T+73s，並交代 GIF 可核對節點歸屬、無法獨立證實精確計時。若需要逐字引用兩段歷史 CLI 統計，請使用 `dfc1f664a42c78c54bcebe3de6ab5bf0d549903b` 的 Source。只在新 Session 核准的範圍內處理面試簡報，維持 PED、Showcase 與歷史證據原樣。
