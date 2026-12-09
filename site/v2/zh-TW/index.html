@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="以 Kubernetes 與 GitOps 為核心的自主實作。從 homelab 的實驗紀錄，檢視交付、復原與維運如何驗證。">
+  <meta name="theme-color" content="#102338">
+  <title>Platform Genesis · 工程證據</title>
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="zh-TW" href="./">
+  <link rel="stylesheet" href="../assets/showcase.css">
+  <script src="../assets/language.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Platform Genesis</a>
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#evidence">工程證據</a>
+        <a href="#architecture">系統架構</a>
+        <a href="https://github.com/Junwu0615/Platform-Genesis">GitHub ↗</a>
+      </nav>
+      <nav class="languages" aria-label="語言">
+        <a href="../" lang="en" hreflang="en">EN</a>
+        <a href="./" lang="zh-TW" hreflang="zh-TW" aria-current="page">繁中</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-title">以量測驗證<span class="phrase">平台工程。</span></h1>
+          <p>以 Kubernetes 與 GitOps 為核心的自主實作。從 homelab 的實驗紀錄，檢視交付、復原與維運如何驗證。</p>
+          <div class="actions">
+            <a class="button primary" href="#evidence">查看工程證據 <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#architecture">查看系統架構</a>
+          </div>
+        </div>
+        <figure class="delivery" aria-labelledby="delivery-title">
+          <div class="delivery-header">
+            <figcaption id="delivery-title">部署交付時間</figcaption>
+            <span class="code">PED-07</span>
+          </div>
+          <p class="delivery-value">53.3<span>%</span></p>
+          <p class="delivery-caption">平均交付時間縮短</p>
+          <div class="bars">
+            <div class="bar-group"><span>手動部署</span><span>225 秒</span><div class="bar-track"><i class="bar manual"></i></div></div>
+            <div class="bar-group"><span>GitOps</span><span>105 秒</span><div class="bar-track"><i class="bar gitops"></i></div></div>
+          </div>
+          <p class="plot-note">每種流程 10 次 · 從變更備妥至應用就緒</p>
+          <a class="delivery-link" href="#ped-07">查看案例 <span aria-hidden="true">↘</span></a>
+        </figure>
+      </div>
+    </section>
+    <section class="highlights" aria-label="實測情境">
+      <div class="shell highlight-grid">
+        <a href="#ped-08" class="highlight">
+          <div class="highlight-top"><span class="code">PED-08</span><span aria-hidden="true">↗</span></div>
+          <div class="metric">103/103</div>
+          <strong>成功請求</strong>
+          <span class="context">雙副本端點移轉試驗</span>
+        </a>
+        <a href="#ped-09" class="highlight">
+          <div class="highlight-top"><span class="code">PED-09</span><span aria-hidden="true">↗</span></div>
+          <div class="metric">2.01<small>秒</small></div>
+          <strong>單筆擷取的 trace</strong>
+          <span class="context">FastAPI 模擬延遲</span>
+        </a>
+        <a href="#ped-12" class="highlight">
+          <div class="highlight-top"><span class="code">PED-12</span><span aria-hidden="true">↗</span></div>
+          <div class="metric">44<small>秒</small></div>
+          <strong>副本數漂移恢復</strong>
+          <span class="context">從偵測到收斂完成</span>
+        </a>
+      </div>
+    </section>
+    <section class="shell evidence" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-intro"><h2 id="evidence-title">工程案例</h2><p>每個案例皆列出驗證條件、已知限制與原始 PED 報告。</p></div>
+      <div class="evidence-layout">
+        <nav class="case-nav" aria-label="工程案例">
+          <a href="#ped-07"><span class="code">PED-07</span><span>交付效率</span></a>
+          <a href="#ped-08"><span class="code">PED-08</span><span>韌性</span></a>
+          <a href="#ped-09"><span class="code">PED-09</span><span>可觀測性</span></a>
+          <a href="#ped-10"><span class="code">PED-10</span><span>安全</span></a>
+          <a href="#ped-11"><span class="code">PED-11</span><span>營運</span></a>
+          <a href="#ped-12"><span class="code">PED-12</span><span>治理</span></a>
+        </nav>
+        <div class="case-list">
+          <article class="case" id="ped-07" data-evidence="PED-07">
+            <div class="case-title">
+              <p class="code">PED-07 <span>交付效率</span></p>
+              <h3>縮短部署交付週期</h3>
+              <span class="type">實測記錄</span>
+            </div>
+            <div class="case-body">
+              <dl>
+                <div><dt>問題</dt><dd>手動部署需要登入主機、傳輸檔案並更新設定。</dd></div>
+                <div><dt>工程決策與實作</dt><dd>將建置與交付拆開，由 Git 記錄目標狀態，Argo CD 負責讓叢集收斂。</dd></div>
+                <div class="case-result"><dt>報告結果</dt><dd>平均交付時間從 225 秒降到 105 秒（53.3%）。操作步驟盤點由 10 步減為 3 步。</dd></div>
+                <div><dt>驗證範圍</dt><dd>單一六節點 homelab、單副本、296 MB 映像。每種流程執行 10 次，從變更備妥計到應用就緒。排除編譯、映像建置與推送及 CI 排隊。</dd></div>
+                <div><dt>限制與待驗證項目</dt><dd>報告提供平均值。多節點操作效益採線性假設推估。此試驗未涵蓋災難復原。</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>原始證據</h4>
+                <ul>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md#L216-L312">測試條件與計時 ↗</a></li>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md#L320-L384">推估與操作步驟 ↗</a></li>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Deployment-Delivery-Baseline.md#L431-L504">結果與限制 ↗</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" id="ped-08" data-evidence="PED-08">
+            <div class="case-title">
+              <p class="code">PED-08 <span>韌性</span></p>
+              <h3>驗證 Kubernetes 復原行為</h3>
+              <span class="type">實測記錄</span>
+            </div>
+            <div class="case-body">
+              <dl>
+                <div><dt>問題</dt><dd>工作負載崩潰、節點故障與控制平面中斷，涉及不同復原路徑。</dd></div>
+                <div><dt>工程決策與實作</dt><dd>在 K3s homelab 分別測試工作負載復原、節點 drain 與故障、流量接手、持久化工作負載、自動擴縮及控制平面持續性。</dd></div>
+                <div class="case-result"><dt>報告結果</dt><dd>15 個情境中有 14 個通過。Pod 崩潰復原 5 秒、計畫性 drain 7 秒、節點故障復原 73 秒。Endpoint Failover 試驗記錄 103/103 個成功請求。</dd></div>
+                <div><dt>驗證範圍</dt><dd>單一叢集包含三個控制平面節點及四個 worker。流量試驗使用雙副本 registry，以 HTTP 200 或 302 判定成功。</dd></div>
+                <div><dt>限制與待驗證項目</dt><dd>所測 singleton 搭配 Recreate 的 HPA Scale-In 列為不適用。更新情境採用 Recreate。歷史 datastore 待補證。備份還原、容量與升級未涵蓋。</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>原始證據</h4>
+                <ul>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md#L335-L382">Recreate 情境 ↗</a></li>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md#L619-L679">Endpoint Failover 試驗 ↗</a></li>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/K8s-Resiliency-Availability-Validation.md#L1134-L1237">情境矩陣與限制 ↗</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" id="ped-09" data-evidence="PED-09">
+            <div class="case-title">
+              <p class="code">PED-09 <span>可觀測性</span></p>
+              <h3>從 HTTP 200 回應查出延遲</h3>
+              <span class="type">實測記錄</span>
+            </div>
+            <div class="case-body">
+              <dl>
+                <div><dt>問題</dt><dd>服務仍回傳 HTTP 200，但請求延遲已明顯增加。</dd></div>
+                <div><dt>工程決策與實作</dt><dd>在 FastAPI 測試工作負載模擬延遲。從 Prometheus 與 Alertmanager 訊號，經 Grafana 與 Loki 日誌定位至 Tempo trace。</dd></div>
+                <div class="case-result"><dt>報告結果</dt><dd>報告記錄 P95/P99 由 5–20 ms 升至 2,000 ms 以上。單筆 trace 為 2.01 秒，其中 99.8% 在延遲 span。偵測、定位與恢復各記錄 40 秒、5 秒與 40 秒。</dd></div>
+                <div><dt>驗證範圍</dt><dd>受控的模擬延遲示範。恢復時間從操作員移除注入後起算。報告附告警、trace 與指標收斂截圖。</dd></div>
+                <div><dt>限制與待驗證項目</dt><dd>時間僅適用於報告中的示範。缺乏重複次數與分布。歷史工作負載提交與實體儲存行為仍待驗證。</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>原始證據</h4>
+                <ul>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md#L157-L251">告警、trace 與復原證據 ↗</a></li>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Observability-Platform-Validation.md#L257-L266">分段計時 ↗</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" id="ped-10" data-evidence="PED-10">
+            <div class="case-title">
+              <p class="code">PED-10 <span>安全</span></p>
+              <h3>驗證短效資料庫存取</h3>
+              <span class="type">MVP 示範</span>
+            </div>
+            <div class="case-body">
+              <dl>
+                <div><dt>問題</dt><dd>共用靜態憑證讓資料庫存取權限的生命週期難以追蹤。</dd></div>
+                <div><dt>工程決策與實作</dt><dd>以 Vault Database Secrets Engine 即時發行 PostgreSQL 角色，透過查詢驗證存取，並在 pg_roles 追蹤角色生命週期。</dd></div>
+                <div class="case-result"><dt>報告結果</dt><dd>報告將憑證發行、連線、角色觀察及租約到期後的清除列為通過。租約預設 2 分鐘，上限設定為 5 分鐘。</dd></div>
+                <div><dt>驗證範圍</dt><dd>以請求腳本、簡單查詢與監控腳本示範 PostgreSQL 角色生命週期。報告附配置與示範紀錄。</dd></div>
+                <div><dt>限制與待驗證項目</dt><dd>租約數值屬設定。示範未建立清除延遲、活躍連線行為及組織級稽核控制的證據。</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>原始證據</h4>
+                <ul>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/Vault-Secret-Management-Distribution.md#L63-L147">配置與 MVP 檢查 ↗</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" id="ped-11" data-evidence="PED-11">
+            <div class="case-title">
+              <p class="code">PED-11 <span>營運</span></p>
+              <h3>串接交付與事件處理</h3>
+              <span class="type">參考設計</span>
+            </div>
+            <div class="case-body">
+              <dl>
+                <div><dt>問題</dt><dd>維運需要一個從程式碼審查、交付到服務復原的共同流程。</dd></div>
+                <div><dt>工程決策與實作</dt><dd>將 GitLab CI 與 Argo CD 交付串接 Vault、遙測、告警、操作手冊及事件復原。</dd></div>
+                <div class="case-result"><dt>報告結果</dt><dd>報告描述參考營運模型，並連到各領域的驗證。此篇沒有獨立量測結果。</dd></div>
+                <div><dt>驗證範圍</dt><dd>個別能力依相關 PED 的結果判讀，各自保留測試環境與量測邊界。</dd></div>
+                <div><dt>限制與待驗證項目</dt><dd>營運模型納入環境晉升核准、分支保護與可稽核性。PED-12 中的正式核准與稽核驗證、跨叢集晉升仍待驗證。</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>原始證據</h4>
+                <ul>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md#L16-L88">參考流程 ↗</a></li>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/End-to-End-DevOps-Operating-Model.md#L304-L347">支援報告 ↗</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" id="ped-12" data-evidence="PED-12">
+            <div class="case-title">
+              <p class="code">PED-12 <span>治理</span></p>
+              <h3>收斂漂移並恢復宣告式配置</h3>
+              <span class="type">實測與設計審查</span>
+            </div>
+            <div class="case-body">
+              <dl>
+                <div><dt>問題</dt><dd>流程外的修改與錯誤 Git 變更，可能讓叢集狀態或 ingress 路由偏離預期配置。</dd></div>
+                <div><dt>工程決策與實作</dt><dd>以 Argo CD Auto Sync 與 Self-Heal 收斂漂移，以 Git 版本修正錯誤，並透過 ApplicationSet 與各環境 values 隔離配置。</dd></div>
+                <div class="case-result"><dt>報告結果</dt><dd>13 個情境中有 8 個通過。副本數漂移 2 秒偵測、42 秒修復，合計 44 秒。Namespace 恢復 Healthy 用時 14 秒。Ingress 誤配置恢復用時 20 秒，測試窗有 286/659 個請求失敗。</dd></div>
+                <div><dt>驗證範圍</dt><dd>單一有限規模的 homelab 叢集，主要是無狀態工作負載與宣告式資源。通過項目包含配置隔離與儲存庫結構審查。</dd></div>
+                <div><dt>限制與待驗證項目</dt><dd>其餘 1 項規劃中、3 項未評估、1 項因重疊略過。漸進式部署屬規劃項目。跨環境晉升、可稽核性及變更核准未評估。Namespace 情境未評估資料、備份或 PVC 復原。</dd></div>
+              </dl>
+              <div class="source-links">
+                <h4>原始證據</h4>
+                <ul>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md#L488-L524">Ingress 恢復與失敗請求 ↗</a></li>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md#L812-L931">Namespace 配置恢復 ↗</a></li>
+                  <li><a href="https://github.com/Junwu0615/Platform-Genesis/blob/f8c07986c4f0f68aa5258c767cac4cb8f3647e8c/docs/GitOps-Deployment-Governance-Validation.md#L1508-L1627">結果與未評估情境 ↗</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="shell">
+        <div class="section-intro"><h2 id="architecture-title">平台架構</h2><p>沿用原始架構圖，檢視 Platform Genesis 參考實作的交付、基礎設施與平台服務。</p></div>
+        <a class="diagram-link" href="../assets/Architecture-Diagram-v4.2.svg">
+          <img src="../assets/Architecture-Diagram-v4.2.svg" loading="lazy" decoding="async" alt="Platform Genesis 架構圖 v4.2">
+          <span>開啟原始尺寸架構圖 ↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Platform Genesis</span>
+      <nav aria-label="展示版本">
+        <span aria-current="page">Showcase v2</span>
+        <a href="../../v1/">Showcase v1 歷史展示</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
